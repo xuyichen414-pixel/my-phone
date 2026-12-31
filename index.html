@@ -255,7 +255,7 @@ textarea.field{line-height:1.6;resize:vertical}
     <button class="ib" onclick="toast('语音输入下一阶段接')"><svg width="29" height="29" viewBox="0 0 48 48" fill="none" stroke="#333" stroke-width="3.2" stroke-linecap="round"><path d="M14 17a13 13 0 0 0 0 14M21 12.5a19 19 0 0 0 0 23M28 8a25 25 0 0 0 0 32" transform="rotate(180 24 24)"/></svg></button>
     <input id="chatInput" placeholder="" onkeydown="if(event.key==='Enter')sendMsg()">
     <button class="ib" onclick="toast('表情包下一阶段加')"><svg width="29" height="29" viewBox="0 0 48 48" fill="none" stroke="#333" stroke-width="3"><circle cx="24" cy="24" r="17"/><circle cx="17.5" cy="20" r="1.9" fill="#333" stroke="none"/><circle cx="30.5" cy="20" r="1.9" fill="#333" stroke="none"/><path d="M15.5 28.5a11 11 0 0 0 17 0" stroke-linecap="round"/></svg></button>
-    <button class="ib" id="plusBtn" onclick="toast('红包转账下一阶段加')"><svg width="29" height="29" viewBox="0 0 48 48" fill="none" stroke="#333" stroke-width="3"><circle cx="24" cy="24" r="17"/><path d="M24 15v18M15 24h18" stroke-linecap="round"/></svg></button>
+    <button class="ib" id="plusBtn" onclick="togglePlus()"><svg width="29" height="29" viewBox="0 0 48 48" fill="none" stroke="#333" stroke-width="3"><circle cx="24" cy="24" r="17"/><path d="M24 15v18M15 24h18" stroke-linecap="round"/></svg></button>
     <button class="sendbtn" id="sendBtn" style="display:none" onclick="sendMsg()">发送</button>
   </div>
 </section>
@@ -265,6 +265,7 @@ textarea.field{line-height:1.6;resize:vertical}
   <div class="status" style="position:absolute;top:0;left:0;right:0;color:#fff"><span class="clock">10:33</span><span class="icons"><svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="7" width="3" height="5" rx="1"/><rect x="4.5" y="5" width="3" height="7" rx="1"/><rect x="9" y="2.5" width="3" height="9.5" rx="1"/><rect x="13.5" y="0" width="3" height="12" rx="1"/></svg><svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M1.5 4.2a10 10 0 0 1 13 0"/><path d="M4 7a6.2 6.2 0 0 1 8 0"/><circle cx="8" cy="10" r="1.3" fill="currentColor" stroke="none"/></svg><svg width="27" height="13" viewBox="0 0 27 13"><rect x="0.7" y="0.7" width="21" height="11.6" rx="3.5" fill="none" stroke="currentColor" opacity=".45"/><rect x="2.2" y="2.2" width="15" height="8.6" rx="2" fill="currentColor"/><path d="M24.5 4.5v4a2.2 2.2 0 0 0 0-4z" fill="currentColor" opacity=".45"/></svg></span></div>
   <div class="mom-cover">
     <button class="back" onclick="go('wechat')" style="position:absolute;top:52px;left:16px;background:none;border:0;color:#fff;font-size:24px;cursor:pointer">‹</button>
+    <span onclick="postMoment()" style="position:absolute;top:56px;right:18px;color:#fff;font-size:22px;cursor:pointer">📷</span>
     <div class="mom-me"><span class="nm">C</span><div class="av" style="background:linear-gradient(140deg,#8e7cc3,#6a5acd)">C</div></div>
   </div>
   <div class="mom-list" id="momList"></div>
@@ -550,6 +551,24 @@ textarea.field{line-height:1.6;resize:vertical}
     <span style="color:#2f7fe0;cursor:pointer" onclick="openBrowserUrl()">前往</span></div>
   <div style="flex:1;overflow-y:auto;padding:14px 18px" id="browserHome"></div>
 </section>
+
+<div id="plusPanel" style="display:none;position:absolute;left:0;right:0;bottom:0;z-index:55;background:#f7f7f7;border-top:1px solid #e5e5e5;padding:22px 18px 40px">
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:18px;text-align:center;font-size:13px;color:#555">
+    <div onclick="sendRedPacket()" style="cursor:pointer"><div style="background:#fff;border-radius:16px;height:62px;display:flex;align-items:center;justify-content:center;font-size:28px;margin-bottom:7px">🧧</div>红包</div>
+    <div onclick="sendTransfer()" style="cursor:pointer"><div style="background:#fff;border-radius:16px;height:62px;display:flex;align-items:center;justify-content:center;font-size:28px;margin-bottom:7px">💸</div>转账</div>
+    <div onclick="patPat()" style="cursor:pointer"><div style="background:#fff;border-radius:16px;height:62px;display:flex;align-items:center;justify-content:center;font-size:28px;margin-bottom:7px">👋</div>拍一拍</div>
+    <div onclick="document.getElementById('plusPanel').style.display='none';go('phone')" style="cursor:pointer"><div style="background:#fff;border-radius:16px;height:62px;display:flex;align-items:center;justify-content:center;font-size:28px;margin-bottom:7px">📞</div>语音通话</div>
+  </div>
+</div>
+<div id="rpModal" style="display:none;position:absolute;inset:0;z-index:70;background:rgba(0,0,0,.55);align-items:center;justify-content:center">
+  <div style="width:270px;background:linear-gradient(180deg,#f06a4d,#e14b32);border-radius:20px;padding:34px 24px 30px;text-align:center;color:#ffe9c9">
+    <div id="rpFrom" style="font-size:15px">张月的红包</div>
+    <div id="rpText" style="font-size:19px;font-weight:700;margin:14px 0 26px">请宝贝吃饭</div>
+    <button id="rpOpen" onclick="openRedPacket()" style="width:76px;height:76px;border-radius:50%;border:0;background:#f6c453;color:#8a5a12;font-size:30px;font-weight:800;cursor:pointer">开</button>
+    <div id="rpAmt" style="font-size:30px;font-weight:800;margin-top:6px"></div>
+    <div style="margin-top:22px;font-size:13px;cursor:pointer" onclick="document.getElementById('rpModal').style.display='none'">关闭</div>
+  </div>
+</div>
 <div class="toast" id="toast"></div>
 </div></div>
 
@@ -684,8 +703,9 @@ function msgHtml(m){
  if(m[0]==='me')return `<div class="msg me">${avHtml(PEOPLE.me)}<div class="bub">${m[1]}</div></div>`;
  if(m[0]==='voice'){const p=PEOPLE[curChat==='group'?'zhangyue':curChat];
   return `<div class="msg">${avHtml(p)}<div class="bub voice-bub" onclick="speakText(curChat==='group'?'zhangyue':curChat,'宝贝，我到家啦，你吃饭没有')"><svg width="20" height="20" viewBox="0 0 48 48" fill="none" stroke="#333" stroke-width="4" stroke-linecap="round"><path d="M16 18a10 10 0 0 1 0 12M24 13a17 17 0 0 1 0 22M32 8a24 24 0 0 1 0 32"/></svg><span class="sec">${m[1]}″</span></div><span class="reddot" style="margin-top:16px"></span></div>`}
+ if(m[0]==='rp-me')return `<div class="msg me">${avHtml(PEOPLE.me)}<div class="rp"><div class="top"><div class="coin">¥</div><div><div class="t1">${m[1]}</div><div class="t2">微信红包</div></div></div><div class="bot">微信红包</div></div></div>`;
  if(m[0]==='rp'){const p=PEOPLE[curChat==='group'?'zhangyue':curChat];
-  return `<div class="msg">${avHtml(p)}<div class="rp" onclick="toast('红包下一阶段能拆')"><div class="top"><div class="coin">¥</div><div><div class="t1">${m[1]}</div><div class="t2">领取红包</div></div></div><div class="bot">微信红包</div></div></div>`}
+  return `<div class="msg">${avHtml(p)}<div class="rp" onclick="showRedPacket(this.dataset.t||'恭喜发财')" data-t="请宝贝吃饭"><div class="top"><div class="coin">¥</div><div><div class="t1">${m[1]}</div><div class="t2">领取红包</div></div></div><div class="bot">微信红包</div></div></div>`}
  const p=PEOPLE[m[0]==='her'?curChat:m[0]];
  const who=m[0]==='her'?curChat:m[0];
  return `<div class="msg">${avHtml(p)}<div class="bub" title="点一下听语音" onclick="speakText('${who}',this.textContent)">${m[1]}</div></div>`;
@@ -713,14 +733,27 @@ const POSTS=[
  {who:'zhangyue',text:'排练完啦，今天的夕阳好好看',img:'linear-gradient(150deg,#f6c453,#e56b8c)',imgT:'夕阳',time:'32分钟前',likes:'邝玲玲，C',cmts:[['邝玲玲','早点回家，别熬夜'],['C','好看，人更好看']]},
  {who:'kuang',text:'给妹妹炖的汤，火候刚好',img:'linear-gradient(150deg,#7fc8bc,#3d9b8a)',imgT:'炖汤',time:'2小时前',likes:'张月，C',cmts:[['张月','姐姐我也想喝']]}
 ];
-document.getElementById('momList').innerHTML=POSTS.map(p=>{const person=PEOPLE[p.who];
+function momPosts(){try{return JSON.parse(localStorage.getItem('mp_moments')||'null')||POSTS}catch(e){return POSTS}}
+function saveMoments(p){localStorage.setItem('mp_moments',JSON.stringify(p))}
+function renderMoments(){const posts=momPosts();
+ document.getElementById('momList').innerHTML=posts.map((p,i)=>{const person=PEOPLE[p.who]||PEOPLE.me;
  return `<div class="post">${avHtml(person)}<div style="flex:1;min-width:0">
  <div class="pn">${person.name}</div><div class="pt">${p.text}</div>
- <div class="pimg" style="background:${p.img}">${p.imgT}</div>
- <div class="ptime">${p.time}</div>
+ ${p.img?`<div class="pimg" style="background:${p.img}">${p.imgT||''}</div>`:''}
+ <div class="ptime">${p.time}
+  <span style="float:right;color:#576b95;cursor:pointer" onclick="likeMoment(${i})">♥ 赞</span>
+  <span style="float:right;color:#576b95;cursor:pointer;margin-right:16px" onclick="commentMoment(${i})">💬 评论</span></div>
  <div class="likebox"><span class="ln">♥ ${p.likes}</span>${p.cmts.map(c=>`<br><span class="ln">${c[0]}</span>：${c[1]}`).join('')}</div>
- </div></div>`}).join('');
-
+ </div></div>`}).join('');}
+renderMoments();
+function postMoment(){const text=prompt('发朋友圈');if(!text)return;
+ const posts=momPosts();posts.unshift({who:'me',text,img:'',imgT:'',time:'刚刚',likes:'',cmts:[]});
+ saveMoments(posts);renderMoments();toast('已发布')}
+function likeMoment(i){const posts=momPosts(),p=posts[i];
+ if(!p.likes.includes('C'))p.likes=p.likes?p.likes+'，C':'C';
+ saveMoments(posts);renderMoments()}
+function commentMoment(i){const v=prompt('评论');if(!v)return;
+ const posts=momPosts();posts[i].cmts.push(['C',v]);saveMoments(posts);renderMoments()}
 
 /* ===== 第二阶段：API 与真聊天 ===== */
 const PERSONAS={
@@ -1381,6 +1414,58 @@ function openBrowser(){
 function openBrowserUrl(){let v=document.getElementById('browserUrl').value.trim();if(!v)return;
  if(!/^https?:\/\//.test(v))v=v.includes('.')?'https://'+v:'https://www.bing.com/search?q='+encodeURIComponent(v);
  window.open(v,'_blank')}
+
+
+/* ===== 微信红包转账与主动消息 ===== */
+function togglePlus(){const el=document.getElementById('plusPanel');
+ el.style.display=el.style.display==='none'?'block':'none'}
+function balance(){return parseFloat(localStorage.getItem('mp_balance')||'520')}
+function addBalance(n){localStorage.setItem('mp_balance',String(balance()+n))}
+function pushChatMsg(m){CHATS[curChat].push(m);persistChats();
+ document.getElementById('chatBody').innerHTML=CHATS[curChat].map(msgHtml).join('');
+ const b=document.getElementById('chatBody');b.scrollTop=b.scrollHeight}
+function persistChats(){try{localStorage.setItem('mp_chats',JSON.stringify(CHATS))}catch(e){}}
+function sendRedPacket(){document.getElementById('plusPanel').style.display='none';
+ const amt=prompt('红包金额（小手机里玩的，不花真钱）','52.00');if(!amt)return;
+ const note=prompt('祝福语','请你吃饭')||'恭喜发财';
+ pushChatMsg(['rp-me',note+' ¥'+amt]);toast('红包已发出')}
+function sendTransfer(){document.getElementById('plusPanel').style.display='none';
+ const amt=prompt('转账金额（小手机里玩的）','131.40');if(!amt)return;
+ pushChatMsg(['me','[转账] ¥'+amt]);toast('已转账')}
+function patPat(){document.getElementById('plusPanel').style.display='none';
+ const name=curChat==='group'?'张月':PEOPLE[curChat].name;
+ pushChatMsg(['t','你拍了拍'+name]);}
+let rpOpened=false;
+function showRedPacket(text){rpOpened=false;
+ document.getElementById('rpText').textContent=text;
+ document.getElementById('rpAmt').textContent='';
+ document.getElementById('rpOpen').style.display='';
+ const from=curChat==='group'?'张月':PEOPLE[curChat].name;
+ document.getElementById('rpFrom').textContent=from+'的红包';
+ document.getElementById('rpModal').style.display='flex';}
+function openRedPacket(){if(rpOpened)return;rpOpened=true;
+ const amt=(Math.random()*80+8.88).toFixed(2);addBalance(parseFloat(amt));
+ document.getElementById('rpOpen').style.display='none';
+ document.getElementById('rpAmt').textContent='¥'+amt;
+ toast('已存入零钱，余额 ¥'+balance().toFixed(2))}
+/* 她们主动找你：打开小手机时按频率补一条 */
+async function proactiveCheck(){
+ if(pref('npcOff',false))return;
+ const freq=pref('freq_wx','偶尔');if(freq==='关')return;
+ const last=parseInt(localStorage.getItem('mp_proactive')||'0');
+ const gap=freq==='经常'?2*3600e3:8*3600e3;
+ if(Date.now()-last<gap)return;
+ const who=Math.random()<0.6?'zhangyue':'kuang';
+ let line=who==='zhangyue'?'宝贝，我刚忙完，你在干嘛':'妹妹，记得吃晚饭，别糊弄';
+ try{const text=await callApi([{role:'system',content:PERSONAS[who]+' 现在是你主动发微信找她，只发一两条短句。'},
+   {role:'user',content:'（主动消息）'}],'chat');
+  line=text.split(/\n+/).filter(Boolean)[0]||line;
+ }catch(e){/* 没配 API 就用预置句 */}
+ CHATS[who].push(['her',line]);persistChats();
+ localStorage.setItem('mp_proactive',String(Date.now()));
+ if(pref('notifyMsg',true))toast(PEOPLE[who].name+'：'+line);
+ renderWx();}
+setTimeout(proactiveCheck,2500);
 
 /* 时钟与日期 */
 function tick(){const d=new Date();
