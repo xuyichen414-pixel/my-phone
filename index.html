@@ -1230,7 +1230,7 @@ async function speakText(who,text){const c=fishCfg();
  const cached=localStorage.getItem(cacheKey);
  if(cached){fishAudio.src=cached;fishAudio.play().catch(()=>{});return}
  toast('生成语音中…');
- let model=c.model||'s2.1-pro-free';if(model==='s3-pro-free'){model='s2.1-pro-free';toast('s3 免费版在你账号上没声音，已自动用 s2.1')}
+ const model=c.model||'s2.1-pro-free';
  async function tts(m){const body={text:text.slice(0,500),format:'mp3'};
   if(!m.startsWith('s3'))body.mp3_bitrate=128;
   const ref=c[who];if(ref)body.reference_id=ref.trim();
