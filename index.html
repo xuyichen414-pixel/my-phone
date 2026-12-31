@@ -1334,8 +1334,12 @@ function playBili(i){const v=BILI[i];
  `<div style="font-size:17px;font-weight:700;line-height:1.55">${v.title}</div>
   <div style="font-size:13px;color:#b5b5ba;margin:9px 0 16px">${v.play}播放 · UP主 ${v.up}</div>
   <div style="display:flex;gap:26px;color:#666;font-size:14px;border-bottom:1px solid #f0f0f2;padding-bottom:14px">
-   <span>👍 点赞</span><span>🪙 投币</span><span>⭐ 收藏</span><span>↗ 分享</span></div>
-  <div style="font-size:14px;color:#8e8e93;margin-top:16px;line-height:1.8">弹幕：月月好稳 · 姐姐好美 · 宝贝视角太甜了</div>`;
+   <span onclick="this.textContent='👍 已赞'" style="cursor:pointer">👍 点赞</span><span onclick="toast('投币成功')" style="cursor:pointer">🪙 投币</span><span onclick="toast('已收藏到收藏夹')" style="cursor:pointer">⭐ 收藏</span><span onclick="toast('已分享')" style="cursor:pointer">↗ 分享</span></div>
+  <div style="font-size:14px;color:#8e8e93;margin-top:16px;line-height:1.8"><span id="danmakuLine">弹幕：月月好稳 · 姐姐好美 · 宝贝视角太甜了</span>
+   <div style="display:flex;gap:10px;margin-top:14px">
+    <input id="danmakuInput" placeholder="发一条弹幕…" style="flex:1;background:#f0f0f2;border:0;border-radius:18px;padding:10px 14px;outline:none" onkeydown="if(event.key==='Enter')sendDanmaku()">
+    <button onclick="sendDanmaku()" style="background:#fb7299;color:#fff;border:0;border-radius:18px;padding:0 18px;cursor:pointer">发送</button></div>
+   <div id="biliCmts" style="margin-top:16px"></div></div>`;
  go('bili-play');}
 function pasteBili(){const link=prompt('粘贴 B站视频链接（带 BV 号）');if(!link)return;
  const m=link.match(/BV[0-9A-Za-z]+/);if(!m){toast('没找到 BV 号');return}
@@ -1354,7 +1358,7 @@ function openDouyin(){
    <div style="position:absolute;left:16px;bottom:104px;right:84px">
      <div style="font-weight:700;font-size:17px;margin-bottom:8px">${v.author}</div>
      <div style="font-size:15px;line-height:1.6">${v.text}</div></div>
-   <div class="dy-act"><span>♥<br>${v.like}</span><span>💬<br>评论</span><span>⭐<br>收藏</span><span>↗<br>分享</span></div>
+   <div class="dy-act"><span onclick="dyLike(this)" style="cursor:pointer">♥<br>${v.like}</span><span onclick="dyComment()" style="cursor:pointer">💬<br>评论</span><span>⭐<br>收藏</span><span>↗<br>分享</span></div>
   </div>`).join('');
  go('douyin');}
 /* ===== 壁纸 / 通知 / 数据 ===== */
@@ -1813,6 +1817,18 @@ async function callTalk(){const inp=document.getElementById('callInput'),v=inp.v
   document.getElementById('callSub').textContent=text;
   if(calling)speakText(who,text);
  }catch(e){toast(e.message)}}
+
+
+/* ===== B站弹幕评论 / 抖音互动 ===== */
+function sendDanmaku(){const inp=document.getElementById('danmakuInput'),v=inp.value.trim();
+ if(!v)return;inp.value='';
+ const line=document.getElementById('danmakuLine');
+ if(line)line.textContent+=' · C：'+v;
+ const box=document.getElementById('biliCmts');
+ if(box)box.innerHTML+='<div style="font-size:14px;margin-top:8px"><b>C</b> '+v+'</div>';
+ toast('弹幕已发')}
+function dyLike(el){el.innerHTML='♥<br>已赞';el.style.color='#fe2c55'}
+function dyComment(){const v=prompt('评论');if(v)toast('评论已发：'+v)}
 
 /* 时钟与日期 */
 function tick(){const d=new Date();
