@@ -173,6 +173,19 @@ body{font-family:-apple-system,"SF Pro Text","PingFang SC","Microsoft YaHei",san
 .tag{display:inline-block;background:#fbeeee;color:#b04a52;font-size:12px;border-radius:8px;padding:3px 9px;margin:0 6px 6px 0}
 .field{width:100%;border:0;background:#fff;border-radius:14px;padding:14px 16px;font-size:16px;outline:none;font:inherit}
 textarea.field{line-height:1.6;resize:vertical}
+
+/* 小红书 */
+.xhs-tabs{display:flex;gap:26px;justify-content:center;padding:10px 0 4px;font-size:16px;color:#8e8e93}
+.xhs-tabs b{color:#1c1c20;border-bottom:3px solid #ff2442;padding-bottom:5px}
+.xhs-feed{flex:1;overflow-y:auto;padding:12px 10px 90px;column-count:2;column-gap:10px;background:#fff}
+.xhs-card{break-inside:avoid;background:#fff;border-radius:12px;overflow:hidden;margin-bottom:12px;box-shadow:0 2px 10px rgba(0,0,0,.06);cursor:pointer}
+.xhs-cover{display:flex;align-items:center;justify-content:center;color:#fff;font-size:19px;font-weight:700;text-align:center;padding:16px;line-height:1.5}
+.xhs-card .xt{font-size:14px;line-height:1.5;padding:9px 10px 4px;color:#26242a}
+.xhs-card .xm{display:flex;align-items:center;gap:6px;padding:4px 10px 10px;font-size:12px;color:#8e8e93}
+.xhs-nav{position:absolute;left:0;right:0;bottom:0;background:rgba(255,255,255,.96);border-top:1px solid #eee;
+ display:grid;grid-template-columns:repeat(5,1fr);padding:9px 0 26px;text-align:center;font-size:12px;color:#8e8e93;z-index:5}
+.xhs-nav .on{color:#1c1c20;font-weight:700}
+.xhs-pub{width:44px;height:32px;margin:-4px auto 0;background:#ff2442;color:#fff;border-radius:11px;font-size:21px;line-height:32px}
 @media (max-width:500px){
  body{background:#000}
  .phone{width:100vw;height:100dvh;max-height:none;border-radius:0;padding:0;box-shadow:none}
@@ -372,6 +385,34 @@ textarea.field{line-height:1.6;resize:vertical}
     <div style="font-size:13px;color:#8e8e93;line-height:1.7;margin-top:8px">分支：在主线任意一回合点「从这里分叉」，会以那一回合为起点另开一条线，原进度不动。导出存档是 JSON 文件，换手机导入就能接着玩。</div>
   </div>
 </section>
+
+<!-- 小红书 -->
+<section class="page" id="xhs" style="background:#fff">
+  <div class="status"><span class="clock">11:10</span><span class="icons"><svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="7" width="3" height="5" rx="1"/><rect x="4.5" y="5" width="3" height="7" rx="1"/><rect x="9" y="2.5" width="3" height="9.5" rx="1"/><rect x="13.5" y="0" width="3" height="12" rx="1"/></svg><svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M1.5 4.2a10 10 0 0 1 13 0"/><path d="M4 7a6.2 6.2 0 0 1 8 0"/><circle cx="8" cy="10" r="1.3" fill="currentColor" stroke="none"/></svg><svg width="27" height="13" viewBox="0 0 27 13"><rect x="0.7" y="0.7" width="21" height="11.6" rx="3.5" fill="none" stroke="currentColor" opacity=".45"/><rect x="2.2" y="2.2" width="15" height="8.6" rx="2" fill="currentColor"/><path d="M24.5 4.5v4a2.2 2.2 0 0 0 0-4z" fill="currentColor" opacity=".45"/></svg></span></div>
+  <div style="position:relative">
+    <span class="lback" style="top:10px" onclick="go('desktop')">‹ 返回</span>
+    <div class="xhs-tabs"><span>关注</span><b>发现</b><span>附近</span></div>
+  </div>
+  <div class="search" style="margin:8px 14px 2px">搜索笔记、用户</div>
+  <div style="text-align:right;padding:4px 16px 0"><span style="font-size:13px;color:#ff2442;cursor:pointer" onclick="refreshXhs()">刷新看看新笔记</span></div>
+  <div class="xhs-feed" id="xhsFeed"></div>
+  <div class="xhs-nav"><span class="on">首页</span><span onclick="toast('视频页下一阶段')">视频</span>
+   <span><div class="xhs-pub" onclick="publishXhs()">＋</div></span>
+   <span onclick="toast('消息下一阶段')">消息</span><span onclick="toast('我的主页下一阶段')">我</span></div>
+</section>
+
+<!-- 小红书笔记详情 -->
+<section class="page" id="xhs-note" style="background:#fff">
+  <div class="status"><span class="clock">11:10</span><span class="icons"><svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="7" width="3" height="5" rx="1"/><rect x="4.5" y="5" width="3" height="7" rx="1"/><rect x="9" y="2.5" width="3" height="9.5" rx="1"/><rect x="13.5" y="0" width="3" height="12" rx="1"/></svg><svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M1.5 4.2a10 10 0 0 1 13 0"/><path d="M4 7a6.2 6.2 0 0 1 8 0"/><circle cx="8" cy="10" r="1.3" fill="currentColor" stroke="none"/></svg><svg width="27" height="13" viewBox="0 0 27 13"><rect x="0.7" y="0.7" width="21" height="11.6" rx="3.5" fill="none" stroke="currentColor" opacity=".45"/><rect x="2.2" y="2.2" width="15" height="8.6" rx="2" fill="currentColor"/><path d="M24.5 4.5v4a2.2 2.2 0 0 0 0-4z" fill="currentColor" opacity=".45"/></svg></span></div>
+  <div class="wx-head" style="background:#fff;border:0"><button class="lback" onclick="go('xhs')">‹ 返回</button><span id="xnAuthor">张月</span></div>
+  <div style="flex:1;overflow-y:auto;padding-bottom:96px" id="xnBody"></div>
+  <div style="position:absolute;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #eee;padding:10px 14px 30px;display:flex;gap:10px;align-items:center">
+    <input id="xnComment" placeholder="说点什么…" style="flex:1;background:#f5f5f7;border:0;border-radius:20px;padding:11px 16px;font-size:15px;outline:none"
+     onkeydown="if(event.key==='Enter')commentXhs()">
+    <span id="xnLike" style="cursor:pointer;font-size:15px" onclick="likeXhs()">♡ <span id="xnLikeN">0</span></span>
+    <span style="cursor:pointer;font-size:15px" onclick="toast('已收藏')">☆</span>
+  </div>
+</section>
 <div class="toast" id="toast"></div>
 </div></div>
 
@@ -415,7 +456,7 @@ const imgIc=n=>`<img src="icons/${n}.png" alt="">`;
 document.getElementById('lunaGrid').innerHTML=
  lunaBtn('主线',crescent,"openMainline()",0,true)+
  lunaBtn('微信',imgIc('wechat'),"go('wechat')",3)+
- lunaBtn('小红书',imgIc('xiaohongshu'),"toast('小红书下一阶段做')")+
+ lunaBtn('小红书',imgIc('xiaohongshu'),"openXhs()")+
  lunaBtn('微博',imgIc('weibo'),"toast('微博下一阶段做')")+
  lunaBtn('设置',ICONS.fav.replace('#fff','#33323a'),"go('settings')");
 /* 设置图标换齿轮 */
@@ -852,6 +893,76 @@ function importSave(input){const f=input.files[0];if(!f)return;
    const s=j.story?j:{name:f.name.replace(/\.json$/,''),time:nowStr(),story:j};
    s.id='v'+Date.now();const list=saves();list.unshift(s);saveSaves(list);renderSaves();toast('存档已导入');
   }catch(e){toast('这个文件读不了')}});}
+
+
+/* ===== 小红书 ===== */
+const XHS_SEED=[
+ {id:'n1',author:'张月',av:'月',color:'#f2a7bb',cover:'新家第一顿饭',h:210,bg:'linear-gradient(150deg,#f6c453,#f2997a)',
+  title:'和宝贝搬进新家啦，第一顿饭是姐姐做的',body:'纸箱还没拆完，姐姐已经把汤炖上了。宝贝负责摆台灯，我负责偷吃。\n新家的第一天，乱七八糟但是好幸福。',
+  likes:128,comments:[{who:'邝玲玲',text:'偷吃被我抓到两次'},{who:'C',text:'台灯摆好了，晚上看电影'}]},
+ {id:'n2',author:'邝玲玲',av:'玲',color:'#7fc8bc',cover:'妹妹的新家',h:160,bg:'linear-gradient(150deg,#7fc8bc,#5b8dd9)',
+  title:'妹妹搬新家，我去当了一天厨师',body:'妹妹和她女朋友的新家，采光很好。炖了排骨汤，两个人吃得干干净净。\n以后周末都来我这蹭饭吧。',
+  likes:86,comments:[{who:'张月',text:'姐姐下周还来吗，我买菜'}]},
+ {id:'n3',author:'C',av:'C',color:'#8e7cc3',cover:'台灯就位',h:180,bg:'linear-gradient(150deg,#8e7cc3,#e56b8c)',
+  title:'新家进度 60%',body:'台灯摆好了，沙发还没到。张月说今晚坐地上看电影也行。',
+  likes:45,comments:[{who:'张月',text:'坐地上也要抱着看'}]},
+ {id:'n4',author:'张月',av:'月',color:'#f2a7bb',cover:'排练日常',h:150,bg:'linear-gradient(150deg,#e56b8c,#b04a52)',
+  title:'排练到一半想喝奶茶',body:'谁懂，唱到一半脑子里全是珍珠。宝贝说下班给我带。',
+  likes:203,comments:[{who:'C',text:'三分糖去冰，记着呢'}]}];
+function xhsNotes(){try{return JSON.parse(localStorage.getItem('mp_xhs')||'null')||JSON.parse(JSON.stringify(XHS_SEED))}catch(e){return XHS_SEED}}
+function saveXhs(n){localStorage.setItem('mp_xhs',JSON.stringify(n))}
+function openXhs(){renderXhs();go('xhs')}
+function renderXhs(){
+ document.getElementById('xhsFeed').innerHTML=xhsNotes().map(n=>
+ `<div class="xhs-card" onclick="openNote('${n.id}')">
+   <div class="xhs-cover" style="height:${n.h||180}px;background:${n.bg}">${n.cover}</div>
+   <div class="xt">${n.title}</div>
+   <div class="xm"><span class="av" style="background:${n.color};width:20px;height:20px;font-size:11px;border-radius:50%">${n.av}</span>${n.author}
+   <span style="margin-left:auto">♡ ${n.likes}</span></div></div>`).join('');
+}
+let curNote=null;
+function openNote(id){const n=xhsNotes().find(x=>x.id===id);if(!n)return;curNote=id;
+ document.getElementById('xnAuthor').textContent=n.author;
+ document.getElementById('xnLikeN').textContent=n.likes;
+ document.getElementById('xnBody').innerHTML=
+ `<div class="xhs-cover" style="height:300px;background:${n.bg};font-size:26px">${n.cover}</div>
+  <div style="padding:18px">
+   <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px">
+    <span class="av" style="background:${n.color};width:40px;height:40px;font-size:17px;border-radius:50%">${n.av}</span>
+    <b>${n.author}</b><span style="margin-left:auto;background:#ff2442;color:#fff;border-radius:18px;padding:6px 18px;font-size:14px">关注</span></div>
+   <div style="font-size:18px;font-weight:700;line-height:1.5;margin-bottom:10px">${n.title}</div>
+   <div style="font-size:15px;line-height:1.8;color:#333;white-space:pre-wrap">${n.body}</div>
+   <div style="font-size:13px;color:#b5b5ba;margin:16px 0">共 ${n.comments.length} 条评论</div>
+   ${n.comments.map(c=>`<div style="display:flex;gap:9px;margin-bottom:14px">
+     <span class="av" style="background:#c9c2d4;width:32px;height:32px;font-size:13px;border-radius:50%">${c.who[0]}</span>
+     <div><div style="font-size:13px;color:#8e8e93">${c.who}</div>
+     <div style="font-size:15px;line-height:1.6">${c.text}</div></div></div>`).join('')}
+  </div>`;
+ go('xhs-note');}
+function likeXhs(){const notes=xhsNotes(),n=notes.find(x=>x.id===curNote);if(!n)return;
+ n.likes++;saveXhs(notes);document.getElementById('xnLikeN').textContent=n.likes;
+ document.getElementById('xnLike').firstChild.textContent='♥ '}
+function commentXhs(){const inp=document.getElementById('xnComment'),v=inp.value.trim();if(!v)return;
+ const notes=xhsNotes(),n=notes.find(x=>x.id===curNote);if(!n)return;
+ n.comments.push({who:'C',text:v});saveXhs(notes);inp.value='';openNote(curNote)}
+function publishXhs(){const title=prompt('笔记标题');if(!title)return;
+ const body=prompt('正文')||'';
+ const notes=xhsNotes();notes.unshift({id:'n'+Date.now(),author:'C',av:'C',color:'#8e7cc3',
+  cover:title.slice(0,8),h:190,bg:'linear-gradient(150deg,#8e7cc3,#5b8dd9)',title,body,likes:0,comments:[]});
+ saveXhs(notes);renderXhs();toast('已发布')}
+async function refreshXhs(){
+ if(pref('npcOff',false)){toast('社交 App 已设为不主动更新');return}
+ toast('她们在发新笔记…');
+ try{const text=await callApi([{role:'system',content:
+  '你生成小红书笔记。作者只能是张月（C 的女朋友，称 C 宝贝）或邝玲玲（C 的姐姐，称 C 妹妹），女生日常口吻，真实生活感。输出 JSON 数组，2 条，每条 {"author":"张月","cover":"封面大字8字内","title":"标题","body":"正文两三句"}，只输出 JSON。'},
+  {role:'user',content:'生成 2 条新笔记，主题贴近最近生活：搬新家、排练、做饭、天气。'}],'system');
+  const arr=JSON.parse(text.replace(/```json|```/g,'').trim());
+  const notes=xhsNotes(),bgs=['linear-gradient(150deg,#f2a7bb,#e56b8c)','linear-gradient(150deg,#7fc8bc,#5b8dd9)'];
+  arr.forEach((a,i)=>notes.unshift({id:'n'+Date.now()+i,author:a.author,
+   av:a.author[0]==='张'?'月':'玲',color:a.author[0]==='张'?'#f2a7bb':'#7fc8bc',
+   cover:a.cover,h:170+i*40,bg:bgs[i%2],title:a.title,body:a.body,likes:Math.floor(Math.random()*60)+3,comments:[]}));
+  saveXhs(notes);renderXhs();toast('有新笔记了');
+ }catch(e){toast(e.message)}}
 
 /* 时钟与日期 */
 function tick(){const d=new Date();
