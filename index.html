@@ -1076,7 +1076,7 @@ function renderStory(){const st=story(),B=document.getElementById('storyBody'),O
  B.innerHTML=st.rounds.map((r,i)=>r.who==='me'
   ?`<div class="round me"><div class="rt">C · 第 ${i+1} 回合</div><div class="rc">${r.text}</div></div>`
    :`<div class="round"><div class="rt">${st.title||'主线'} · 第 ${i+1} 回合</div><div class="rc">${r.text}</div>
-   <div style="text-align:right;margin-top:10px"><span style="font-size:13px;color:#b04a52;cursor:pointer" onclick="forkAt(${i})">从这里分叉</span></div></div>`).join('');
+   <div style="text-align:right;margin-top:10px"><span style="font-size:13px;color:#b04a52;cursor:pointer" onclick="forkAt(${i})">从这里分叉</span>${i===st.rounds.length-1?' <span style="font-size:13px;color:#b04a52;cursor:pointer;margin-left:16px" onclick="regenRound()">重新生成</span>':''}</div></div>`).join('');
  O.innerHTML=(st.opts||[]).map(o=>`<button class="optbtn" onclick="chooseOpt(this)">${o}</button>`).join('');
  B.scrollTop=B.scrollHeight;}
 function chooseOpt(btn){document.getElementById('storyInput').value=btn.textContent;sendStory()}
@@ -1093,7 +1093,7 @@ ${worldbookText()}
 ${pref('push',true)?'剧情推进：跳过平淡日常，写有意义的剧情，平淡时制造波折。':''}
 ${pref('think',true)?'先在心里想清人物动机再写，不要把思路写出来。':''}
 每回合写 ${words==='1500 字'?'约1500字':words==='2500 字'?'约2500字':'600到1000字'}，第三人称叙事，对白自然。写完空一行，给出 3 个 C 下一步的选项，每行一个，格式「选项：……」。不要替 C 做决定。`;
- const msgs=[{role:'system',content:sys}];
+ const msgs=[{role:'system',content:sys+(st.summary?'\n剧情总结（之前发生的事）：'+st.summary:'')}];
  for(const r of st.rounds.slice(-24))msgs.push({role:r.who==='me'?'user':'assistant',content:r.text});
  if(action&&st.rounds[st.rounds.length-1].who!=='me')msgs.push({role:'user',content:action});
  const B=document.getElementById('storyBody');
@@ -1103,7 +1103,7 @@ ${pref('think',true)?'先在心里想清人物动机再写，不要把思路写�
   const lines=text.split(/\n+/);const opts=[];const body=[];
   for(const ln of lines){const m=ln.trim().match(/^选项[：:]\s*(.+)$/);if(m)opts.push(m[1]);else body.push(ln)}
   const st2=story();st2.rounds.push({who:'ai',text:body.join('\n').trim()});st2.opts=opts.slice(0,4);
-  saveStory(st2);renderStory();
+  saveStory(st2);renderStory();maybeSummarize();socialAfterPlot();
  }catch(e){const l=document.getElementById('storyLoading');if(l)l.remove();toast(e.message)}
  storyBusy=false;}
 
@@ -1709,6 +1709,50 @@ function toggleCustomBook(i){const list=customBooks();list[i].on=!list[i].on;
 function delCustomBook(i){if(!confirm('删除这本世界书？'))return;
  const list=customBooks();list.splice(i,1);
  localStorage.setItem('mp_wb_custom',JSON.stringify(list));openSub('worldbook')}
+
+
+/* ===== 主线总结 / 重生成 / 剧情后社交 ===== */
+async function maybeSummarize(){const st=story();if(!st)return;
+ if(!pref('autoSummary',true))return;
+ const n=st.rounds.length;
+ if(n<10||n%10!==0||st.summarizedAt===n)return;
+ try{const text=await callApi([{role:'system',content:'把剧情总结成300字内：人物关系进展、重要事件、约定、情绪状态。只输出总结。'},
+  {role:'user',content:(st.summary?'旧总结：'+st.summary+'\n':'')+st.rounds.slice(-20).map(r=>(r.who==='me'?'C：':'剧情：')+r.text).join('\n')}],'system');
+  const st2=story();st2.summary=text;st2.summarizedAt=n;saveStory(st2);
+  toast('剧情已自动总结，之后不会忘设定');
+ }catch(e){}}
+function regenRound(){const st=story();if(!st||storyBusy)return;
+ const last=st.rounds[st.rounds.length-1];
+ if(!last||last.who!=='ai'){toast('没有可重生成的回合');return}
+ st.rounds.pop();st.opts=[];saveStory(st);renderStory();
+ aiStory('请重新写这一回合，换一种写法。')}
+async function socialAfterPlot(){
+ if(pref('npcOff',false))return;
+ const freq=pref('afterPlot','偶尔');
+ const chance=freq==='频繁'?0.8:freq==='经常'?0.45:0.2;
+ if(Math.random()>chance)return;
+ const apps=[['xhs','freq_xhs'],['weibo','freq_weibo'],['wx','freq_wx']]
+  .filter(a=>pref(a[1],'偶尔')!=='关');
+ if(!apps.length)return;
+ const app=apps[Math.floor(Math.random()*apps.length)][0];
+ try{
+  if(app==='xhs'){const text=await callApi([{role:'system',content:'生成1条小红书笔记，作者张月或邝玲玲，女生日常，和刚发生的剧情有关。只输出JSON对象，字段author,cover,title,body。'},
+   {role:'user',content:'剧情刚推进了一回合'}],'system');
+   const a=JSON.parse(text.replace(/```json|```/g,'').trim());
+   const notes=xhsNotes();notes.unshift({who:a.author==='邝玲玲'?'kuang':'zhangyue',
+    cover:a.cover,title:a.title,body:a.body,bg:'linear-gradient(150deg,#f2a7bb,#e56b8c)',
+    likes:Math.floor(Math.random()*60)+3,cmts:[]});
+   localStorage.setItem('mp_xhs',JSON.stringify(notes));
+   toast('小红书有新笔记');}
+  else if(app==='weibo'){const text=await callApi([{role:'system',content:'生成1条微博，作者张月或邝玲玲，女生日常短句，和剧情有关。只输出JSON对象，字段author,text。'},
+   {role:'user',content:'剧情刚推进'}],'system');
+   const a=JSON.parse(text.replace(/```json|```/g,'').trim());
+   const posts=wbPosts();posts.unshift({who:a.author==='邝玲玲'?'kuang':'zhangyue',
+    author:a.author,time:'刚刚',text:a.text,fwd:0,cmt:0,like:0,ts:Date.now()/1000});
+   localStorage.setItem('mp_weibo',JSON.stringify(posts));
+   toast('微博有新动态');}
+  else{localStorage.removeItem('mp_proactive');proactiveCheck()}
+ }catch(e){}}
 
 /* 时钟与日期 */
 function tick(){const d=new Date();
