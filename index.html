@@ -1255,17 +1255,26 @@ function saveFish(){const c={key:document.getElementById('fishKey').value.trim()
 let fishAudio=null;
 async function speakText(who,text){const c=fishCfg();
  if(!c.key){toast('先在设置 → 语音填 Fish API Key');return}
+ if(!fishAudio)fishAudio=new Audio();
+ fishAudio.pause();fishAudio.src='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';
+ fishAudio.play().catch(()=>{});
  toast('生成语音中…');
- try{const body={text:text.slice(0,500),format:'mp3',mp3_bitrate:128};
-  const ref=c[who];if(ref)body.reference_id=ref;
+ const model=c.model||'s2.1-pro-free';
+ async function tts(m){const body={text:text.slice(0,500),format:'mp3'};
+  if(!m.startsWith('s3'))body.mp3_bitrate=128;
+  const ref=c[who];if(ref)body.reference_id=ref.trim();
   const r=await fetch('https://api.fish.audio/v1/tts',{method:'POST',
-   headers:{'Content-Type':'application/json','Authorization':'Bearer '+c.key,
-    'model':c.model||'s2.1-pro-free'},body:JSON.stringify(body)});
-  if(!r.ok)throw new Error('Fish 返回 '+r.status+'，检查 Key 和音色 ID');
-  const url=URL.createObjectURL(await r.blob());
-  if(fishAudio)fishAudio.pause();
-  fishAudio=new Audio(url);await fishAudio.play();toast('正在播放');
- }catch(e){toast(e.message)}}
+   headers:{'Content-Type':'application/json','Authorization':'Bearer '+c.key.trim(),'model':m},
+   body:JSON.stringify(body)});
+  if(!r.ok){const tx=(await r.text()).slice(0,120);throw new Error(m+' 返回 '+r.status+' '+tx)}
+  return await r.blob()}
+ try{let blob;
+  try{blob=await tts(model)}
+  catch(e){if(model==='s2.1-pro-free')throw e;
+   toast(model+' 不行，换 s2.1-pro-free 重试…');blob=await tts('s2.1-pro-free')}
+  fishAudio.src=URL.createObjectURL(blob);
+  await fishAudio.play();toast('正在播放');
+ }catch(e){toast('语音失败：'+e.message)}}
 
 
 /* ===== 娱乐 App ===== */
