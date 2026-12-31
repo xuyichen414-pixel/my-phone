@@ -319,7 +319,7 @@ textarea.field{line-height:1.6;resize:vertical}
     </div>
     <div class="lgroup">语音、图片与音乐</div>
     <div class="lcard">
-      <div class="lrow" onclick="toast('Fish 语音下一阶段接')"><span class="lic" style="background:#e6f5ef"><svg viewBox="0 0 48 48" fill="#2f9e7e"><path d="M8 19v10h7l12 10V9L15 19z"/><path d="M32 16a11 11 0 0 1 0 16M37 11a18 18 0 0 1 0 26" fill="none" stroke="#2f9e7e" stroke-width="3.4" stroke-linecap="round"/></svg></span>语音<span class="val">Fish Audio</span><span class="arr">›</span></div>
+      <div class="lrow" onclick="openSub('voice')"><span class="lic" style="background:#e6f5ef"><svg viewBox="0 0 48 48" fill="#2f9e7e"><path d="M8 19v10h7l12 10V9L15 19z"/><path d="M32 16a11 11 0 0 1 0 16M37 11a18 18 0 0 1 0 26" fill="none" stroke="#2f9e7e" stroke-width="3.4" stroke-linecap="round"/></svg></span>语音<span class="val">Fish Audio</span><span class="arr">›</span></div>
       <div class="lrow" onclick="toast('生图下一阶段接')"><span class="lic" style="background:#eef4fb"><svg viewBox="0 0 48 48"><rect x="6" y="9" width="36" height="30" rx="5" fill="none" stroke="#5b8dd9" stroke-width="3.4"/><circle cx="17" cy="19" r="3.6" fill="#5b8dd9"/><path d="M8 36l11-10 8 7 6-5 7 6" fill="none" stroke="#5b8dd9" stroke-width="3.4" stroke-linecap="round"/></svg></span>生图<span class="val">关闭</span><span class="arr">›</span></div>
       <div class="lrow" onclick="toast('音乐下一阶段做')"><span class="lic" style="background:#fdeef4"><svg viewBox="0 0 48 48" fill="#e56b8c"><path d="M19 38V12l20-4v24" fill="none" stroke="#e56b8c" stroke-width="3.6" stroke-linecap="round"/><circle cx="13" cy="38" r="6"/><circle cx="33" cy="32" r="6"/></svg></span>音乐<span class="val">试听片段</span><span class="arr">›</span></div>
     </div>
@@ -570,11 +570,12 @@ function msgHtml(m){
  if(m[0]==='t')return `<div class="tstamp">${m[1]}</div>`;
  if(m[0]==='me')return `<div class="msg me">${avHtml(PEOPLE.me)}<div class="bub">${m[1]}</div></div>`;
  if(m[0]==='voice'){const p=PEOPLE[curChat==='group'?'zhangyue':curChat];
-  return `<div class="msg">${avHtml(p)}<div class="bub voice-bub" onclick="toast('语音下一阶段接 Fish')"><svg width="20" height="20" viewBox="0 0 48 48" fill="none" stroke="#333" stroke-width="4" stroke-linecap="round"><path d="M16 18a10 10 0 0 1 0 12M24 13a17 17 0 0 1 0 22M32 8a24 24 0 0 1 0 32"/></svg><span class="sec">${m[1]}″</span></div><span class="reddot" style="margin-top:16px"></span></div>`}
+  return `<div class="msg">${avHtml(p)}<div class="bub voice-bub" onclick="speakText(curChat==='group'?'zhangyue':curChat,'宝贝，我到家啦，你吃饭没有')"><svg width="20" height="20" viewBox="0 0 48 48" fill="none" stroke="#333" stroke-width="4" stroke-linecap="round"><path d="M16 18a10 10 0 0 1 0 12M24 13a17 17 0 0 1 0 22M32 8a24 24 0 0 1 0 32"/></svg><span class="sec">${m[1]}″</span></div><span class="reddot" style="margin-top:16px"></span></div>`}
  if(m[0]==='rp'){const p=PEOPLE[curChat==='group'?'zhangyue':curChat];
   return `<div class="msg">${avHtml(p)}<div class="rp" onclick="toast('红包下一阶段能拆')"><div class="top"><div class="coin">¥</div><div><div class="t1">${m[1]}</div><div class="t2">领取红包</div></div></div><div class="bot">微信红包</div></div></div>`}
  const p=PEOPLE[m[0]==='her'?curChat:m[0]];
- return `<div class="msg">${avHtml(p)}<div class="bub">${m[1]}</div></div>`;
+ const who=m[0]==='her'?curChat:m[0];
+ return `<div class="msg">${avHtml(p)}<div class="bub" title="点一下听语音" onclick="speakText('${who}',this.textContent)">${m[1]}</div></div>`;
 }
 function openChat(id){curChat=id;
  document.getElementById('chatName').textContent=id==='group'?'我们仨(3)':PEOPLE[id].name;
@@ -757,6 +758,18 @@ function openSub(name){curSub=name;const B=document.getElementById('subBody'),T=
    '<div class="lgroup">记忆</div><div class="lcard">'+
    `<div class="lrow"><span>自动总结剧情<span class="sub">每 30 回合把已发生剧情压成摘要，省上下文。</span></span>${sw('summary',true)}</div></div>`;
   const pa=profileFor('main');const el=document.getElementById('mainApiVal');if(el)el.textContent=pa.name||'跟随当前';
+ }else if(name==='voice'){T.textContent='语音';const c=fishCfg();
+  B.innerHTML='<div style="font-size:14px;color:#6e6e73;line-height:1.7;margin:6px 4px 16px">用 Fish Audio 给她们配音。Key 只存在这台手机浏览器里。填好后，微信里点她们的消息气泡就能听语音。</div>'+
+   '<div class="lgroup">Fish Audio</div><div class="lcard">'+
+   `<div class="lrow"><span>API Key</span><input id="fishKey" type="password" value="${c.key||''}" placeholder="在 fish.audio 获取" style="flex:1;border:0;outline:none;text-align:right;font-size:15px;margin-left:12px"></div>`+
+   `<div class="lrow"><span>模型</span><select id="fishModel" style="flex:1;border:0;outline:none;text-align:right;font-size:15px;background:none;margin-left:12px">`+
+   ['s2.1-pro-free','s3-pro-free','s2.1-pro','s3-pro','s2-pro'].map(mo=>`<option ${c.model===mo?'selected':''}>${mo}</option>`).join('')+'</select></div></div>'+
+   '<div class="lgroup">每位女主的音色 reference_id</div><div class="lcard">'+
+   `<div class="lrow"><span>张月</span><input id="fishZy" value="${c.zhangyue||''}" placeholder="留空用默认女声" style="flex:1;border:0;outline:none;text-align:right;font-size:15px;margin-left:12px"></div>`+
+   `<div class="lrow"><span>邝玲玲</span><input id="fishK" value="${c.kuang||''}" placeholder="留空用默认女声" style="flex:1;border:0;outline:none;text-align:right;font-size:15px;margin-left:12px"></div></div>`+
+   '<button onclick="saveFish()" style="width:100%;height:52px;border:0;border-radius:16px;background:#b04a52;color:#fff;font-size:17px;cursor:pointer;margin-top:20px">保存</button>'+
+   '<button onclick="saveFish();speakText(\'zhangyue\',\'宝贝，我到家啦，你吃饭没有\')" style="width:100%;height:52px;border:1px solid #e5d9dc;border-radius:16px;background:#fff;font-size:17px;cursor:pointer;margin-top:12px">试听张月的声音</button>'+
+   '<div style="font-size:13px;color:#8e8e93;line-height:1.7;margin-top:14px">带 free 的模型免费试用；正式模型按 Fish 官网计费。音色 ID 在 fish.audio 音色库里复制。</div>';
  }else{T.textContent='社交 App';
   const apps=[['微信','人物主动来找你','wx'],['小红书','人物发笔记','xhs'],['微博','出新帖子、新话题','wb'],['微信群聊','群里自己聊几句','grp']];
   B.innerHTML='<div class="lgroup">主动更新</div><div class="lcard">'+
@@ -1030,6 +1043,29 @@ async function syncWeibo(silent){
   saveWb(posts);renderWeibo();
   if(!silent)toast(added?('同步到 '+added+' 条新微博'):'已经是最新了');
  }catch(e){if(!silent)toast('同步源还没更新，稍后再试')}}
+
+
+/* ===== Fish Audio 语音 ===== */
+function fishCfg(){try{return JSON.parse(localStorage.getItem('mp_fish')||'{}')}catch(e){return{}}}
+function saveFish(){const c={key:document.getElementById('fishKey').value.trim(),
+ model:document.getElementById('fishModel').value,
+ zhangyue:document.getElementById('fishZy').value.trim(),
+ kuang:document.getElementById('fishK').value.trim()};
+ localStorage.setItem('mp_fish',JSON.stringify(c));toast('语音设置已保存')}
+let fishAudio=null;
+async function speakText(who,text){const c=fishCfg();
+ if(!c.key){toast('先在设置 → 语音填 Fish API Key');return}
+ toast('生成语音中…');
+ try{const body={text:text.slice(0,500),format:'mp3',mp3_bitrate:128};
+  const ref=c[who];if(ref)body.reference_id=ref;
+  const r=await fetch('https://api.fish.audio/v1/tts',{method:'POST',
+   headers:{'Content-Type':'application/json','Authorization':'Bearer '+c.key,
+    'model':c.model||'s2.1-pro-free'},body:JSON.stringify(body)});
+  if(!r.ok)throw new Error('Fish 返回 '+r.status+'，检查 Key 和音色 ID');
+  const url=URL.createObjectURL(await r.blob());
+  if(fishAudio)fishAudio.pause();
+  fishAudio=new Audio(url);await fishAudio.play();toast('正在播放');
+ }catch(e){toast(e.message)}}
 
 /* 时钟与日期 */
 function tick(){const d=new Date();
