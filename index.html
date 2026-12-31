@@ -660,14 +660,6 @@ document.getElementById('lunaDock').innerHTML=
  lunaBtn('浏览器','<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="19" fill="#fff"/><circle cx="24" cy="24" r="19" fill="none" stroke="#2f7fe0" stroke-width="2.6"/><path d="M33 15l-5.5 12.5L15 33l5.5-12.5z" fill="#e56b8c"/><path d="M33 15l-5.5 12.5-3.5-3.5z" fill="#2f7fe0"/></svg>',"openBrowser()")+
  lunaBtn('微信',imgIc('wechat'),"go('wechat')",3);
 
-document.getElementById('lunaGrid3').innerHTML=
- lunaBtn('日历','<svg viewBox="0 0 48 48"><rect x="6" y="9" width="36" height="33" rx="7" fill="#fff"/><path d="M6 19h36" stroke="#e56b8c" stroke-width="3"/><text x="24" y="37" font-size="17" font-weight="700" fill="#e56b8c" text-anchor="middle">31</text></svg>',"openCalendar()")+
- lunaBtn('相册','<svg viewBox="0 0 48 48"><rect x="5" y="5" width="38" height="38" rx="10" fill="#fff"/><circle cx="24" cy="17" r="5" fill="#f6c453"/><circle cx="15" cy="24" r="5" fill="#e56b8c"/><circle cx="33" cy="24" r="5" fill="#7fc8bc"/><circle cx="24" cy="32" r="5" fill="#6aa9e0"/></svg>',"openAlbum()")+
- lunaBtn('Threads',imgIc('threads'),"toast('Threads 还没做，先去微博小红书逛逛')")+
- lunaBtn('恋爱日常','<svg viewBox="0 0 48 48" fill="#e56b8c"><path d="M24 42S6 30 6 17.5A9.5 9.5 0 0 1 24 12a9.5 9.5 0 0 1 18 5.5C42 30 24 42 24 42z"/></svg>',"go('love');renderLove()");
-document.getElementById('lunaGrid4').innerHTML=
- lunaBtn('电话','<svg viewBox="0 0 48 48"><rect x="4" y="4" width="40" height="40" rx="11" fill="#34c759"/><path d="M15 12c1.8 0 4 4.6 4 6.4 0 2.3-2.3 3.4-2.3 5.4 0 3 4.9 8.2 8 8.2 2 0 3.1-2.3 5.4-2.3 1.8 0 6.4 2.2 6.4 4 0 3.4-3.6 5.3-6.6 5.3C20.6 39 9 27.4 9 18.6 9 15.6 11.6 12 15 12z" fill="#fff"/></svg>',"go('phone')")+
- lunaBtn('收藏夹','<svg viewBox="0 0 48 48" fill="#f6c453"><path d="M24 5l5.6 12.2L43 19l-10 9 2.8 13.2L24 34.6 12.2 41.2 15 28 5 19l13.4-1.8z"/></svg>',"go('favorites');renderFavs()");
 let clockPage=1;
 function toggleClockPage(){clockPage=clockPage===1?2:1;
  document.getElementById('clockPage1').style.display=clockPage===1?'':'none';
