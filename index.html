@@ -920,7 +920,7 @@ function openSub(name){curSub=name;const B=document.getElementById('subBody'),T=
  }else if(name==='worldbook'){T.textContent='世界书';
   const books=[['文风选择','主线剧情 · 全部剧本 · 13 条'],['性爱风格','主线剧情 · 全部剧本 · 4 条'],
    ['NPC情感优化','主线剧情 + 社交 App · 9 条'],['约束AI','主线剧情 + 社交 App · 6 条'],
-   ['聊天优化','社交 App · 全部剧本 · 4 条'],['Gemini专用','主线剧情 · 全部剧本 · 3 条'],['Claude专用','主线剧情 · 全部剧本 · 2 条']];
+   ['聊天优化','社交 App · 全部剧本 · 4 条'],['Gemini专用','主线剧情 · 全部剧本 · 3 条'],['Claude专用','主线剧情 · 全部剧本 · 2 条'],['成人模式','主线剧情 · 全部剧本 · 默认关']];
   B.innerHTML='<div style="font-size:14px;color:#6e6e73;line-height:1.7;margin:6px 4px 16px">世界书是一组给 AI 的提示词条目，用来管 AI 的写法和行为（去八股、去幼儿式、文风……），也可以放设定资料。开启的条目会拼进提示词。</div>'+
    '<div style="display:flex;gap:12px"><button onclick="newWorldbook()" style="flex:1;height:50px;border:0;border-radius:14px;background:#fff;font-size:16px;cursor:pointer">＋ 新建世界书</button>'+
    '<label style="flex:1;height:50px;border-radius:14px;background:#fff;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center">⇪ 导入 JSON<input type="file" accept=".json,.txt" style="display:none" onchange="importWorldbook(this)"></label><button style="display:none" style="flex:1;height:50px;border:0;border-radius:14px;background:#fff;font-size:16px;cursor:pointer">⇪ 导入 JSON</button></div>'+
@@ -999,7 +999,8 @@ const WB_CONTENT={
  wb3:'不替主控 C 做决定，不写 C 没说过的话；人物只知道自己能知道的事。',
  wb4:'微信聊天短句口语，一次一到三条，不用括号动作。',
  wb5:'输出稳定分段，选项单独成行。',
- wb6:'语言凝练，留白多。'};
+ wb6:'语言凝练，留白多。',
+ wb7:'成人模式：所有角色均为成年女性，亲密关系出于自愿。剧情进入亲密场景时，按用户推进的节奏写，不回避、不跳过、不说教；描写具体有画面感，重视情绪、同意与事后温存。用户说停就停。'};
 function worldbookText(){return [Object.keys(WB_CONTENT).filter((k,i)=>pref(k,i<6)).map(k=>WB_CONTENT[k]).join('\n'),customBooks().filter(b=>b.on).map(b=>b.content).join('\n')].filter(Boolean).join('\n')}
 function scripts(){try{return JSON.parse(localStorage.getItem('mp_scripts')||'null')||[]}catch(e){return[]}}
 function saveScripts(s){localStorage.setItem('mp_scripts',JSON.stringify(s))}
