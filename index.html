@@ -726,8 +726,10 @@ let curChat='zhangyue';
 function msgHtml(m){
  if(m[0]==='t')return `<div class="tstamp">${m[1]}</div>`;
  if(m[0]==='me')return `<div class="msg me">${avHtml(PEOPLE.me)}<div class="bub">${m[1]}</div></div>`;
- if(m[0]==='voice'){const p=PEOPLE[curChat==='group'?'zhangyue':curChat];
-  return `<div class="msg">${avHtml(p)}<div class="bub voice-bub" onclick="speakText(curChat==='group'?'zhangyue':curChat,'宝贝，我到家啦，你吃饭没有')"><svg width="20" height="20" viewBox="0 0 48 48" fill="none" stroke="#333" stroke-width="4" stroke-linecap="round"><path d="M16 18a10 10 0 0 1 0 12M24 13a17 17 0 0 1 0 22M32 8a24 24 0 0 1 0 32"/></svg><span class="sec">${m[1]}″</span></div><span class="reddot" style="margin-top:16px"></span></div>`}
+ if(m[0]==='voice'){const who=m[3]||(curChat==='group'?'zhangyue':curChat);const p=PEOPLE[who];
+  const txt=(m[2]||'宝贝，我到家啦，你吃饭没有').replace(/'/g,'');
+  const wpx=Math.min(200,70+ +m[1]*9);
+  return `<div class="msg">${avHtml(p)}<div><div class="bub voice-bub" style="width:${wpx}px;cursor:pointer" onclick="this.nextElementSibling.style.display='none';speakText('${who}','${txt}')"><svg width="20" height="20" viewBox="0 0 48 48" fill="none" stroke="#333" stroke-width="4" stroke-linecap="round"><path d="M16 18a10 10 0 0 1 0 12M24 13a17 17 0 0 1 0 22M32 8a24 24 0 0 1 0 32"/></svg><span class="sec">${m[1]}″</span></div><span class="reddot" style="float:right;margin:-34px -18px 0 0"></span><div style="font-size:12px;color:#999;margin-top:4px;cursor:pointer" onclick="this.textContent='${txt}'">转文字</div></div></div>`}
  if(m[0]==='rp-me')return `<div class="msg me">${avHtml(PEOPLE.me)}<div class="rp"><div class="top"><div class="coin">¥</div><div><div class="t1">${m[1]}</div><div class="t2">微信红包</div></div></div><div class="bot">微信红包</div></div></div>`;
  if(m[0]==='rp'){const p=PEOPLE[curChat==='group'?'zhangyue':curChat];
   return `<div class="msg">${avHtml(p)}<div class="rp" onclick="showRedPacket(this.dataset.t||'恭喜发财')" data-t="请宝贝吃饭"><div class="top"><div class="coin">¥</div><div><div class="t1">${m[1]}</div><div class="t2">领取红包</div></div></div><div class="bot">微信红包</div></div></div>`}
@@ -847,6 +849,7 @@ function historyFor(id){
  for(const m of CHATS[id].slice(-30)){
   if(m[0]==='me')msgs.push({role:'user',content:m[1]});
   else if(m[0]==='her')msgs.push({role:'assistant',content:m[1]});
+  else if(m[0]==='voice'&&m[2])msgs.push({role:'assistant',content:m[2]});
   else if(id==='group'&&(m[0]==='zhangyue'||m[0]==='kuang'))
    msgs.push({role:'assistant',content:PEOPLE[m[0]].name+'：'+m[1]});
  }
@@ -864,7 +867,11 @@ async function aiReply(id){
     const mm=line.match(/^(张月|邝玲玲)[：:]\s*(.*)$/);
     if(mm)CHATS[id].push([mm[1]==='张月'?'zhangyue':'kuang',mm[2]]);
     else CHATS[id].push(['zhangyue',line]);
-   }else CHATS[id].push(['her',line.replace(/^[^：:]{1,6}[：:]\s*/,'')]);
+   }else{const clean=line.replace(/^[^：:]{1,6}[：:]\s*/,'');
+    const fish=fishCfg();
+    if(fish.key&&clean.length<=28&&Math.random()<0.28)
+     CHATS[id].push(['voice',String(Math.max(2,Math.round(clean.length/3.2))),clean,id]);
+    else CHATS[id].push(['her',clean]);}
    if(curChat===id){document.getElementById('chatBody').innerHTML=CHATS[id].map(msgHtml).join('');
     const b=document.getElementById('chatBody');b.scrollTop=b.scrollHeight;}
    persistChats();
