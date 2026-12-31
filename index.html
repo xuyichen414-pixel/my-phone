@@ -689,7 +689,7 @@ function renderWx(){
    if(s.id==='group')return `<div class="sess" onclick="openChat('group')"><div class="av" style="background:linear-gradient(140deg,#f2a7bb,#7fc8bc)">仨</div>
     <div class="mid"><div class="name">我们仨</div><div class="prev">${s.prev}</div></div><div class="time">${s.time}</div></div>`;
    const p=PEOPLE[s.id];
-   return `<div class="sess" onclick="openChat('${s.id}')"><div class="av" style="background:${p.color}">${p.ini}${unreadMap()[s.id]?`<span class="badge">${unreadMap()[s.id]}</span>`:''}</div>
+   return `<div class="sess" onclick="openChat('${s.id}')"><div style="position:relative;flex:none">${avHtml(p)}${unreadMap()[s.id]?`<span class="badge" style="position:absolute;top:-6px;right:-6px">${unreadMap()[s.id]}</span>`:''}</div>
     <div class="mid"><div class="name">${p.name}</div><div class="prev">${s.prev}</div></div><div class="time">${s.time}</div></div>`}).join('')+'</div>';
  }else if(curTab===1){title.textContent='通讯录';
   m.innerHTML='<div class="search"><svg width="16" height="16" viewBox="0 0 48 48" style="vertical-align:-2px"><circle cx="21" cy="21" r="13" fill="none" stroke="#9b9b9b" stroke-width="4.4"/><line x1="31" y1="31" x2="42" y2="42" stroke="#9b9b9b" stroke-width="4.8" stroke-linecap="round"/></svg> 搜索</div><div class="list" style="background:#ededed"><div class="sec-title">K</div>'+
