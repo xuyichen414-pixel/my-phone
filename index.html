@@ -723,13 +723,13 @@ const CHATS={
  group:[['t','昨天 21:03'],['kuang','妹妹周末回家，你也一起来'],['zhangyue','姐姐我也想喝汤'],['me','那周六一起回去']]
 };
 let curChat='zhangyue';
-function msgHtml(m){
+function msgHtml(m,idx){
  if(m[0]==='t')return `<div class="tstamp">${m[1]}</div>`;
  if(m[0]==='me')return `<div class="msg me">${avHtml(PEOPLE.me)}<div class="bub">${m[1]}</div></div>`;
  if(m[0]==='voice'){const who=m[3]||(curChat==='group'?'zhangyue':curChat);const p=PEOPLE[who];
   const txt=(m[2]||'宝贝，我到家啦，你吃饭没有').replace(/'/g,'');
   const wpx=Math.min(200,70+ +m[1]*9);
-  return `<div class="msg">${avHtml(p)}<div><div class="bub voice-bub" style="width:${wpx}px;cursor:pointer" onclick="this.nextElementSibling.style.display='none';speakText('${who}','${txt}')"><svg width="20" height="20" viewBox="0 0 48 48" fill="none" stroke="#333" stroke-width="4" stroke-linecap="round"><path d="M16 18a10 10 0 0 1 0 12M24 13a17 17 0 0 1 0 22M32 8a24 24 0 0 1 0 32"/></svg><span class="sec">${m[1]}″</span></div><span class="reddot" style="float:right;margin:-34px -18px 0 0"></span><div style="font-size:12px;color:#999;margin-top:4px;cursor:pointer" onclick="this.textContent='${txt}'">转文字</div></div></div>`}
+  return `<div class="msg">${avHtml(p)}<div><div class="bub voice-bub" style="width:${wpx}px;cursor:pointer" onclick="playVoice(${idx},'${who}','${txt}',this)"><svg width="20" height="20" viewBox="0 0 48 48" fill="none" stroke="#333" stroke-width="4" stroke-linecap="round"><path d="M16 18a10 10 0 0 1 0 12M24 13a17 17 0 0 1 0 22M32 8a24 24 0 0 1 0 32"/></svg><span class="sec">${m[1]}″</span></div>${m[4]?'':'<span class="reddot" style="float:right;margin:-34px -18px 0 0"></span>'}<div style="font-size:12px;color:#999;margin-top:4px;cursor:pointer" onclick="this.textContent='${txt}'">转文字</div></div></div>`}
  if(m[0]==='rp-me')return `<div class="msg me">${avHtml(PEOPLE.me)}<div class="rp"><div class="top"><div class="coin">¥</div><div><div class="t1">${m[1]}</div><div class="t2">微信红包</div></div></div><div class="bot">微信红包</div></div></div>`;
  if(m[0]==='rp'){const p=PEOPLE[curChat==='group'?'zhangyue':curChat];
   return `<div class="msg">${avHtml(p)}<div class="rp" onclick="showRedPacket(this.dataset.t||'恭喜发财')" data-t="请宝贝吃饭"><div class="top"><div class="coin">¥</div><div><div class="t1">${m[1]}</div><div class="t2">领取红包</div></div></div><div class="bot">微信红包</div></div></div>`}
@@ -739,7 +739,7 @@ function msgHtml(m){
 }
 function openChat(id){curChat=id;setUnread(id,0);
  document.getElementById('chatName').textContent=id==='group'?'我们仨(3)':PEOPLE[id].name;
- document.getElementById('chatBody').innerHTML=CHATS[id].map(msgHtml).join('');
+ document.getElementById('chatBody').innerHTML=CHATS[id].map((m,i)=>msgHtml(m,i)).join('');
  go('chat');const b=document.getElementById('chatBody');b.scrollTop=b.scrollHeight;
 }
 const inp=document.getElementById('chatInput');
@@ -748,7 +748,7 @@ inp.addEventListener('input',()=>{const has=inp.value.trim().length>0;
  document.getElementById('plusBtn').style.display=has?'none':''});
 function sendMsg(){const v=inp.value.trim();if(!v)return;
  CHATS[curChat].push(['me',v]);inp.value='';inp.dispatchEvent(new Event('input'));
- document.getElementById('chatBody').innerHTML=CHATS[curChat].map(msgHtml).join('');
+ document.getElementById('chatBody').innerHTML=CHATS[curChat].map((m,i)=>msgHtml(m,i)).join('');
  const b=document.getElementById('chatBody');b.scrollTop=b.scrollHeight;
  persistChats();
  clearTimeout(replyTimer);const id=curChat;
@@ -872,7 +872,7 @@ async function aiReply(id){
     if(fish.key&&clean.length<=28&&Math.random()<0.28)
      CHATS[id].push(['voice',String(Math.max(2,Math.round(clean.length/3.2))),clean,id]);
     else CHATS[id].push(['her',clean]);}
-   if(curChat===id){document.getElementById('chatBody').innerHTML=CHATS[id].map(msgHtml).join('');
+   if(curChat===id){document.getElementById('chatBody').innerHTML=CHATS[id].map((m,i)=>msgHtml(m,i)).join('');
     const b=document.getElementById('chatBody');b.scrollTop=b.scrollHeight;}
    persistChats();
    await new Promise(r=>setTimeout(r,650));
@@ -1419,7 +1419,7 @@ function togglePlus(){const el=document.getElementById('plusPanel');
 function balance(){return parseFloat(localStorage.getItem('mp_balance')||'520')}
 function addBalance(n){localStorage.setItem('mp_balance',String(balance()+n))}
 function pushChatMsg(m){CHATS[curChat].push(m);persistChats();
- document.getElementById('chatBody').innerHTML=CHATS[curChat].map(msgHtml).join('');
+ document.getElementById('chatBody').innerHTML=CHATS[curChat].map((m,i)=>msgHtml(m,i)).join('');
  const b=document.getElementById('chatBody');b.scrollTop=b.scrollHeight}
 function persistChats(){try{localStorage.setItem('mp_chats',JSON.stringify(CHATS))}catch(e){}}
 function sendRedPacket(){document.getElementById('plusPanel').style.display='none';
@@ -1946,6 +1946,12 @@ function setUnread(id,n){const m=unreadMap();m[id]=n;localStorage.setItem('mp_un
 function addUnread(id){const m=unreadMap();m[id]=(m[id]||0)+1;localStorage.setItem('mp_unread',JSON.stringify(m));renderWechat()}
 
 try{Object.keys(localStorage).filter(k=>k.startsWith('mp_voice_')).forEach(k=>localStorage.removeItem(k))}catch(e){}
+
+function playVoice(idx,who,txt,el){
+ const m=CHATS[curChat][idx];if(m){m[4]=1;persistChats()}
+ const dot=el.parentElement.querySelector('.reddot');if(dot)dot.remove();
+ speakText(who,txt)}
+
 /* 时钟与日期 */
 function tick(){const d=new Date();
  const hh=String(d.getHours()).padStart(2,'0'),mm=String(d.getMinutes()).padStart(2,'0');
