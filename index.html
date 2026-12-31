@@ -2082,7 +2082,7 @@ function viewLedger(){const st=story();
 (function(){const list=scripts();
  if(list.some(s=>s.id==='s-fayou'))return;
  list.unshift({id:'s-fayou',title:'法友模拟器 · 女同版',
-  intro:'成人向。你与张月从陌生人相遇，约定只做身体关系、不谈恋爱：不查岗、不吃醋、不见朋友。关系分阶段推进：相遇→试探→确立约定→日常拉扯→动摇→结局（BE 各自离开 / HE 认真在一起）。每回合结尾用状态栏记录：阶段、亲密度（0-100）、张月情绪、你的选择倾向。账本同步记录阶段与约定。所有角色成年、自愿，用户说停就停。',
+  intro:'成人向。你与张月从陌生人相遇，约定只做身体关系、不谈恋爱：不查岗、不吃醋、不见朋友。关系分阶段推进：相遇→试探→确立约定→日常拉扯→动摇→结局（BE 各自离开 / HE 认真在一起）。每回合结尾用状态栏记录：阶段、亲密度（0-100）、张月情绪、你的选择倾向。账本同步记录阶段与约定。所有角色成年、自愿，用户说停就停。亲密戏写具体过程，不跳过、不省略。',
   tags:['成人','女同','拉扯'],
   opening:'深夜十一点，你在便利店门口躲雨，手机只剩百分之三的电。玻璃门被推开，张月收起伞进来，头发湿了一半，看了你一眼：「没带伞？」她买了两罐热咖啡，把一罐推到你面前，「顺路的话，我送你。先说好，我不谈恋爱。」'});
  saveScripts(list)})();
@@ -2095,6 +2095,11 @@ function viewLedger(){const st=story();
    .replace(/C 在/g,'你在').replace(/C 一眼/g,'你一眼').replace(/C 面前/g,'你面前')
    .replace(/C 和/g,'你和');changed=true}})});
  if(changed)saveScripts(list)}catch(e){}})();
+
+
+/* 法友剧本尺度迁移 */
+(function(){try{const list=scripts();const s=list.find(x=>x.id==='s-fayou');
+ if(s&&!s.intro.includes('具体过程')){s.intro+='亲密戏写具体过程，不跳过、不省略。';saveScripts(list)}}catch(e){}})();
 
 /* 时钟与日期 */
 function tick(){const d=new Date();
