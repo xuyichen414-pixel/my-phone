@@ -138,6 +138,27 @@ body{font-family:-apple-system,"SF Pro Text","PingFang SC","Microsoft YaHei",san
  border:1px solid rgba(255,255,255,.5);border-radius:40px;display:grid;grid-template-columns:repeat(4,1fr);padding:14px 16px;box-shadow:0 12px 30px rgba(70,60,80,.18)}
 .luna-dock .luna-app span{display:none}
 .luna-dock .luna-ic{width:60px;height:60px;border-radius:18px}
+
+/* Luna 风设置 */
+.lset{background:#f2f2f7}
+.lset-scroll{flex:1;overflow-y:auto;padding:4px 16px 44px}
+.lset h1{font-size:30px;font-weight:700;margin:8px 2px 16px;color:#1c1c20}
+.lgroup{font-size:13px;color:#8e8e93;margin:22px 4px 8px}
+.lcard{background:#fff;border-radius:18px;overflow:hidden}
+.lrow{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid #f0f0f2;font-size:16px;color:#1c1c20;cursor:pointer}
+.lrow:last-child{border-bottom:0}
+.lrow .lic{width:32px;height:32px;border-radius:9px;display:flex;align-items:center;justify-content:center;flex:none}
+.lrow .lic svg{width:20px;height:20px}
+.lrow .val{margin-left:auto;color:#8e8e93;font-size:14px;text-align:right}
+.lrow .arr{color:#c7c7cc;font-size:17px}
+.lrow .sub{display:block;font-size:12px;color:#8e8e93;margin-top:2px}
+.switch{margin-left:auto;width:52px;height:32px;border-radius:16px;background:#e9e9ee;position:relative;cursor:pointer;flex:none;transition:.2s;border:0}
+.switch::after{content:'';position:absolute;top:2px;left:2px;width:28px;height:28px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.18);transition:.2s}
+.switch.on{background:#34c759}.switch.on::after{left:22px}
+.seg{margin-left:auto;display:flex;background:#f0f0f2;border-radius:11px;padding:3px;flex:none}
+.seg button{border:0;background:none;padding:6px 13px;border-radius:8px;font-size:14px;color:#555;cursor:pointer;font:inherit}
+.seg button.on{background:#1c1c20;color:#fff;font-weight:600}
+.lback{position:absolute;left:14px;font-size:16px;color:#1c1c20;cursor:pointer;background:none;border:0}
 @media (max-width:500px){
  body{background:#000}
  .phone{width:100vw;height:100dvh;max-height:none;border-radius:0;padding:0;box-shadow:none}
@@ -206,11 +227,13 @@ body{font-family:-apple-system,"SF Pro Text","PingFang SC","Microsoft YaHei",san
 
 <div class="homebar light" id="homebar"></div>
 <!-- 设置 -->
-<section class="page" id="settings" style="background:#f2f2f7">
+<section class="page" id="settings-api" style="background:#f2f2f7">
   <div class="status"><span class="clock">10:41</span><span class="icons"><svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="7" width="3" height="5" rx="1"/><rect x="4.5" y="5" width="3" height="7" rx="1"/><rect x="9" y="2.5" width="3" height="9.5" rx="1"/><rect x="13.5" y="0" width="3" height="12" rx="1"/></svg><svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M1.5 4.2a10 10 0 0 1 13 0"/><path d="M4 7a6.2 6.2 0 0 1 8 0"/><circle cx="8" cy="10" r="1.3" fill="currentColor" stroke="none"/></svg><svg width="27" height="13" viewBox="0 0 27 13"><rect x="0.7" y="0.7" width="21" height="11.6" rx="3.5" fill="none" stroke="currentColor" opacity=".45"/><rect x="2.2" y="2.2" width="15" height="8.6" rx="2" fill="currentColor"/><path d="M24.5 4.5v4a2.2 2.2 0 0 0 0-4z" fill="currentColor" opacity=".45"/></svg></span></div>
-  <div class="wx-head" style="background:#f2f2f7;border:0"><button class="back" onclick="go('desktop')">‹</button><span>设置</span></div>
+  <div class="wx-head" style="background:#f2f2f7;border:0"><button class="lback" onclick="go('settings')">‹ 设置</button><span>AI 接口</span></div>
   <div style="flex:1;overflow-y:auto;padding:6px 16px 40px">
-    <div style="font-size:13px;color:#8e8e93;margin:14px 4px 7px">聊天 API（可接多个，点选当前使用）</div>
+    <div style="font-size:13px;color:#8e8e93;margin:14px 4px 7px">每个地方用哪个接口</div>
+    <div style="background:#fff;border-radius:12px;overflow:hidden" id="purposeList"></div>
+    <div style="font-size:13px;color:#8e8e93;margin:22px 4px 7px">我的接口（可接多个，点选当前使用）</div>
     <div id="apiList" style="background:#fff;border-radius:12px;overflow:hidden"></div>
     <button onclick="newProfile()" style="width:100%;margin-top:12px;background:#fff;color:#07c160;border:0;border-radius:12px;height:48px;font-size:16px;cursor:pointer">＋ 添加一个 API</button>
     <div style="font-size:13px;color:#8e8e93;margin:22px 4px 7px">编辑选中的 API</div>
@@ -235,6 +258,49 @@ body{font-family:-apple-system,"SF Pro Text","PingFang SC","Microsoft YaHei",san
       <div onclick="if(confirm('清空全部聊天记录？')){localStorage.removeItem('mp_chats');location.reload()}" style="padding:14px 16px;font-size:16px;color:#fa5151;cursor:pointer">清空聊天记录</div>
     </div>
   </div>
+</section>
+
+<!-- 设置首页 Luna 风 -->
+<section class="page lset" id="settings">
+  <div class="status"><span class="clock">11:05</span><span class="icons"><svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="7" width="3" height="5" rx="1"/><rect x="4.5" y="5" width="3" height="7" rx="1"/><rect x="9" y="2.5" width="3" height="9.5" rx="1"/><rect x="13.5" y="0" width="3" height="12" rx="1"/></svg><svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M1.5 4.2a10 10 0 0 1 13 0"/><path d="M4 7a6.2 6.2 0 0 1 8 0"/><circle cx="8" cy="10" r="1.3" fill="currentColor" stroke="none"/></svg><svg width="27" height="13" viewBox="0 0 27 13"><rect x="0.7" y="0.7" width="21" height="11.6" rx="3.5" fill="none" stroke="currentColor" opacity=".45"/><rect x="2.2" y="2.2" width="15" height="8.6" rx="2" fill="currentColor"/><path d="M24.5 4.5v4a2.2 2.2 0 0 0 0-4z" fill="currentColor" opacity=".45"/></svg></span></div>
+  <div class="wx-head" style="background:#f2f2f7;border:0"><button class="lback" onclick="go('desktop')">‹ 返回</button><span>设置</span></div>
+  <div class="lset-scroll">
+    <div class="lcard" style="padding:18px;display:flex;align-items:center;gap:14px">
+      <div class="av" style="background:linear-gradient(140deg,#8e7cc3,#6a5acd);width:54px;height:54px;font-size:23px;border-radius:50%">C</div>
+      <div><div style="font-size:18px;font-weight:600">C</div>
+      <div style="font-size:13px;color:#8e8e93;margin-top:3px">主控 · 女生</div></div>
+      <span style="margin-left:auto;color:#8e8e93;font-size:14px">本地存档</span>
+    </div>
+    <div class="lgroup">AI</div>
+    <div class="lcard">
+      <div class="lrow" onclick="go('settings-api')"><span class="lic" style="background:#efeafd"><svg viewBox="0 0 48 48" fill="#7a5fd0"><path d="M24 4l4.5 14.5L43 23l-14.5 4.5L24 42l-4.5-14.5L5 23l14.5-4.5z"/></svg></span>AI 接口<span class="val" id="setApiVal">未设置</span><span class="arr">›</span></div>
+      <div class="lrow" onclick="openSub('worldbook')"><span class="lic" style="background:#fbeeee"><svg viewBox="0 0 48 48" fill="none" stroke="#b04a52" stroke-width="3.4" stroke-linecap="round"><path d="M24 12c-4-3.4-9-4.6-15-4.6v27c6 0 11 1.2 15 4.6 4-3.4 9-4.6 15-4.6v-27c-6 0-11 1.2-15 4.6zm0 0v27"/></svg></span>世界书<span class="val">6 本在用</span><span class="arr">›</span></div>
+      <div class="lrow" onclick="openSub('mainline')"><span class="lic" style="background:#fbeeee"><svg viewBox="0 0 48 48"><path d="M30 6a19 19 0 1 0 12 30A15.5 15.5 0 0 1 30 6z" fill="#b04a52"/><ellipse cx="24" cy="25" rx="21" ry="7.5" fill="none" stroke="#b04a52" stroke-width="2.2" transform="rotate(-18 24 25)"/></svg></span>主线剧情<span class="val">每 30 回合总结</span><span class="arr">›</span></div>
+      <div class="lrow" onclick="openSub('social')"><span class="lic" style="background:#fdeef4"><svg viewBox="0 0 48 48" fill="none" stroke="#e56b8c" stroke-width="3.4"><path d="M9 8h30a3 3 0 0 1 3 3v20a3 3 0 0 1-3 3H20l-9 8v-8H9a3 3 0 0 1-3-3V11a3 3 0 0 1 3-3z" transform="translate(0 1)"/></svg></span>社交 App<span class="val">4 个 App 会自己动</span><span class="arr">›</span></div>
+    </div>
+    <div class="lgroup">显示</div>
+    <div class="lcard">
+      <div class="lrow" onclick="toast('换壁纸下一阶段做')"><span class="lic" style="background:#eef4fb"><svg viewBox="0 0 48 48"><rect x="6" y="9" width="36" height="30" rx="5" fill="#a8c4e0"/><circle cx="17" cy="19" r="4" fill="#fff"/><path d="M6 34l11-9 8 6 7-5 10 8v5H6z" fill="#7fc8bc"/></svg></span><span>壁纸<span class="sub">主题色 · 深色/浅色 · 玻璃效果</span></span><span class="arr" style="margin-left:auto">›</span></div>
+    </div>
+    <div class="lgroup">语音、图片与音乐</div>
+    <div class="lcard">
+      <div class="lrow" onclick="toast('Fish 语音下一阶段接')"><span class="lic" style="background:#e6f5ef"><svg viewBox="0 0 48 48" fill="#2f9e7e"><path d="M8 19v10h7l12 10V9L15 19z"/><path d="M32 16a11 11 0 0 1 0 16M37 11a18 18 0 0 1 0 26" fill="none" stroke="#2f9e7e" stroke-width="3.4" stroke-linecap="round"/></svg></span>语音<span class="val">Fish Audio</span><span class="arr">›</span></div>
+      <div class="lrow" onclick="toast('生图下一阶段接')"><span class="lic" style="background:#eef4fb"><svg viewBox="0 0 48 48"><rect x="6" y="9" width="36" height="30" rx="5" fill="none" stroke="#5b8dd9" stroke-width="3.4"/><circle cx="17" cy="19" r="3.6" fill="#5b8dd9"/><path d="M8 36l11-10 8 7 6-5 7 6" fill="none" stroke="#5b8dd9" stroke-width="3.4" stroke-linecap="round"/></svg></span>生图<span class="val">关闭</span><span class="arr">›</span></div>
+      <div class="lrow" onclick="toast('音乐下一阶段做')"><span class="lic" style="background:#fdeef4"><svg viewBox="0 0 48 48" fill="#e56b8c"><path d="M19 38V12l20-4v24" fill="none" stroke="#e56b8c" stroke-width="3.6" stroke-linecap="round"/><circle cx="13" cy="38" r="6"/><circle cx="33" cy="32" r="6"/></svg></span>音乐<span class="val">试听片段</span><span class="arr">›</span></div>
+    </div>
+    <div class="lgroup">通知与数据</div>
+    <div class="lcard">
+      <div class="lrow" onclick="toast('通知下一阶段做')"><span class="lic" style="background:#fdf3e3"><svg viewBox="0 0 48 48" fill="none" stroke="#f0a13c" stroke-width="3.4" stroke-linecap="round"><path d="M24 7a13 13 0 0 1 13 13c0 9 3 12 3 12H8s3-3 3-12A13 13 0 0 1 24 7z"/><path d="M20 39a4.5 4.5 0 0 0 8 0"/></svg></span>通知与提醒<span class="arr" style="margin-left:auto">›</span></div>
+      <div class="lrow" onclick="toast('备份导出下一阶段做')"><span class="lic" style="background:#f0f0f2"><svg viewBox="0 0 48 48" fill="none" stroke="#8e8e93" stroke-width="3.4"><ellipse cx="24" cy="12" rx="15" ry="6"/><path d="M9 12v24c0 3.3 6.7 6 15 6s15-2.7 15-6V12"/><path d="M9 24c0 3.3 6.7 6 15 6s15-2.7 15-6"/></svg></span>数据管理<span class="val">备份 / 导出</span><span class="arr">›</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 设置子页 -->
+<section class="page lset" id="settings-sub">
+  <div class="status"><span class="clock">11:05</span><span class="icons"><svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="7" width="3" height="5" rx="1"/><rect x="4.5" y="5" width="3" height="7" rx="1"/><rect x="9" y="2.5" width="3" height="9.5" rx="1"/><rect x="13.5" y="0" width="3" height="12" rx="1"/></svg><svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M1.5 4.2a10 10 0 0 1 13 0"/><path d="M4 7a6.2 6.2 0 0 1 8 0"/><circle cx="8" cy="10" r="1.3" fill="currentColor" stroke="none"/></svg><svg width="27" height="13" viewBox="0 0 27 13"><rect x="0.7" y="0.7" width="21" height="11.6" rx="3.5" fill="none" stroke="currentColor" opacity=".45"/><rect x="2.2" y="2.2" width="15" height="8.6" rx="2" fill="currentColor"/><path d="M24.5 4.5v4a2.2 2.2 0 0 0 0-4z" fill="currentColor" opacity=".45"/></svg></span></div>
+  <div class="wx-head" style="background:#f2f2f7;border:0"><button class="lback" onclick="go('settings')">‹ 设置</button><span id="subTitle">世界书</span></div>
+  <div class="lset-scroll" id="subBody"></div>
 </section>
 <div class="toast" id="toast"></div>
 </div></div>
@@ -427,7 +493,8 @@ function activeId(){return localStorage.getItem('mp_api_active')||apiProfiles()[
 function profileFor(who){
  const list=apiProfiles();
  let assign={};try{assign=JSON.parse(localStorage.getItem('mp_api_assign')||'{}')}catch(e){}
- const id=(who&&assign[who])||activeId();
+ const purpose=purposeAssign();
+ const id=(who&&assign[who])||(who&&purpose[who])||(who&&['zhangyue','kuang','group'].includes(who)?purpose.chat:null)||activeId();
  return list.find(x=>x.id===id)||list[0];
 }
 function renderApiList(){
@@ -489,7 +556,7 @@ async function saveApi(test){
   st.textContent='连接成功，模型回复：'+reply.slice(0,30);st.style.color='#07c160';
  }catch(e){st.textContent='连接失败：'+e.message;st.style.color='#fa5151'}
 }
-loadApiForm();
+loadApiForm();renderPurpose();
 /* 聊天持久化 */
 try{const saved=JSON.parse(localStorage.getItem('mp_chats')||'null');
  if(saved)Object.assign(CHATS,saved);}catch(e){}
@@ -525,6 +592,63 @@ async function aiReply(id){
   }
  }catch(e){toast(e.message)}
  nameEl.textContent=orig;typing=false;
+}
+
+
+/* Luna 风设置子页 */
+function pref(k,d){try{const v=JSON.parse(localStorage.getItem('mp_pref')||'{}');return k in v?v[k]:d}catch(e){return d}}
+function setPref(k,v){let o={};try{o=JSON.parse(localStorage.getItem('mp_pref')||'{}')}catch(e){}o[k]=v;localStorage.setItem('mp_pref',JSON.stringify(o))}
+function sw(k,d){return `<button class="switch ${pref(k,d)?'on':''}" onclick="setPref('${k}',!pref('${k}',${d}));this.classList.toggle('on')"></button>`}
+function seg(k,opts,d){const cur=pref(k,d);return '<span class="seg">'+opts.map(o=>
+ `<button class="${cur===o?'on':''}" onclick="setPref('${k}','${o}');openSub(curSub)">${o}</button>`).join('')+'</span>'}
+let curSub='worldbook';
+function openSub(name){curSub=name;const B=document.getElementById('subBody'),T=document.getElementById('subTitle');
+ if(name==='worldbook'){T.textContent='世界书';
+  const books=[['文风选择','主线剧情 · 全部剧本 · 13 条'],['性爱风格','主线剧情 · 全部剧本 · 4 条'],
+   ['NPC情感优化','主线剧情 + 社交 App · 9 条'],['约束AI','主线剧情 + 社交 App · 6 条'],
+   ['聊天优化','社交 App · 全部剧本 · 4 条'],['Gemini专用','主线剧情 · 全部剧本 · 3 条'],['Claude专用','主线剧情 · 全部剧本 · 2 条']];
+  B.innerHTML='<div style="font-size:14px;color:#6e6e73;line-height:1.7;margin:6px 4px 16px">世界书是一组给 AI 的提示词条目，用来管 AI 的写法和行为（去八股、去幼儿式、文风……），也可以放设定资料。开启的条目会拼进提示词。</div>'+
+   '<div style="display:flex;gap:12px"><button onclick="toast(\'新建世界书下一阶段做\')" style="flex:1;height:50px;border:0;border-radius:14px;background:#fff;font-size:16px;cursor:pointer">＋ 新建世界书</button>'+
+   '<button onclick="toast(\'导入下一阶段做\')" style="flex:1;height:50px;border:0;border-radius:14px;background:#fff;font-size:16px;cursor:pointer">⇪ 导入 JSON</button></div>'+
+   books.map((b,i)=>`<div class="lcard" style="margin-top:14px"><div class="lrow"><span>${b[0]}<span class="sub">${b[1]}</span></span>${sw('wb'+i,i<6)}<span class="arr">›</span></div></div>`).join('');
+ }else if(name==='mainline'){T.textContent='主线剧情';
+  B.innerHTML='<div class="lgroup">主线 AI</div><div class="lcard"><div class="lrow" onclick="go(\'settings-api\')">主线用<span class="val" id="mainApiVal">跟随当前</span><span class="arr">›</span></div></div>'+
+   '<div style="font-size:13px;color:#8e8e93;margin:8px 4px">只换主线剧情用的；聊天、系统在「AI 接口」里换。</div>'+
+   '<div class="lcard" style="margin-top:16px">'+
+   `<div class="lrow"><span>思路模式<span class="sub">每回合先写十步思路，再写正文。会多用时间和额度。</span></span>${sw('think',true)}</div>`+
+   `<div class="lrow"><span>剧情推进<span class="sub">跳过平淡的日子，直接写有意义的剧情，平淡时制造波折。</span></span>${sw('push',true)}</div>`+
+   `<div class="lrow"><span>随机头尾部<span class="sub">开头加随机标识，结尾加一道难题让 AI 先认真思考，防降智。</span></span>${sw('rand',false)}</div></div>`+
+   '<div class="lgroup">每回合字数</div><div class="lcard"><div class="lrow">字数'+seg('words',['剧本默认','1500 字','2500 字'],'剧本默认')+'</div></div>'+
+   '<div class="lgroup">记忆</div><div class="lcard">'+
+   `<div class="lrow"><span>自动总结剧情<span class="sub">每 30 回合把已发生剧情压成摘要，省上下文。</span></span>${sw('summary',true)}</div></div>`;
+  const pa=profileFor('main');const el=document.getElementById('mainApiVal');if(el)el.textContent=pa.name||'跟随当前';
+ }else{T.textContent='社交 App';
+  const apps=[['微信','人物主动来找你','wx'],['小红书','人物发笔记','xhs'],['微博','出新帖子、新话题','wb'],['微信群聊','群里自己聊几句','grp']];
+  B.innerHTML='<div class="lgroup">主动更新</div><div class="lcard">'+
+   `<div class="lrow"><span>NPC 不主动更新社交 App<span class="sub">开了以后下面的都不起作用，更省 token。</span></span>${sw('npcOff',false)}</div></div>`+
+   '<div class="lcard" style="margin-top:14px"><div class="lrow">剧情后的新动静'+seg('afterPlot',['偶尔','经常','频繁'],'偶尔')+'</div></div>'+
+   '<div style="font-size:13px;color:#8e8e93;margin:8px 4px;line-height:1.6">AI 按刚发生的剧情，判断有没有人在手机上找你、发帖。</div>'+
+   '<div class="lgroup">每个 App</div><div class="lcard">'+
+   apps.map(a=>`<div class="lrow"><span>${a[0]}<span class="sub">${a[1]}</span></span>${seg('freq_'+a[2],['关','偶尔','经常'],'偶尔')}</div>`).join('')+'</div>'+
+   '<div class="lcard" style="margin-top:14px">'+
+   `<div class="lrow"><span>主线写的时候不能互动<span class="sub">还能看，但不能发消息、点赞、评论。</span></span>${sw('lockWhileWriting',true)}</div></div>`;
+ }
+ go('settings-sub');}
+/* API 按用途分配 */
+function purposeAssign(){try{return JSON.parse(localStorage.getItem('mp_api_purpose')||'{}')}catch(e){return{}}}
+function setPurpose(k,id){const o=purposeAssign();if(id)o[k]=id;else delete o[k];
+ localStorage.setItem('mp_api_purpose',JSON.stringify(o));toast('已保存')}
+function renderPurpose(){
+ const list=apiProfiles(),pa=purposeAssign();
+ const opts=k=>'<option value="">跟随当前</option>'+list.map(x=>
+  `<option value="${x.id}" ${pa[k]===x.id?'selected':''}>${x.name||'未命名'}</option>`).join('');
+ const rows=[['main','主线','写剧情、推进故事'],['chat','聊天','微信等社交 App 里聊天'],
+  ['system','系统','生成帖子、动态等后台内容'],['image','生图','生成图片']];
+ const el=document.getElementById('purposeList');if(!el)return;
+ el.innerHTML=rows.map(r=>`<label style="display:flex;align-items:center;padding:13px 16px;border-bottom:1px solid #f0f0f0;font-size:16px">
+  <span>${r[1]}<span style="display:block;font-size:12px;color:#8e8e93;margin-top:2px">${r[2]}</span></span>
+  <select onchange="setPurpose('${r[0]}',this.value)" style="flex:1;border:0;outline:none;text-align:right;font-size:15px;color:#333;background:none;margin-left:12px">${opts(r[0])}</select></label>`).join('');
+ const v=document.getElementById('setApiVal');if(v){const c=profileFor('chat');v.textContent=c.key?(c.name||'已设置'):'未设置'}
 }
 
 /* 时钟与日期 */
