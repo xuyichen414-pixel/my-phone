@@ -235,6 +235,7 @@ textarea.field{line-height:1.6;resize:vertical}
     <div class="dots"><i class="on" id="cdot1"></i><i id="cdot2"></i></div>
   </div>
   <div class="luna-grid" id="lunaGrid2" style="padding-top:22px"></div>
+  <div class="luna-grid" id="lunaGrid3" style="padding-top:20px"></div>
   <div class="luna-dock" id="lunaDock"></div>
 </section>
 
@@ -632,6 +633,12 @@ document.getElementById('lunaDock').innerHTML=
  lunaBtn('联系人','<svg viewBox="0 0 48 48"><circle cx="22" cy="17" r="8" fill="#9a958c"/><path d="M6 42c2.4-9.5 8.5-14 16-14s13.6 4.5 16 14" fill="#9a958c"/><circle cx="41" cy="16" r="2.6" fill="#e56b8c"/><circle cx="41" cy="24" r="2.6" fill="#f6c453"/><circle cx="41" cy="32" r="2.6" fill="#7fc8bc"/></svg>',"go('wechat');setTab(1)")+
  lunaBtn('浏览器','<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="19" fill="#fff"/><circle cx="24" cy="24" r="19" fill="none" stroke="#2f7fe0" stroke-width="2.6"/><path d="M33 15l-5.5 12.5L15 33l5.5-12.5z" fill="#e56b8c"/><path d="M33 15l-5.5 12.5-3.5-3.5z" fill="#2f7fe0"/></svg>',"openBrowser()")+
  lunaBtn('微信',imgIc('wechat'),"go('wechat')",3);
+
+document.getElementById('lunaGrid3').innerHTML=
+ lunaBtn('Spotify',imgIc('spotify'),"openSpotify()")+
+ lunaBtn('Threads',imgIc('threads'),"toast('Threads 还没做，先去微博小红书逛逛')")+
+ lunaBtn('恋爱日常','<svg viewBox="0 0 48 48" fill="#e56b8c"><path d="M24 42S6 30 6 17.5A9.5 9.5 0 0 1 24 12a9.5 9.5 0 0 1 18 5.5C42 30 24 42 24 42z"/></svg>',"go('love');renderLove()")+
+ lunaBtn('电话','<svg viewBox="0 0 48 48"><rect x="4" y="4" width="40" height="40" rx="11" fill="#34c759"/><path d="M15 12c1.8 0 4 4.6 4 6.4 0 2.3-2.3 3.4-2.3 5.4 0 3 4.9 8.2 8 8.2 2 0 3.1-2.3 5.4-2.3 1.8 0 6.4 2.2 6.4 4 0 3.4-3.6 5.3-6.6 5.3C20.6 39 9 27.4 9 18.6 9 15.6 11.6 12 15 12z" fill="#fff"/></svg>',"go('phone')");
 let clockPage=1;
 function toggleClockPage(){clockPage=clockPage===1?2:1;
  document.getElementById('clockPage1').style.display=clockPage===1?'':'none';
