@@ -194,6 +194,16 @@ textarea.field{line-height:1.6;resize:vertical}
 .wb-card .wt{font-size:15px;line-height:1.75;color:#26242a;white-space:pre-wrap}
 .wb-card .wf{display:flex;justify-content:space-around;margin-top:13px;padding-top:11px;border-top:1px solid #f0f0f2;color:#8e8e93;font-size:13px}
 .src{font-size:12px;color:#ff8200;background:#fff4e8;border-radius:7px;padding:2px 8px}
+
+/* 娱乐 App */
+.bili-grid{flex:1;overflow-y:auto;padding:12px 12px 90px;display:grid;grid-template-columns:1fr 1fr;gap:14px 10px;background:#fff;align-content:start}
+.bili-card{cursor:pointer}.bili-cover{height:104px;border-radius:11px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:16px;text-align:center;padding:10px}
+.douyin-feed{flex:1;overflow-y:auto;scroll-snap-type:y mandatory;background:#000}
+.dy-item{height:100%;scroll-snap-align:start;position:relative;display:flex;align-items:center;justify-content:center;color:#fff}
+.dy-act{position:absolute;right:14px;bottom:110px;display:flex;flex-direction:column;gap:20px;text-align:center;font-size:13px}
+.spot-list{flex:1;overflow-y:auto;padding:8px 18px 100px;background:linear-gradient(180deg,#2a2140,#121212 40%);color:#fff}
+.spot-row{display:flex;align-items:center;gap:13px;padding:11px 0;cursor:pointer}
+.spot-cover{width:50px;height:50px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;font-size:20px;color:#fff}
 @media (max-width:500px){
  body{background:#000}
  .phone{width:100vw;height:100dvh;max-height:none;border-radius:0;padding:0;box-shadow:none}
@@ -437,6 +447,51 @@ textarea.field{line-height:1.6;resize:vertical}
    <span><div class="xhs-pub" style="background:#ff8200" onclick="publishWeibo()">＋</div></span>
    <span onclick="toast('消息下一阶段')">消息</span><span onclick="toast('我的主页下一阶段')">我</span></div>
 </section>
+
+<!-- B站 -->
+<section class="page" id="bilibili" style="background:#fff">
+  <div class="status"><span class="clock">11:18</span><span class="icons"><svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="7" width="3" height="5" rx="1"/><rect x="4.5" y="5" width="3" height="7" rx="1"/><rect x="9" y="2.5" width="3" height="9.5" rx="1"/><rect x="13.5" y="0" width="3" height="12" rx="1"/></svg><svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M1.5 4.2a10 10 0 0 1 13 0"/><path d="M4 7a6.2 6.2 0 0 1 8 0"/><circle cx="8" cy="10" r="1.3" fill="currentColor" stroke="none"/></svg><svg width="27" height="13" viewBox="0 0 27 13"><rect x="0.7" y="0.7" width="21" height="11.6" rx="3.5" fill="none" stroke="currentColor" opacity=".45"/><rect x="2.2" y="2.2" width="15" height="8.6" rx="2" fill="currentColor"/><path d="M24.5 4.5v4a2.2 2.2 0 0 0 0-4z" fill="currentColor" opacity=".45"/></svg></span></div>
+  <div style="display:flex;align-items:center;gap:12px;padding:8px 16px">
+    <span style="cursor:pointer;font-size:16px" onclick="go('desktop')">‹ 返回</span>
+    <div class="search" style="flex:1;margin:0" onclick="pasteBili()">粘贴 B站链接播放</div>
+    <span style="color:#fb7299;font-weight:800;font-style:italic">bilibili</span></div>
+  <div style="display:flex;gap:22px;padding:8px 18px;font-size:15px;color:#8e8e93">
+    <b style="color:#fb7299;border-bottom:3px solid #fb7299;padding-bottom:5px">推荐</b><span>热门</span><span>追番</span><span>影视</span><span>音乐</span></div>
+  <div class="bili-grid" id="biliGrid"></div>
+  <div class="xhs-nav"><span class="on" style="color:#fb7299">首页</span><span>动态</span>
+   <span><div class="xhs-pub" style="background:#fb7299">＋</div></span><span>消息</span><span>我的</span></div>
+</section>
+<section class="page" id="bili-play" style="background:#fff">
+  <div class="status"><span class="clock">11:18</span><span class="icons"><svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="7" width="3" height="5" rx="1"/><rect x="4.5" y="5" width="3" height="7" rx="1"/><rect x="9" y="2.5" width="3" height="9.5" rx="1"/><rect x="13.5" y="0" width="3" height="12" rx="1"/></svg><svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M1.5 4.2a10 10 0 0 1 13 0"/><path d="M4 7a6.2 6.2 0 0 1 8 0"/><circle cx="8" cy="10" r="1.3" fill="currentColor" stroke="none"/></svg><svg width="27" height="13" viewBox="0 0 27 13"><rect x="0.7" y="0.7" width="21" height="11.6" rx="3.5" fill="none" stroke="currentColor" opacity=".45"/><rect x="2.2" y="2.2" width="15" height="8.6" rx="2" fill="currentColor"/><path d="M24.5 4.5v4a2.2 2.2 0 0 0 0-4z" fill="currentColor" opacity=".45"/></svg></span></div>
+  <div class="wx-head" style="background:#fff;border:0"><button class="lback" onclick="go('bilibili')">‹ 返回</button><span>播放</span></div>
+  <div id="biliPlayer" style="background:#000;aspect-ratio:16/9"></div>
+  <div style="flex:1;overflow-y:auto;padding:16px 18px" id="biliInfo"></div>
+</section>
+
+<!-- 抖音 -->
+<section class="page" id="douyin" style="background:#000">
+  <div class="status" style="color:#fff"><span class="clock">11:18</span><span class="icons"><svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="7" width="3" height="5" rx="1"/><rect x="4.5" y="5" width="3" height="7" rx="1"/><rect x="9" y="2.5" width="3" height="9.5" rx="1"/><rect x="13.5" y="0" width="3" height="12" rx="1"/></svg><svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M1.5 4.2a10 10 0 0 1 13 0"/><path d="M4 7a6.2 6.2 0 0 1 8 0"/><circle cx="8" cy="10" r="1.3" fill="currentColor" stroke="none"/></svg><svg width="27" height="13" viewBox="0 0 27 13"><rect x="0.7" y="0.7" width="21" height="11.6" rx="3.5" fill="none" stroke="currentColor" opacity=".45"/><rect x="2.2" y="2.2" width="15" height="8.6" rx="2" fill="currentColor"/><path d="M24.5 4.5v4a2.2 2.2 0 0 0 0-4z" fill="currentColor" opacity=".45"/></svg></span></div>
+  <div style="position:relative;color:#fff">
+    <span class="lback" style="top:10px;color:#fff" onclick="go('desktop')">‹ 返回</span>
+    <div class="xhs-tabs" style="color:#bbb"><span>关注</span><b style="color:#fff;border-color:#fff">推荐</b><span>同城</span></div></div>
+  <div class="douyin-feed" id="dyFeed"></div>
+  <div class="xhs-nav" style="background:#000;border-color:#222;color:#bbb">
+   <span class="on" style="color:#fff">首页</span><span>朋友</span>
+   <span><div class="xhs-pub" style="background:#fe2c55">＋</div></span><span>消息</span><span>我</span></div>
+</section>
+
+<!-- Spotify -->
+<section class="page" id="spotify" style="background:#121212">
+  <div class="status" style="color:#fff"><span class="clock">11:18</span><span class="icons"><svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="7" width="3" height="5" rx="1"/><rect x="4.5" y="5" width="3" height="7" rx="1"/><rect x="9" y="2.5" width="3" height="9.5" rx="1"/><rect x="13.5" y="0" width="3" height="12" rx="1"/></svg><svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M1.5 4.2a10 10 0 0 1 13 0"/><path d="M4 7a6.2 6.2 0 0 1 8 0"/><circle cx="8" cy="10" r="1.3" fill="currentColor" stroke="none"/></svg><svg width="27" height="13" viewBox="0 0 27 13"><rect x="0.7" y="0.7" width="21" height="11.6" rx="3.5" fill="none" stroke="currentColor" opacity=".45"/><rect x="2.2" y="2.2" width="15" height="8.6" rx="2" fill="currentColor"/><path d="M24.5 4.5v4a2.2 2.2 0 0 0 0-4z" fill="currentColor" opacity=".45"/></svg></span></div>
+  <div style="display:flex;align-items:center;gap:12px;padding:8px 18px;color:#fff">
+    <span style="cursor:pointer" onclick="go('desktop')">‹ 返回</span>
+    <b style="font-size:20px">为 C 准备的歌单</b></div>
+  <div style="padding:4px 18px 10px"><div class="search" style="background:#2a2a2a;color:#bbb;margin:0" onclick="pasteSpot()">粘贴 Spotify 链接播放</div></div>
+  <div id="spotEmbed" style="padding:0 18px"></div>
+  <div class="spot-list" id="spotList"></div>
+  <div class="xhs-nav" style="background:#000;border-color:#222;color:#bbb">
+   <span class="on" style="color:#1db954">主页</span><span>搜索</span><span>音乐库</span><span>我</span></div>
+</section>
 <div class="toast" id="toast"></div>
 </div></div>
 
@@ -489,8 +544,8 @@ document.querySelectorAll('#lunaGrid .luna-app')[4].querySelector('.luna-ic').in
  '<circle cx="24" cy="24" r="10" fill="#33323a"/><circle cx="24" cy="24" r="4.4" fill="#e9e2e0"/></svg>';
 document.getElementById('lunaGrid2').innerHTML=
  lunaBtn('剧本','<svg viewBox="0 0 48 48" fill="none" stroke="#33323a" stroke-width="3.2" stroke-linecap="round"><path d="M10 38V12a2 2 0 0 1 2-2h24v28H12a2 2 0 0 0-2 2zm0 0a2 2 0 0 0 2 2h24"/><path d="M17 18h13M17 25h9"/></svg>',"openScripts()")+
- lunaBtn('B站',imgIc('bilibili'),"toast('B站下一阶段做')")+
- lunaBtn('抖音',imgIc('douyin'),"toast('抖音下一阶段做')")+
+ lunaBtn('B站',imgIc('bilibili'),"openBili()")+
+ lunaBtn('抖音',imgIc('douyin'),"openDouyin()")+
  lunaBtn('工具','<svg viewBox="0 0 48 48"><rect x="8" y="8" width="14" height="14" rx="4" fill="#f2a7bb"/><rect x="26" y="8" width="14" height="14" rx="4" fill="#7fc8bc"/><rect x="8" y="26" width="14" height="14" rx="4" fill="#f6c453"/><rect x="26" y="26" width="14" height="14" rx="4" fill="#8e7cc3"/></svg>',"toast('工具里放收藏夹、恋爱日常、电话')");
 document.getElementById('lunaDock').style.gridTemplateColumns='repeat(4,1fr)';
 document.getElementById('lunaDock').innerHTML=
@@ -1066,6 +1121,76 @@ async function speakText(who,text){const c=fishCfg();
   if(fishAudio)fishAudio.pause();
   fishAudio=new Audio(url);await fishAudio.play();toast('正在播放');
  }catch(e){toast(e.message)}}
+
+
+/* ===== 娱乐 App ===== */
+const BILI=[
+ {title:'张月排练室直拍：新歌第一遍就稳了',up:'张月YueZhang',play:'128万',bg:'linear-gradient(140deg,#e56b8c,#b04a52)',cover:'排练直拍'},
+ {title:'邝玲玲四国语言切换名场面',up:'LinglingKwong_TH',play:'96万',bg:'linear-gradient(140deg,#7fc8bc,#5b8dd9)',cover:'四国语言'},
+ {title:'新家收纳大作战，纸箱山消失术',up:'C 的日常',play:'3.2万',bg:'linear-gradient(140deg,#f6c453,#f2997a)',cover:'收纳大作战'},
+ {title:'姐姐炖汤教程，妹妹零失败版',up:'邝玲玲',play:'18万',bg:'linear-gradient(140deg,#f2997a,#e56b8c)',cover:'炖汤教程'},
+ {title:'舞台混剪：月来月好',up:'肉松剪辑部',play:'210万',bg:'linear-gradient(140deg,#8e7cc3,#5b8dd9)',cover:'舞台混剪'},
+ {title:'台灯下的电影夜，歌单分享',up:'张月',play:'5.6万',bg:'linear-gradient(140deg,#33323a,#8e7cc3)',cover:'电影夜'}];
+function openBili(){
+ document.getElementById('biliGrid').innerHTML=BILI.map((v,i)=>
+ `<div class="bili-card" onclick="playBili(${i})">
+   <div class="bili-cover" style="background:${v.bg}">${v.cover}</div>
+   <div style="font-size:14px;line-height:1.5;margin:8px 2px 4px">${v.title}</div>
+   <div style="font-size:12px;color:#b5b5ba">UP ${v.up} · ${v.play}播放</div></div>`).join('');
+ go('bilibili');}
+function playBili(i){const v=BILI[i];
+ document.getElementById('biliPlayer').innerHTML=
+ `<div style="height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;background:${v.bg}">
+   <div style="font-size:52px">▶</div><div style="font-size:14px;margin-top:8px">小手机内演示播放，粘贴真链接可看真视频</div></div>`;
+ document.getElementById('biliInfo').innerHTML=
+ `<div style="font-size:17px;font-weight:700;line-height:1.55">${v.title}</div>
+  <div style="font-size:13px;color:#b5b5ba;margin:9px 0 16px">${v.play}播放 · UP主 ${v.up}</div>
+  <div style="display:flex;gap:26px;color:#666;font-size:14px;border-bottom:1px solid #f0f0f2;padding-bottom:14px">
+   <span>👍 点赞</span><span>🪙 投币</span><span>⭐ 收藏</span><span>↗ 分享</span></div>
+  <div style="font-size:14px;color:#8e8e93;margin-top:16px;line-height:1.8">弹幕：月月好稳 · 姐姐好美 · 宝贝视角太甜了</div>`;
+ go('bili-play');}
+function pasteBili(){const link=prompt('粘贴 B站视频链接（带 BV 号）');if(!link)return;
+ const m=link.match(/BV[0-9A-Za-z]+/);if(!m){toast('没找到 BV 号');return}
+ document.getElementById('biliPlayer').innerHTML=
+ `<iframe src="https://player.bilibili.com/player.html?bvid=${m[0]}&autoplay=0" style="width:100%;height:100%;border:0" allowfullscreen></iframe>`;
+ document.getElementById('biliInfo').innerHTML='<div style="font-size:15px">已载入 '+m[0]+'，点播放器播放。</div>';
+ go('bili-play');}
+const DY=[
+ {author:'@张月YueZhang',text:'排练间隙给宝贝比个心，今天也要月来月好',bg:'linear-gradient(170deg,#e56b8c,#7a2e3a)',big:'排练间隙',like:'48万'},
+ {author:'@LinglingKwong_TH',text:'妹妹说想吃汤，我说那就回家。',bg:'linear-gradient(170deg,#7fc8bc,#2e5a6b)',big:'回家喝汤',like:'36万'},
+ {author:'@C',text:'新家第一晚，台灯和电影和她',bg:'linear-gradient(170deg,#8e7cc3,#33254d)',big:'电影夜',like:'1.2万'}];
+function openDouyin(){
+ document.getElementById('dyFeed').innerHTML=DY.map(v=>
+ `<div class="dy-item" style="background:${v.bg}">
+   <div style="font-size:40px;font-weight:800;text-align:center;padding:0 40px">${v.big}<div style="font-size:54px;margin-top:18px">▶</div></div>
+   <div style="position:absolute;left:16px;bottom:104px;right:84px">
+     <div style="font-weight:700;font-size:17px;margin-bottom:8px">${v.author}</div>
+     <div style="font-size:15px;line-height:1.6">${v.text}</div></div>
+   <div class="dy-act"><span>♥<br>${v.like}</span><span>💬<br>评论</span><span>⭐<br>收藏</span><span>↗<br>分享</span></div>
+  </div>`).join('');
+ go('douyin');}
+const SPOT=[
+ {title:'月亮代表我的心',artist:'邓丽君',bg:'#8e7cc3'},
+ {title:'小幸运',artist:'田馥甄',bg:'#7fc8bc'},
+ {title:'恋爱循环',artist:'花泽香菜',bg:'#f2a7bb'},
+ {title:'晴天',artist:'周杰伦',bg:'#5b8dd9'},
+ {title:'慢慢喜欢你',artist:'莫文蔚',bg:'#f6c453'},
+ {title:'宝贝',artist:'张悬',bg:'#e56b8c'}];
+function openSpotify(){
+ document.getElementById('spotList').innerHTML=
+ '<div style="font-size:13px;color:#b3b3b3;margin:8px 0 6px">张月和邝玲玲给你挑的，点歌名试听提示；粘贴 Spotify 链接可真播放。</div>'+
+ SPOT.map((s,i)=>`<div class="spot-row" onclick="toast('粘贴 Spotify 链接后可真播放这首')">
+   <div class="spot-cover" style="background:${s.bg}">♪</div>
+   <div><div style="font-size:16px">${s.title}</div>
+   <div style="font-size:13px;color:#b3b3b3;margin-top:3px">${s.artist}</div></div>
+   <span style="margin-left:auto;color:#b3b3b3">···</span></div>`).join('');
+ go('spotify');}
+function pasteSpot(){const link=prompt('粘贴 Spotify 歌曲/歌单链接');if(!link)return;
+ const m=link.match(/open\.spotify\.com\/(track|playlist|album)\/([0-9A-Za-z]+)/);
+ if(!m){toast('链接不对');return}
+ document.getElementById('spotEmbed').innerHTML=
+ `<iframe src="https://open.spotify.com/embed/${m[1]}/${m[2]}" style="width:100%;height:152px;border:0;border-radius:12px" allow="encrypted-media"></iframe>`;
+ toast('已载入，点播放');}
 
 /* 时钟与日期 */
 function tick(){const d=new Date();
