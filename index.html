@@ -205,8 +205,8 @@ textarea.field{line-height:1.6;resize:vertical}
 .spot-row{display:flex;align-items:center;gap:13px;padding:11px 0;cursor:pointer}
 .spot-cover{width:50px;height:50px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;font-size:20px;color:#fff}
 
-#lunaGrid2,#lunaGrid3,#lunaGrid4{padding-top:14px!important}
-#lunaGrid2 .luna-ic,#lunaGrid3 .luna-ic,#lunaGrid4 .luna-ic{width:56px;height:56px;border-radius:17px}
+#lunaGrid2{padding-top:24px!important}#lunaGrid3{padding-top:22px!important}
+#lunaGrid2 .luna-ic,#lunaGrid3 .luna-ic{width:62px;height:62px;border-radius:19px}
 #lunaGrid2 .luna-app span,#lunaGrid3 .luna-app span,#lunaGrid4 .luna-app span{font-size:11px;margin-top:4px}
 @media (max-width:500px){
  body{background:#000}
@@ -240,7 +240,6 @@ textarea.field{line-height:1.6;resize:vertical}
   </div>
   <div class="luna-grid" id="lunaGrid2" style="padding-top:22px"></div>
   <div class="luna-grid" id="lunaGrid3" style="padding-top:20px"></div>
-  <div class="luna-grid" id="lunaGrid4" style="padding-top:18px"></div>
   <div class="luna-dock" id="lunaDock"></div>
 </section>
 
@@ -648,9 +647,11 @@ document.querySelectorAll('#lunaGrid .luna-app')[4].querySelector('.luna-ic').in
  '<svg viewBox="0 0 48 48">'+[0,45,90,135,180,225,270,315].map(a=>`<rect x="21.4" y="5" width="5.2" height="10" rx="2.4" fill="#33323a" transform="rotate(${a} 24 24)"/>`).join('')+
  '<circle cx="24" cy="24" r="10" fill="#33323a"/><circle cx="24" cy="24" r="4.4" fill="#e9e2e0"/></svg>';
 document.getElementById('lunaGrid2').innerHTML=
- lunaBtn('剧本','<svg viewBox="0 0 48 48" fill="none" stroke="#33323a" stroke-width="3.2" stroke-linecap="round"><path d="M10 38V12a2 2 0 0 1 2-2h24v28H12a2 2 0 0 0-2 2zm0 0a2 2 0 0 0 2 2h24"/><path d="M17 18h13M17 25h9"/></svg>',"openScripts()")+
+ lunaBtn('剧本','<svg viewBox="0 0 48 48" fill="none" stroke="#222" stroke-width="3.4"><rect x="10" y="7" width="28" height="34" rx="3"/><path d="M17 17h14M17 24h10" stroke-linecap="round"/></svg>',"openScripts()")+
  lunaBtn('B站',imgIc('bilibili'),"openBili()")+
  lunaBtn('抖音',imgIc('douyin'),"openDouyin()")+
+ lunaBtn('Threads',imgIc('threads'),"toast('Threads 还没做，先去微博小红书逛逛')");
+document.getElementById('lunaGrid3').innerHTML=
  lunaBtn('工具','<svg viewBox="0 0 48 48"><rect x="8" y="8" width="14" height="14" rx="4" fill="#f2a7bb"/><rect x="26" y="8" width="14" height="14" rx="4" fill="#7fc8bc"/><rect x="8" y="26" width="14" height="14" rx="4" fill="#f6c453"/><rect x="26" y="26" width="14" height="14" rx="4" fill="#8e7cc3"/></svg>',"openFolder()");
 document.getElementById('lunaDock').style.gridTemplateColumns='repeat(4,1fr)';
 document.getElementById('lunaDock').innerHTML=
@@ -1363,9 +1364,11 @@ function testNotify(){const b=document.createElement('div');
 
 /* ===== 工具 / 收藏 / 恋爱日常 / 电话 / 浏览器 ===== */
 function openFolder(){
- const items=[['收藏夹','⭐','#f6c453',"go('favorites');renderFavs()"],
-  ['恋爱日常','♥','#e56b8c',"go('love');renderLove()"],
-  ['电话','📞','#34c759',"go('phone')"]];
+ const items=[['日历','📅','#fdeef4',"openCalendar()"],
+  ['相册','🖼','#e8f4ff',"openAlbum()"],
+  ['恋爱日常','♥','#fdeef4',"go('love');renderLove()"],
+  ['电话','📞','#e6f7ec',"go('phone')"],
+  ['收藏夹','⭐','#fff6dd',"go('favorites');renderFavs()"]];
  document.getElementById('folderGrid').innerHTML=items.map(i=>
  `<button class="luna-app" onclick="document.getElementById('folder').style.display='none';${i[3]}">
    <div class="luna-ic" style="background:${i[2]}22;font-size:30px">${i[1]}</div><span>${i[0]}</span></button>`).join('');
