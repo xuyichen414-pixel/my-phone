@@ -1267,7 +1267,9 @@ async function speakText(who,text){const c=fishCfg();
    headers:{'Content-Type':'application/json','Authorization':'Bearer '+c.key.trim(),'model':m},
    body:JSON.stringify(body)});
   if(!r.ok){const tx=(await r.text()).slice(0,120);throw new Error(m+' 返回 '+r.status+' '+tx)}
-  return await r.blob()}
+  const b=await r.blob();
+  if(b.size<2000)throw new Error(m+' 返回的音频是空的('+b.size+'字节)');
+  return new Blob([b],{type:'audio/mpeg'})}
  try{let blob;
   try{blob=await tts(model)}
   catch(e){if(model==='s2.1-pro-free')throw e;
