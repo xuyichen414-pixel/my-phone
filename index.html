@@ -159,6 +159,20 @@ body{font-family:-apple-system,"SF Pro Text","PingFang SC","Microsoft YaHei",san
 .seg button{border:0;background:none;padding:6px 13px;border-radius:8px;font-size:14px;color:#555;cursor:pointer;font:inherit}
 .seg button.on{background:#1c1c20;color:#fff;font-weight:600}
 .lback{position:absolute;left:14px;font-size:16px;color:#1c1c20;cursor:pointer;background:none;border:0}
+
+/* 主线与剧本 */
+.story-body{flex:1;overflow-y:auto;padding:20px 22px 16px;background:linear-gradient(180deg,#f7f1ee,#f2f2f7)}
+.round{background:rgba(255,255,255,.82);border-radius:18px;padding:18px 18px 14px;margin-bottom:14px;box-shadow:0 6px 18px rgba(90,70,80,.07)}
+.round .rt{font-size:12px;color:#b04a52;font-weight:600;margin-bottom:8px}
+.round .rc{font-size:16px;line-height:1.85;color:#26242a;white-space:pre-wrap}
+.round.me{background:#26242a}.round.me .rc{color:#fff}.round.me .rt{color:#f2a7bb}
+.optbtn{display:block;width:100%;text-align:left;background:#fff;border:1px solid #e8dde0;border-radius:14px;
+ padding:13px 16px;font-size:15px;margin-bottom:9px;cursor:pointer;color:#33323a;font:inherit}
+.optbtn:active{background:#fbeeee}
+.script-card{background:#fff;border-radius:18px;padding:18px;margin-bottom:14px;cursor:pointer}
+.tag{display:inline-block;background:#fbeeee;color:#b04a52;font-size:12px;border-radius:8px;padding:3px 9px;margin:0 6px 6px 0}
+.field{width:100%;border:0;background:#fff;border-radius:14px;padding:14px 16px;font-size:16px;outline:none;font:inherit}
+textarea.field{line-height:1.6;resize:vertical}
 @media (max-width:500px){
  body{background:#000}
  .phone{width:100vw;height:100dvh;max-height:none;border-radius:0;padding:0;box-shadow:none}
@@ -302,6 +316,50 @@ body{font-family:-apple-system,"SF Pro Text","PingFang SC","Microsoft YaHei",san
   <div class="wx-head" style="background:#f2f2f7;border:0"><button class="lback" onclick="go('settings')">‹ 设置</button><span id="subTitle">世界书</span></div>
   <div class="lset-scroll" id="subBody"></div>
 </section>
+
+<!-- 剧本 -->
+<section class="page lset" id="scripts">
+  <div class="status"><span class="clock">11:08</span><span class="icons"><svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="7" width="3" height="5" rx="1"/><rect x="4.5" y="5" width="3" height="7" rx="1"/><rect x="9" y="2.5" width="3" height="9.5" rx="1"/><rect x="13.5" y="0" width="3" height="12" rx="1"/></svg><svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M1.5 4.2a10 10 0 0 1 13 0"/><path d="M4 7a6.2 6.2 0 0 1 8 0"/><circle cx="8" cy="10" r="1.3" fill="currentColor" stroke="none"/></svg><svg width="27" height="13" viewBox="0 0 27 13"><rect x="0.7" y="0.7" width="21" height="11.6" rx="3.5" fill="none" stroke="currentColor" opacity=".45"/><rect x="2.2" y="2.2" width="15" height="8.6" rx="2" fill="currentColor"/><path d="M24.5 4.5v4a2.2 2.2 0 0 0 0-4z" fill="currentColor" opacity=".45"/></svg></span></div>
+  <div class="wx-head" style="background:#f2f2f7;border:0"><button class="lback" onclick="go('desktop')">‹ 返回</button><span>剧本</span>
+  <span style="position:absolute;right:18px;font-size:24px;cursor:pointer" onclick="newScript()">＋</span></div>
+  <div class="lset-scroll">
+    <div class="search" style="margin:4px 0 14px">搜索剧本</div>
+    <div style="margin-bottom:16px"><span class="tag" style="background:#1c1c20;color:#fff">全部</span><span class="tag">我创建的</span><span class="tag">收藏</span>
+    <label class="tag" style="cursor:pointer">导入剧本<input type="file" accept=".json,.txt,.md" style="display:none" onchange="importScript(this)"></label></div>
+    <div id="scriptList"></div>
+  </div>
+</section>
+
+<!-- 新建剧本 -->
+<section class="page lset" id="script-edit">
+  <div class="status"><span class="clock">11:08</span><span class="icons"><svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="7" width="3" height="5" rx="1"/><rect x="4.5" y="5" width="3" height="7" rx="1"/><rect x="9" y="2.5" width="3" height="9.5" rx="1"/><rect x="13.5" y="0" width="3" height="12" rx="1"/></svg><svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M1.5 4.2a10 10 0 0 1 13 0"/><path d="M4 7a6.2 6.2 0 0 1 8 0"/><circle cx="8" cy="10" r="1.3" fill="currentColor" stroke="none"/></svg><svg width="27" height="13" viewBox="0 0 27 13"><rect x="0.7" y="0.7" width="21" height="11.6" rx="3.5" fill="none" stroke="currentColor" opacity=".45"/><rect x="2.2" y="2.2" width="15" height="8.6" rx="2" fill="currentColor"/><path d="M24.5 4.5v4a2.2 2.2 0 0 0 0-4z" fill="currentColor" opacity=".45"/></svg></span></div>
+  <div class="wx-head" style="background:#f2f2f7;border:0"><button class="lback" onclick="go('scripts')">取消</button><span>新建剧本</span>
+  <span style="position:absolute;right:18px;color:#b04a52;font-weight:600;cursor:pointer" onclick="saveScript()">保存</span></div>
+  <div class="lset-scroll">
+    <input class="field" id="scTitle" placeholder="剧本标题" style="margin-bottom:12px">
+    <textarea class="field" id="scIntro" rows="3" placeholder="简介：一句话说清这是什么故事" style="margin-bottom:12px"></textarea>
+    <input class="field" id="scTags" placeholder="标签，逗号分隔，比如 都市，恋爱，日常" style="margin-bottom:12px">
+    <div class="lgroup">开场白 / 初始场景</div>
+    <textarea class="field" id="scOpening" rows="7" placeholder="故事从哪里开始：时间、地点、人物在做什么、主控 C 的处境"></textarea>
+    <div class="lgroup">人物</div>
+    <div class="lcard"><div class="lrow">张月<span class="sub">C 的女朋友</span><span class="val">女主</span></div>
+    <div class="lrow">邝玲玲<span class="sub">C 的姐姐</span><span class="val">女主</span></div>
+    <div class="lrow">C<span class="sub">主控 · 女生</span><span class="val">主控</span></div></div>
+  </div>
+</section>
+
+<!-- 主线 -->
+<section class="page" id="mainline" style="background:#f2f2f7">
+  <div class="status"><span class="clock">11:08</span><span class="icons"><svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="7" width="3" height="5" rx="1"/><rect x="4.5" y="5" width="3" height="7" rx="1"/><rect x="9" y="2.5" width="3" height="9.5" rx="1"/><rect x="13.5" y="0" width="3" height="12" rx="1"/></svg><svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M1.5 4.2a10 10 0 0 1 13 0"/><path d="M4 7a6.2 6.2 0 0 1 8 0"/><circle cx="8" cy="10" r="1.3" fill="currentColor" stroke="none"/></svg><svg width="27" height="13" viewBox="0 0 27 13"><rect x="0.7" y="0.7" width="21" height="11.6" rx="3.5" fill="none" stroke="currentColor" opacity=".45"/><rect x="2.2" y="2.2" width="15" height="8.6" rx="2" fill="currentColor"/><path d="M24.5 4.5v4a2.2 2.2 0 0 0 0-4z" fill="currentColor" opacity=".45"/></svg></span></div>
+  <div class="wx-head" style="background:transparent;border:0"><button class="lback" onclick="go('desktop')">‹ 返回</button><span>主线</span>
+  <span style="position:absolute;right:18px;font-size:14px;color:#8e8e93;cursor:pointer" onclick="restartStory()">重开</span></div>
+  <div class="story-body" id="storyBody"></div>
+  <div id="storyOpts" style="padding:0 18px;background:#f2f2f7"></div>
+  <div class="inputbar" style="background:#f2f2f7">
+    <input id="storyInput" placeholder="写下 C 的行动或对白…" onkeydown="if(event.key==='Enter')sendStory()">
+    <button class="sendbtn" style="background:#b04a52" onclick="sendStory()">推进</button>
+  </div>
+</section>
 <div class="toast" id="toast"></div>
 </div></div>
 
@@ -343,7 +401,7 @@ function lunaBtn(name,glyph,action,badge,main){
   <div class="luna-ic">${glyph}${badge?`<span class="badge">${badge}</span>`:''}</div><span>${name}</span></button>`}
 const imgIc=n=>`<img src="icons/${n}.png" alt="">`;
 document.getElementById('lunaGrid').innerHTML=
- lunaBtn('主线',crescent,"toast('主线下一阶段做')",0,true)+
+ lunaBtn('主线',crescent,"openMainline()",0,true)+
  lunaBtn('微信',imgIc('wechat'),"go('wechat')",3)+
  lunaBtn('小红书',imgIc('xiaohongshu'),"toast('小红书下一阶段做')")+
  lunaBtn('微博',imgIc('weibo'),"toast('微博下一阶段做')")+
@@ -353,7 +411,7 @@ document.querySelectorAll('#lunaGrid .luna-app')[4].querySelector('.luna-ic').in
  '<svg viewBox="0 0 48 48">'+[0,45,90,135,180,225,270,315].map(a=>`<rect x="21.4" y="5" width="5.2" height="10" rx="2.4" fill="#33323a" transform="rotate(${a} 24 24)"/>`).join('')+
  '<circle cx="24" cy="24" r="10" fill="#33323a"/><circle cx="24" cy="24" r="4.4" fill="#e9e2e0"/></svg>';
 document.getElementById('lunaGrid2').innerHTML=
- lunaBtn('剧本','<svg viewBox="0 0 48 48" fill="none" stroke="#33323a" stroke-width="3.2" stroke-linecap="round"><path d="M10 38V12a2 2 0 0 1 2-2h24v28H12a2 2 0 0 0-2 2zm0 0a2 2 0 0 0 2 2h24"/><path d="M17 18h13M17 25h9"/></svg>',"toast('剧本下一阶段做')")+
+ lunaBtn('剧本','<svg viewBox="0 0 48 48" fill="none" stroke="#33323a" stroke-width="3.2" stroke-linecap="round"><path d="M10 38V12a2 2 0 0 1 2-2h24v28H12a2 2 0 0 0-2 2zm0 0a2 2 0 0 0 2 2h24"/><path d="M17 18h13M17 25h9"/></svg>',"openScripts()")+
  lunaBtn('B站',imgIc('bilibili'),"toast('B站下一阶段做')")+
  lunaBtn('抖音',imgIc('douyin'),"toast('抖音下一阶段做')")+
  lunaBtn('工具','<svg viewBox="0 0 48 48"><rect x="8" y="8" width="14" height="14" rx="4" fill="#f2a7bb"/><rect x="26" y="8" width="14" height="14" rx="4" fill="#7fc8bc"/><rect x="8" y="26" width="14" height="14" rx="4" fill="#f6c453"/><rect x="26" y="26" width="14" height="14" rx="4" fill="#8e7cc3"/></svg>',"toast('工具里放收藏夹、恋爱日常、电话')");
@@ -650,6 +708,97 @@ function renderPurpose(){
   <select onchange="setPurpose('${r[0]}',this.value)" style="flex:1;border:0;outline:none;text-align:right;font-size:15px;color:#333;background:none;margin-left:12px">${opts(r[0])}</select></label>`).join('');
  const v=document.getElementById('setApiVal');if(v){const c=profileFor('chat');v.textContent=c.key?(c.name||'已设置'):'未设置'}
 }
+
+
+/* ===== 剧本与主线 ===== */
+const WB_CONTENT={
+ wb0:'文风：细腻克制，画面感强，少用成语堆砌，对白自然口语化。',
+ wb1:'亲密描写含蓄有氛围，不直白露骨，重点写情绪和细节。',
+ wb2:'NPC 有自己的生活和情绪，不围着主控转，会吃醋、忙碌、闹别扭。',
+ wb3:'不替主控 C 做决定，不写 C 没说过的话；人物只知道自己能知道的事。',
+ wb4:'微信聊天短句口语，一次一到三条，不用括号动作。',
+ wb5:'输出稳定分段，选项单独成行。',
+ wb6:'语言凝练，留白多。'};
+function worldbookText(){return Object.keys(WB_CONTENT).filter((k,i)=>pref(k,i<6)).map(k=>WB_CONTENT[k]).join('\n')}
+function scripts(){try{return JSON.parse(localStorage.getItem('mp_scripts')||'null')||[]}catch(e){return[]}}
+function saveScripts(s){localStorage.setItem('mp_scripts',JSON.stringify(s))}
+function seedScripts(){if(localStorage.getItem('mp_scripts'))return;
+ saveScripts([{id:'s1',title:'同居第一天',intro:'C 和女朋友张月刚搬进新家，姐姐邝玲玲来帮忙收拾，三个人挤在一屋子纸箱里。',
+  tags:['都市','恋爱','日常'],opening:'周六上午十点，新家客厅堆满纸箱。张月蹲在地上拆厨房用品，头发扎成丸子，嘴里念叨锅放哪。门铃响了，邝玲玲拎着两大袋菜站在门口，说中午她做饭。C 站在纸箱中间，手里还抱着一盏台灯。'}]);}
+seedScripts();
+function openScripts(){renderScripts();go('scripts')}
+function renderScripts(){
+ document.getElementById('scriptList').innerHTML=scripts().map(s=>
+ `<div class="script-card" onclick="startStory('${s.id}')">
+   <div style="font-size:19px;font-weight:700;margin-bottom:7px">${s.title}</div>
+   <div style="font-size:14px;color:#6e6e73;line-height:1.65;margin-bottom:11px">${s.intro||''}</div>
+   ${(s.tags||[]).map(x=>`<span class="tag">${x}</span>`).join('')}
+   <div style="font-size:13px;color:#b04a52;font-weight:600;margin-top:8px">点开用这个剧本开局 ›</div></div>`).join('')
+  ||'<div style="text-align:center;color:#8e8e93;padding:60px 0">还没有剧本，点右上 ＋ 新建</div>';
+}
+function newScript(){['scTitle','scIntro','scTags','scOpening'].forEach(id=>document.getElementById(id).value='');go('script-edit')}
+function saveScript(){
+ const title=document.getElementById('scTitle').value.trim();
+ if(!title){toast('先写标题');return}
+ const s=scripts();s.unshift({id:'s'+Date.now(),title,
+  intro:document.getElementById('scIntro').value.trim(),
+  tags:document.getElementById('scTags').value.split(/[,，]/).map(x=>x.trim()).filter(Boolean),
+  opening:document.getElementById('scOpening').value.trim()});
+ saveScripts(s);openScripts();toast('剧本已保存')}
+function importScript(input){const f=input.files[0];if(!f)return;
+ f.text().then(tx=>{let sc;
+  try{const j=JSON.parse(tx);sc={title:j.title||j.name||f.name,intro:j.intro||j.description||'',
+   tags:j.tags||[],opening:j.opening||j.first_mes||j.scenario||''}}
+  catch(e){sc={title:f.name.replace(/\.(txt|md)$/,''),intro:'',tags:['导入'],opening:tx.slice(0,4000)}}
+  const s=scripts();s.unshift({id:'s'+Date.now(),...sc});saveScripts(s);renderScripts();toast('剧本已导入')});}
+/* 主线存档 */
+function story(){try{return JSON.parse(localStorage.getItem('mp_story')||'null')}catch(e){return null}}
+function saveStory(st){localStorage.setItem('mp_story',JSON.stringify(st))}
+function openMainline(){renderStory();go('mainline')}
+function startStory(scriptId){const sc=scripts().find(x=>x.id===scriptId);if(!sc)return;
+ saveStory({scriptId,title:sc.title,rounds:[{who:'ai',text:sc.opening||'故事开始。'}],opts:[]});
+ openMainline();aiStory('（开局）请根据开场场景写第一回合，并给出选项。')}
+function restartStory(){if(confirm('重开主线？当前进度会清空')){localStorage.removeItem('mp_story');renderStory()}}
+function renderStory(){const st=story(),B=document.getElementById('storyBody'),O=document.getElementById('storyOpts');
+ if(!st){B.innerHTML=`<div style="text-align:center;padding:90px 10px">
+   <div style="font-size:54px;color:#b04a52">☾</div>
+   <div style="font-size:21px;font-weight:700;margin:16px 0 8px">故事还没开始</div>
+   <div style="font-size:14px;color:#8e8e93;line-height:1.7">选一个剧本，或直接开始一段新故事。<br>开始前先在设置里配好 AI 接口。</div>
+   <button onclick="startStory(scripts()[0]&&scripts()[0].id)" style="margin-top:26px;background:#b04a52;color:#fff;border:0;border-radius:26px;padding:14px 34px;font-size:16px;cursor:pointer">开始新故事</button><br>
+   <button onclick="openScripts()" style="margin-top:12px;background:#fff;color:#333;border:1px solid #e5d9dc;border-radius:26px;padding:13px 30px;font-size:16px;cursor:pointer">从剧本开始</button></div>`;
+  O.innerHTML='';return}
+ B.innerHTML=st.rounds.map((r,i)=>r.who==='me'
+  ?`<div class="round me"><div class="rt">C · 第 ${i+1} 回合</div><div class="rc">${r.text}</div></div>`
+  :`<div class="round"><div class="rt">${st.title||'主线'} · 第 ${i+1} 回合</div><div class="rc">${r.text}</div></div>`).join('');
+ O.innerHTML=(st.opts||[]).map(o=>`<button class="optbtn" onclick="chooseOpt(this)">${o}</button>`).join('');
+ B.scrollTop=B.scrollHeight;}
+function chooseOpt(btn){document.getElementById('storyInput').value=btn.textContent;sendStory()}
+function sendStory(){const inp=document.getElementById('storyInput'),v=inp.value.trim();if(!v)return;
+ let st=story();if(!st){toast('先选剧本开局');return}
+ st.rounds.push({who:'me',text:v});st.opts=[];saveStory(st);inp.value='';renderStory();aiStory(v)}
+let storyBusy=false;
+async function aiStory(action){if(storyBusy)return;storyBusy=true;
+ const st=story();if(!st){storyBusy=false;return}
+ const sc=scripts().find(x=>x.id===st.scriptId)||{};
+ const words=pref('words','剧本默认');
+ const sys=`你是一部互动小说的叙事者。主控 C 是女生；女主张月是 C 的女朋友，称呼 C 为宝贝；邝玲玲是 C 的亲姐姐，称呼 C 为妹妹。剧本《${sc.title||''}》：${sc.intro||''}。开场：${sc.opening||''}
+${worldbookText()}
+${pref('push',true)?'剧情推进：跳过平淡日常，写有意义的剧情，平淡时制造波折。':''}
+${pref('think',true)?'先在心里想清人物动机再写，不要把思路写出来。':''}
+每回合写 ${words==='1500 字'?'约1500字':words==='2500 字'?'约2500字':'600到1000字'}，第三人称叙事，对白自然。写完空一行，给出 3 个 C 下一步的选项，每行一个，格式「选项：……」。不要替 C 做决定。`;
+ const msgs=[{role:'system',content:sys}];
+ for(const r of st.rounds.slice(-24))msgs.push({role:r.who==='me'?'user':'assistant',content:r.text});
+ if(action&&st.rounds[st.rounds.length-1].who!=='me')msgs.push({role:'user',content:action});
+ const B=document.getElementById('storyBody');
+ B.innerHTML+='<div class="round" id="storyLoading"><div class="rt">主线</div><div class="rc" style="color:#8e8e93">正在写这一回合…</div></div>';
+ B.scrollTop=B.scrollHeight;
+ try{const text=await callApi(msgs,'main');
+  const lines=text.split(/\n+/);const opts=[];const body=[];
+  for(const ln of lines){const m=ln.trim().match(/^选项[：:]\s*(.+)$/);if(m)opts.push(m[1]);else body.push(ln)}
+  const st2=story();st2.rounds.push({who:'ai',text:body.join('\n').trim()});st2.opts=opts.slice(0,4);
+  saveStory(st2);renderStory();
+ }catch(e){const l=document.getElementById('storyLoading');if(l)l.remove();toast(e.message)}
+ storyBusy=false;}
 
 /* 时钟与日期 */
 function tick(){const d=new Date();
