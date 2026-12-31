@@ -633,7 +633,7 @@ const ICON_DATA={"wechat": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAASABIAAD/4
 const imgIc=n=>`<img src="${ICON_DATA[n]||('icons/'+n+'.png')}" alt="">`;
 document.getElementById('lunaGrid').innerHTML=
  lunaBtn('主线',crescent,"openMainline()",0,true)+
- lunaBtn('微信',imgIc('wechat'),"go('wechat')",3)+
+ lunaBtn('微信',imgIc('wechat'),"go('wechat')",typeof unreadTotal==='function'?unreadTotal():0)+
  lunaBtn('小红书',imgIc('xiaohongshu'),"openXhs()")+
  lunaBtn('微博',imgIc('weibo'),"openWeibo()")+
  lunaBtn('设置',ICONS.fav.replace('#fff','#33323a'),"go('settings')");
@@ -653,7 +653,7 @@ document.getElementById('lunaDock').innerHTML=
  lunaBtn('通知','<svg viewBox="0 0 48 48" fill="none" stroke="#33323a" stroke-width="3.2" stroke-linecap="round"><path d="M24 7a13 13 0 0 1 13 13c0 9 3 12 3 12H8s3-3 3-12A13 13 0 0 1 24 7z"/><path d="M20 39a4.5 4.5 0 0 0 8 0"/></svg>',"toast('还没有新通知')")+
  lunaBtn('联系人','<svg viewBox="0 0 48 48"><circle cx="22" cy="17" r="8" fill="#9a958c"/><path d="M6 42c2.4-9.5 8.5-14 16-14s13.6 4.5 16 14" fill="#9a958c"/><circle cx="41" cy="16" r="2.6" fill="#e56b8c"/><circle cx="41" cy="24" r="2.6" fill="#f6c453"/><circle cx="41" cy="32" r="2.6" fill="#7fc8bc"/></svg>',"go('wechat');setTab(1)")+
  lunaBtn('浏览器','<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="19" fill="#fff"/><circle cx="24" cy="24" r="19" fill="none" stroke="#2f7fe0" stroke-width="2.6"/><path d="M33 15l-5.5 12.5L15 33l5.5-12.5z" fill="#e56b8c"/><path d="M33 15l-5.5 12.5-3.5-3.5z" fill="#2f7fe0"/></svg>',"openBrowser()")+
- lunaBtn('微信',imgIc('wechat'),"go('wechat')",3);
+ lunaBtn('微信',imgIc('wechat'),"go('wechat')",typeof unreadTotal==='function'?unreadTotal():0);
 
 let clockPage=1;
 function toggleClockPage(){clockPage=clockPage===1?2:1;
@@ -662,7 +662,7 @@ function toggleClockPage(){clockPage=clockPage===1?2:1;
  document.getElementById('cdot1').className=clockPage===1?'on':'';
  document.getElementById('cdot2').className=clockPage===2?'on':'';}
 
-function go(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('on'));document.getElementById(id).classList.add('on');document.getElementById('homebar').className='homebar'+((id==='desktop'||id==='moments')?' light':'')}
+function go(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('on'));document.getElementById(id).classList.add('on');document.getElementById('homebar').className='homebar'+((id==='desktop'||id==='moments')?' light':'');if(id==='wechat'&&typeof renderWechat==='function')renderWechat();if(id==='desktop'&&typeof renderDesktop==='function')renderDesktop()}
 let toastT;function toast(t){const e=document.getElementById('toast');e.textContent=t;e.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove('show'),1600)}
 
 /* 微信四栏 */
