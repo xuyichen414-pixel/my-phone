@@ -282,40 +282,10 @@ textarea.field{line-height:1.6;resize:vertical}
 
 <div class="homebar light" id="homebar" onclick="go('desktop')" style="cursor:pointer"></div>
 <!-- 设置 -->
-<section class="page" id="settings-api" style="background:#f2f2f7">
+<section class="page" id="settings-api" style="background:#f2f2f2">
   <div class="status"><span class="clock">10:41</span><span class="icons"><svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="7" width="3" height="5" rx="1"/><rect x="4.5" y="5" width="3" height="7" rx="1"/><rect x="9" y="2.5" width="3" height="9.5" rx="1"/><rect x="13.5" y="0" width="3" height="12" rx="1"/></svg><svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M1.5 4.2a10 10 0 0 1 13 0"/><path d="M4 7a6.2 6.2 0 0 1 8 0"/><circle cx="8" cy="10" r="1.3" fill="currentColor" stroke="none"/></svg><svg width="27" height="13" viewBox="0 0 27 13"><rect x="0.7" y="0.7" width="21" height="11.6" rx="3.5" fill="none" stroke="currentColor" opacity=".45"/><rect x="2.2" y="2.2" width="15" height="8.6" rx="2" fill="currentColor"/><path d="M24.5 4.5v4a2.2 2.2 0 0 0 0-4z" fill="currentColor" opacity=".45"/></svg></span></div>
-  <div class="wx-head" style="background:#f2f2f7;border:0"><button class="lback" onclick="refreshSettingsStatus();go('settings')">‹ 设置</button><span>AI 接口</span></div>
-  <div style="flex:1;overflow-y:auto;padding:6px 16px 40px">
-    <div id="apiSummary" style="background:#fff;border-radius:16px;padding:16px;margin-top:10px"></div>
-    <div style="font-size:13px;color:#8e8e93;margin:20px 4px 7px">每个地方用哪个接口</div>
-    <div style="background:#fff;border-radius:12px;overflow:hidden" id="purposeList"></div>
-    <div style="font-size:13px;color:#8e8e93;margin:22px 4px 7px">我的接口（可接多个，点选当前使用）</div>
-    <div id="apiList" style="background:#fff;border-radius:12px;overflow:hidden"></div>
-    <button onclick="newProfile()" style="width:100%;margin-top:12px;background:#fff;color:#07c160;border:0;border-radius:12px;height:48px;font-size:16px;cursor:pointer">＋ 添加一个 API</button>
-    <div style="font-size:13px;color:#8e8e93;margin:22px 4px 7px">编辑选中的 API</div>
-    <div style="background:#fff;border-radius:12px;overflow:hidden">
-      <label style="display:flex;align-items:center;padding:13px 16px;border-bottom:1px solid #f0f0f0;font-size:16px">名称
-        <input id="apiName" placeholder="比如 DeepSeek / 中转站" style="flex:1;border:0;outline:none;text-align:right;font-size:15px;color:#333;min-width:0;margin-left:12px"></label>
-      <label style="display:flex;align-items:center;padding:13px 16px;border-bottom:1px solid #f0f0f0;font-size:16px">接口地址
-        <input id="apiBase" placeholder="https://api.deepseek.com" style="flex:1;border:0;outline:none;text-align:right;font-size:15px;color:#333;min-width:0;margin-left:12px"></label>
-      <label style="display:flex;align-items:center;padding:13px 16px;border-bottom:1px solid #f0f0f0;font-size:16px">API Key
-        <input id="apiKey" type="password" placeholder="sk-…" style="flex:1;border:0;outline:none;text-align:right;font-size:15px;color:#333;min-width:0;margin-left:12px"></label>
-      <label style="display:flex;align-items:center;padding:13px 16px;font-size:16px">模型
-        <input id="apiModel" list="modelList" placeholder="deepseek-flash" style="flex:1;border:0;outline:none;text-align:right;font-size:15px;color:#333;min-width:0;margin-left:12px"></label>
-    </div>
-    <datalist id="modelList"></datalist>
-    <button onclick="fetchModels()" style="width:100%;margin-top:10px;background:#fff;color:#2f7fe0;border:0;border-radius:12px;height:46px;font-size:15px;cursor:pointer">获取模型列表</button>
-    <div style="font-size:12px;color:#8e8e93;margin:8px 4px 0;line-height:1.6">Key 只存在这台设备的浏览器里。可以接多个：比如一个 DeepSeek 日常聊、一个中转站跑强模型，点上面列表随时切换。</div>
-    <button onclick="saveApi(true)" style="width:100%;margin-top:18px;background:#07c160;color:#fff;border:0;border-radius:12px;height:50px;font-size:17px;cursor:pointer">保存并测试连接</button>
-    <button onclick="deleteProfile()" style="width:100%;margin-top:10px;background:#fff;color:#fa5151;border:0;border-radius:12px;height:48px;font-size:16px;cursor:pointer">删除这个 API</button>
-    <div id="apiStatus" style="text-align:center;font-size:14px;color:#8e8e93;margin-top:14px;min-height:20px"></div>
-    <div style="font-size:13px;color:#8e8e93;margin:24px 4px 7px">每位女主单独用哪个 API（不选就跟随当前）</div>
-    <div style="background:#fff;border-radius:12px;overflow:hidden" id="assignList"></div>
-    <div style="font-size:13px;color:#8e8e93;margin:24px 4px 7px">数据</div>
-    <div style="background:#fff;border-radius:12px;overflow:hidden">
-      <div onclick="if(confirm('清空全部聊天记录？')){localStorage.removeItem('mp_chats');location.reload()}" style="padding:14px 16px;font-size:16px;color:#fa5151;cursor:pointer">清空聊天记录</div>
-    </div>
-  </div>
+  <div class="wx-head" style="background:#f2f2f2;border:0"><button class="lback" id="apiBack" onclick="apiBackFn()">‹ 设置</button><span id="apiTitle">AI 接口</span><button id="apiPlus" onclick="apiNew()" style="position:absolute;right:16px;width:32px;height:32px;border-radius:50%;border:0;background:#111;color:#fff;font-size:19px;display:none;cursor:pointer">＋</button></div>
+  <div style="flex:1;overflow-y:auto;padding:4px 18px 44px" id="apiBody"></div>
 </section>
 
 <!-- 设置首页 Luna 风 -->
@@ -331,7 +301,7 @@ textarea.field{line-height:1.6;resize:vertical}
     </div>
     <div class="lgroup">AI</div>
     <div class="lcard">
-      <div class="lrow" onclick="go('settings-api')"><span class="lic" style="background:#efeafd"><svg viewBox="0 0 48 48" fill="#7a5fd0"><path d="M24 4l4.5 14.5L43 23l-14.5 4.5L24 42l-4.5-14.5L5 23l14.5-4.5z"/></svg></span>AI 接口<span class="val" id="setApiVal">未设置</span><span class="arr">›</span></div>
+      <div class="lrow" onclick="apiView='home';renderApiPage();go('settings-api')"><span class="lic" style="background:#efeafd"><svg viewBox="0 0 48 48" fill="#7a5fd0"><path d="M24 4l4.5 14.5L43 23l-14.5 4.5L24 42l-4.5-14.5L5 23l14.5-4.5z"/></svg></span>AI 接口<span class="val" id="setApiVal">未设置</span><span class="arr">›</span></div>
       <div class="lrow" onclick="openSub('worldbook')"><span class="lic" style="background:#fbeeee"><svg viewBox="0 0 48 48" fill="none" stroke="#b04a52" stroke-width="3.4" stroke-linecap="round"><path d="M24 12c-4-3.4-9-4.6-15-4.6v27c6 0 11 1.2 15 4.6 4-3.4 9-4.6 15-4.6v-27c-6 0-11 1.2-15 4.6zm0 0v27"/></svg></span>世界书<span class="val">6 本在用</span><span class="arr">›</span></div>
       <div class="lrow" onclick="openSub('mainline')"><span class="lic" style="background:#fbeeee"><svg viewBox="0 0 48 48"><path d="M30 6a19 19 0 1 0 12 30A15.5 15.5 0 0 1 30 6z" fill="#b04a52"/><ellipse cx="24" cy="25" rx="21" ry="7.5" fill="none" stroke="#b04a52" stroke-width="2.2" transform="rotate(-18 24 25)"/></svg></span>主线剧情<span class="val">每 30 回合总结</span><span class="arr">›</span></div>
       <div class="lrow" onclick="openSub('chars')"><span class="lic" style="background:#fdeef4">♥</span>角色<span class="val">张月 · 邝玲玲</span><span class="arr">›</span></div>
@@ -834,51 +804,11 @@ function profileFor(who){
  const id=(who&&assign[who])||(who&&purpose[who])||(who&&['zhangyue','kuang','group'].includes(who)?purpose.chat:null)||activeId();
  return list.find(x=>x.id===id)||list[0];
 }
-function renderApiList(){
- const list=apiProfiles(),act=activeId();
- document.getElementById('apiList').innerHTML=list.map(x=>
-  `<div onclick="selectProfile('${x.id}')" style="display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid #f0f0f0;cursor:pointer">
-   <span style="width:22px;color:#07c160;font-size:17px">${x.id===act?'✓':''}</span>
-   <div style="flex:1;min-width:0"><div style="font-size:16px">${x.name||'未命名'}</div>
-   <div style="font-size:12px;color:#8e8e93;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${x.model||'没填模型'} · ${x.base||'没填地址'}</div></div>
-   ${apiReady(x)?'<span style="font-size:11px;color:#fff;background:#34c759;border-radius:8px;padding:2px 8px">可用</span>':'<span style="font-size:11px;color:#fff;background:#f6c453;border-radius:8px;padding:2px 8px">未填好</span>'}${x.id===editId?'<span style="font-size:12px;color:#07c160">编辑中</span>':''}</div>`).join('');
- let assign={};try{assign=JSON.parse(localStorage.getItem('mp_api_assign')||'{}')}catch(e){}
- const opts=id=>'<option value="">跟随当前</option>'+list.map(x=>
-  `<option value="${x.id}" ${assign[id]===x.id?'selected':''}>${x.name||'未命名'}</option>`).join('');
- document.getElementById('assignList').innerHTML=
-  [['zhangyue','张月'],['kuang','邝玲玲'],['group','群聊']].map(([id,nm])=>
-  `<label style="display:flex;align-items:center;padding:13px 16px;border-bottom:1px solid #f0f0f0;font-size:16px">${nm}
-   <select onchange="setAssign('${id}',this.value)" style="flex:1;border:0;outline:none;text-align:right;font-size:15px;color:#333;background:none;margin-left:12px">${opts(id)}</select></label>`).join('');
-}
+function renderApiList(){if(typeof renderApiPage==='function')renderApiPage()}
 function setAssign(who,id){let a={};try{a=JSON.parse(localStorage.getItem('mp_api_assign')||'{}')}catch(e){}
  if(id)a[who]=id;else delete a[who];
  localStorage.setItem('mp_api_assign',JSON.stringify(a));toast('已保存')}
-function loadApiForm(){const list=apiProfiles();
- let cur=list.find(x=>x.id===editId)||list[0];editId=cur.id;
- document.getElementById('apiName').value=cur.name||'';
- document.getElementById('apiBase').value=cur.base||'';
- document.getElementById('apiKey').value=cur.key||'';
- document.getElementById('apiModel').value=cur.model||'';
- renderApiList();}
-function selectProfile(id){editId=id;localStorage.setItem('mp_api_active',id);loadApiForm();refreshSettingsStatus();toast('已切换到这个 API')}
-function newProfile(){const list=apiProfiles();
- const id='p'+Date.now();
- list.push({id,name:'新 API '+(list.length+1),base:'',key:'',model:''});
- saveProfiles(list);editId=id;localStorage.setItem('mp_api_active',id);loadApiForm();}
-function deleteProfile(){let list=apiProfiles();
- if(list.length<=1){toast('至少留一个');return}
- list=list.filter(x=>x.id!==editId);saveProfiles(list);
- editId=list[0].id;localStorage.setItem('mp_api_active',editId);loadApiForm();toast('已删除')}
-async function callApi(messages,who){
- const c=profileFor(who);
- if(!c.base||!c.key||!c.model)throw new Error('还没填 API，去桌面「设置」里填');
- const url=c.base.replace(/\/+$/,'')+'/chat/completions';
- const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+c.key},
-  body:JSON.stringify({model:c.model,messages,temperature:0.85})});
- if(!r.ok){const tx=await r.text();throw new Error('接口返回 '+r.status+'：'+tx.slice(0,120))}
- const d=await r.json();
- return (d.choices&&d.choices[0]&&d.choices[0].message&&d.choices[0].message.content||'').trim();
-}
+function loadApiForm(){if(typeof renderApiPage==='function')renderApiPage()}
 async function saveApi(test){
  const list=apiProfiles();const cur=list.find(x=>x.id===editId)||list[0];
  cur.name=document.getElementById('apiName').value.trim();
@@ -893,7 +823,7 @@ async function saveApi(test){
   st.textContent='连接成功，模型回复：'+reply.slice(0,30);st.style.color='#07c160';
  }catch(e){st.textContent='连接失败：'+e.message;st.style.color='#fa5151'}
 }
-loadApiForm();renderPurpose();refreshSettingsStatus();applyWallpaper();
+applyWallpaper();
 /* 聊天持久化 */
 try{const saved=JSON.parse(localStorage.getItem('mp_chats')||'null');
  if(saved)Object.assign(CHATS,saved);}catch(e){}
@@ -1015,18 +945,7 @@ function openSub(name){curSub=name;const B=document.getElementById('subBody'),T=
 function purposeAssign(){try{return JSON.parse(localStorage.getItem('mp_api_purpose')||'{}')}catch(e){return{}}}
 function setPurpose(k,id){const o=purposeAssign();if(id)o[k]=id;else delete o[k];
  localStorage.setItem('mp_api_purpose',JSON.stringify(o));toast('已保存')}
-function renderPurpose(){
- const list=apiProfiles(),pa=purposeAssign();
- const opts=k=>'<option value="">跟随当前</option>'+list.map(x=>
-  `<option value="${x.id}" ${pa[k]===x.id?'selected':''}>${x.name||'未命名'}</option>`).join('');
- const rows=[['main','主线','写剧情、推进故事'],['chat','聊天','微信等社交 App 里聊天'],
-  ['system','系统','生成帖子、动态等后台内容'],['image','生图','生成图片']];
- const el=document.getElementById('purposeList');if(!el)return;
- el.innerHTML=rows.map(r=>`<label style="display:flex;align-items:center;padding:13px 16px;border-bottom:1px solid #f0f0f0;font-size:16px">
-  <span>${r[1]}<span style="display:block;font-size:12px;color:#8e8e93;margin-top:2px">${r[2]}</span></span>
-  <select onchange="setPurpose('${r[0]}',this.value)" style="flex:1;border:0;outline:none;text-align:right;font-size:15px;color:#333;background:none;margin-left:12px">${opts(r[0])}</select></label>`).join('');
- const v=document.getElementById('setApiVal');if(v){const c=profileFor('chat');v.textContent=c.key?(c.name||'已设置'):'未设置'}
-}
+function renderPurpose(){if(typeof renderApiPage==='function')renderApiPage()}
 
 
 /* ===== 剧本与主线 ===== */
@@ -1786,7 +1705,7 @@ function xhsImport(){const raw=prompt('粘贴小红书分享文字或链接');if
  const notes=xhsNotes();notes.unshift({who:'zhangyue',cover:title.slice(0,8),title,
   body:body+(link?'\n原文：'+link:''),bg:'linear-gradient(150deg,#ff8fa3,#ff2442)',likes:0,cmts:[]});
  localStorage.setItem('mp_xhs',JSON.stringify(notes));renderXhs();toast('已导入到小红书')}
-async function genImage(promptText){
+async function genImage(promptText){const ic=imgCfg();if(ic.provider!=='off'&&ic.base&&ic.key){return genImageCfg(ic,promptText)}
  const prof=profileFor('image');
  if(!prof||!prof.key)throw new Error('先在设置→AI接口给「生图」指派一个接口');
  const base=prof.base.replace(/\/$/,'');
@@ -1860,6 +1779,140 @@ async function fetchModels(){
   document.getElementById('modelList').innerHTML=ids.map(id=>'<option value="'+id+'">').join('');
   toast(ids.length?'拿到 '+ids.length+' 个模型，点模型框选':'没拿到模型，手动填');
  }catch(e){toast('获取失败，手动填模型名就行')}}
+
+
+/* ===== Luna 风接口逻辑：接口池 + 按用途分配，自动保存 ===== */
+let apiView='home',apiPurposeKey='chat';
+const PURPOSES=[['main','主线剧情','写主线剧情时用的 AI'],['chat','聊天','微信聊天、朋友圈这些日常功能用的 AI。便宜快的模型就够了'],['system','系统','生成帖子、动态等后台内容用的 AI']];
+function purposeMap(){let m={};try{m=JSON.parse(localStorage.getItem('mp_api_purpose')||'{}')}catch(e){}
+ const first=apiProfiles()[0];PURPOSES.forEach(([k])=>{if(!m[k])m[k]=first.id});return m}
+function setPurpose(k,id){const m=purposeMap();m[k]=id;localStorage.setItem('mp_api_purpose',JSON.stringify(m))}
+function missingText(x){const miss=[];if(!x.model)miss.push('模型');if(!x.base)miss.push('地址');if(!x.key)miss.push('密钥');
+ return miss.length?'还没填'+miss.join('、'):null}
+function imgCfg(){try{return JSON.parse(localStorage.getItem('mp_imgcfg')||'{"provider":"off","base":"","key":"","model":""}')}catch(e){return{provider:'off',base:'',key:'',model:''}}}
+function apiBackFn(){if(apiView==='home'){refreshSettingsStatus();go('settings')}else{apiView=apiView==='edit'?'manage':'home';renderApiPage()}}
+function apiNew(){const list=apiProfiles();const id='p'+Date.now();
+ list.push({id,name:'接口 '+(list.length+1),base:'',key:'',model:''});saveProfiles(list);editId=id;apiView='edit';renderApiPage()}
+function apiRowVal(x){const miss=missingText(x);
+ return '<div style="text-align:right"><div style="font-size:15px;color:#222">'+(x.name||'未命名')+'</div>'+
+ '<div style="font-size:12px;color:'+(miss?'#d97706':'#8e8e93')+'">'+(miss||('自己的接口 · '+x.model))+'</div></div>'}
+const ACARD='background:#e9e9e9;border-radius:22px;overflow:hidden';
+const AROW='display:flex;align-items:center;gap:10px;padding:15px 18px;border-bottom:1px solid rgba(0,0,0,.05);cursor:pointer;min-height:40px';
+const AHEAD='font-size:13px;color:#8e8e93;margin:20px 4px 8px';
+const AINPUT='width:100%;box-sizing:border-box;height:50px;border:0;border-radius:14px;background:#fff;padding:0 16px;font-size:15px;outline:none';
+function renderApiPage(){
+ const body=document.getElementById('apiBody'),title=document.getElementById('apiTitle'),
+ back=document.getElementById('apiBack'),plus=document.getElementById('apiPlus');
+ plus.style.display=apiView==='manage'?'block':'none';
+ const list=apiProfiles(),pm=purposeMap();
+ if(apiView==='home'){title.textContent='AI 接口';back.textContent='‹ 设置';
+  let h='<div style="'+AHEAD+'">每个地方用什么</div><div style="'+ACARD+'">';
+  PURPOSES.forEach(([k,nm])=>{const x=list.find(y=>y.id===pm[k])||list[0];
+   h+='<div style="'+AROW+'" onclick="apiPurposeKey=\''+k+'\';apiView=\'purpose\';renderApiPage()"><span style="font-size:16px;flex:1">'+nm+'</span>'+apiRowVal(x)+'<span style="color:#c7c7cc">›</span></div>'});
+  const ic=imgCfg();
+  h+='<div style="'+AROW+';border-bottom:0" onclick="apiView=\'image\';renderApiPage()"><span style="font-size:16px;flex:1">生图</span><span style="font-size:15px;color:#8e8e93">'+(ic.provider==='off'?'关闭':'OpenAI 兼容')+'</span><span style="color:#c7c7cc">›</span></div></div>';
+  h+='<div style="'+AHEAD+'">自己的接口</div><div style="'+ACARD+'"><div style="'+AROW+';border-bottom:0" onclick="apiView=\'manage\';renderApiPage()"><span style="font-size:16px;flex:1">管理自己的 API</span><span style="font-size:15px;color:#8e8e93">'+list.length+' 个</span><span style="color:#c7c7cc">›</span></div></div>';
+  h+='<div style="font-size:13px;color:#8e8e93;line-height:1.7;margin:14px 4px">主线可以用强模型，聊天和系统用便宜快的，省钱。改完立刻生效，不用保存。</div>';
+  body.innerHTML=h;
+ }
+ else if(apiView==='purpose'){const [k,nm,desc]=PURPOSES.find(x=>x[0]===apiPurposeKey);
+  title.textContent=nm;back.textContent='‹ AI 接口';
+  let h='<div style="font-size:13px;color:#8e8e93;line-height:1.7;margin:12px 4px">'+desc+'</div><div style="'+ACARD+'">';
+  list.forEach(x=>{const miss=missingText(x);
+   h+='<div style="'+AROW+'" onclick="setPurpose(\''+k+'\',\''+x.id+'\');refreshSettingsStatus();renderApiPage()"><span style="font-size:16px;flex:1">'+(x.name||'未命名')+'</span>'+
+   '<span style="font-size:12px;color:'+(miss?'#d97706':'#8e8e93')+'">'+(miss||'自己的接口')+'</span>'+
+   (pm[k]===x.id?'<span style="color:#34c759;font-size:18px;font-weight:700">✓</span>':'<span style="width:18px"></span>')+'</div>'});
+  body.innerHTML=h+'</div>';
+ }
+ else if(apiView==='manage'){title.textContent='自己的 API';back.textContent='‹ AI 接口';
+  let h='<div style="'+ACARD+'">';
+  list.forEach(x=>{const miss=missingText(x);
+   const badges=PURPOSES.filter(([k])=>pm[k]===x.id).map(([,nm])=>'<span style="font-size:11px;background:#e2f5e9;color:#1d7a44;border-radius:99px;padding:2px 8px">'+nm.replace('剧情','')+'</span>').join(' ');
+   h+='<div style="'+AROW+'" onclick="editId=\''+x.id+'\';apiView=\'edit\';renderApiPage()">'+
+   '<span style="width:44px;height:44px;border-radius:12px;background:#111;color:#fff;display:flex;align-items:center;justify-content:center;font-size:19px">☾</span>'+
+   '<div style="flex:1;min-width:0"><div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap"><span style="font-size:16px">'+(x.name||'未命名')+'</span>'+badges+'</div>'+
+   '<div style="font-size:12px;color:'+(miss?'#d97706':'#8e8e93')+';margin-top:3px">'+(miss||(x.model+' · 已填好'))+'</div></div><span style="color:#c7c7cc">›</span></div>'});
+  h+='</div><div style="font-size:13px;color:#8e8e93;line-height:1.7;margin:14px 4px">Key 只存在你自己的浏览器里，不会上传。换手机/清缓存前记得在数据管理里备份。</div>';
+  body.innerHTML=h;
+ }
+ else if(apiView==='edit'){title.textContent='编辑接口';back.textContent='‹ 自己的 API';
+  const x=list.find(y=>y.id===editId)||list[0];editId=x.id;
+  const presets=[['DeepSeek','https://api.deepseek.com','deepseek-flash'],['OpenAI','https://api.openai.com/v1','gpt-4o-mini'],['通义千问','https://dashscope.aliyuncs.com/compatible-mode/v1','qwen-plus'],['Kimi','https://api.moonshot.cn/v1','moonshot-v1-8k'],['智谱','https://open.bigmodel.cn/api/paas/v4','glm-4-flash'],['硅基流动','https://api.siliconflow.cn/v1','deepseek-ai/DeepSeek-V3'],['OpenRouter','https://openrouter.ai/api/v1','deepseek/deepseek-chat']];
+  let h='<div style="'+AHEAD+'">名字</div><input style="'+AINPUT+'" value="'+(x.name||'')+'" oninput="apiEdit(\'name\',this.value)">';
+  h+='<div style="'+AHEAD+'">快速填入</div><div style="display:flex;flex-wrap:wrap;gap:8px">'+presets.map(pr=>'<button onclick="apiPreset(\''+pr[0]+'\',\''+pr[1]+'\',\''+pr[2]+'\')" style="background:#fff;border:1px solid #e3e3e3;border-radius:99px;padding:8px 14px;font-size:14px;cursor:pointer">'+pr[0]+'</button>').join('')+'</div>';
+  h+='<div style="'+AHEAD+'">接口地址</div><input style="'+AINPUT+'" placeholder="https://api.deepseek.com" value="'+(x.base||'')+'" oninput="apiEdit(\'base\',this.value)"><div style="font-size:12px;color:#8e8e93;margin:7px 4px">填到 /v1 之前就行，带 /v1 也能识别。</div>';
+  h+='<div style="'+AHEAD+'">API Key</div><div style="position:relative"><input id="apiKeyIn" type="password" style="'+AINPUT+'" placeholder="sk-…" value="'+(x.key||'')+'" oninput="apiEdit(\'key\',this.value)"><span onclick="const i=document.getElementById(\'apiKeyIn\');i.type=i.type===\'password\'?\'text\':\'password\'" style="position:absolute;right:14px;top:14px;color:#8e8e93;cursor:pointer">👁</span></div><div style="font-size:12px;color:#8e8e93;margin:7px 4px">只存在你自己的浏览器里，不会上传。</div>';
+  h+='<div style="'+AHEAD+'">模型</div><input list="modelList" style="'+AINPUT+'" placeholder="deepseek-flash" value="'+(x.model||'')+'" oninput="apiEdit(\'model\',this.value)"><datalist id="modelList"></datalist>';
+  h+='<div style="display:flex;gap:10px;margin-top:12px"><button onclick="fetchModels2()" style="flex:1;height:46px;border:0;border-radius:99px;background:#fff;font-size:15px;cursor:pointer">获取模型列表</button></div>';
+  h+='<button onclick="testApi2()" style="width:100%;height:50px;border:0;border-radius:99px;background:#111;color:#fff;font-size:16px;margin-top:12px;cursor:pointer">测试连接</button>';
+  h+='<div id="apiErr" style="display:none;background:#fff0f0;color:#d93a3a;border-radius:14px;padding:12px 16px;font-size:14px;margin-top:12px"></div>';
+  const isCur=PURPOSES.every(([k])=>pm[k]===x.id);
+  h+='<div style="'+ACARD+';margin-top:22px">';
+  h+=isCur?'<div style="'+AROW+'"><span style="color:#34c759;font-weight:700">✓</span><span style="font-size:16px">当前使用中</span></div>'
+   :'<div style="'+AROW+'" onclick="apiSetCurrent()"><span style="font-size:16px">设为当前使用</span><span style="font-size:12px;color:#8e8e93;margin-left:auto">主线/聊天/系统一起换</span></div>';
+  h+='<div id="apiDelRow" style="'+AROW+';border-bottom:0" onclick="apiDelConfirm()"><span style="font-size:16px;color:#fa5151">删除这个接口</span></div></div>';
+  body.innerHTML=h;
+ }
+ else if(apiView==='image'){title.textContent='生图';back.textContent='‹ AI 接口';
+  const ic=imgCfg();
+  let h='<div style="display:flex;background:#e9e9e9;border-radius:99px;padding:4px;margin-top:12px">'+
+   [['off','关闭'],['openai','OpenAI 兼容']].map(([v,nm])=>'<button onclick="imgSet(\'provider\',\''+v+'\')" style="flex:1;height:40px;border:0;border-radius:99px;font-size:15px;cursor:pointer;background:'+(ic.provider===v?'#111':'transparent')+';color:'+(ic.provider===v?'#fff':'#555')+'">'+nm+'</button>').join('')+'</div>';
+  if(ic.provider!=='off'){
+   h+='<div style="'+AHEAD+'">接口地址</div><input style="'+AINPUT+'" placeholder="https://api.openai.com/v1" value="'+ic.base+'" oninput="imgSet(\'base\',this.value)">';
+   h+='<div style="'+AHEAD+'">API Key</div><input type="password" style="'+AINPUT+'" placeholder="sk-…" value="'+ic.key+'" oninput="imgSet(\'key\',this.value)">';
+   h+='<div style="'+AHEAD+'">模型名</div><input style="'+AINPUT+'" placeholder="gpt-image-1" value="'+ic.model+'" oninput="imgSet(\'model\',this.value)">';
+  }
+  h+='<div style="font-size:13px;color:#8e8e93;line-height:1.7;margin:14px 4px">生图单独配置，不进接口池。填好后去相册点「生成」就能出图。</div>';
+  body.innerHTML=h;
+ }
+ refreshSettingsStatus();
+}
+function apiEdit(field,val){const list=apiProfiles();const x=list.find(y=>y.id===editId);if(!x)return;
+ x[field]=val.trim();saveProfiles(list);refreshSettingsStatus()}
+function apiPreset(name,base,model){const list=apiProfiles();const x=list.find(y=>y.id===editId);if(!x)return;
+ x.name=name;x.base=base;x.model=model;saveProfiles(list);renderApiPage();toast('已填入预设')}
+function apiSetCurrent(){PURPOSES.forEach(([k])=>setPurpose(k,editId));
+ localStorage.setItem('mp_api_active',editId);renderApiPage();toast('已切换')}
+function apiDelConfirm(){const row=document.getElementById('apiDelRow');
+ row.innerHTML='<span style="font-size:16px;flex:1">确定删除？</span><span onclick="event.stopPropagation();renderApiPage()" style="color:#555;padding:6px 10px">取消</span><span onclick="event.stopPropagation();apiDelete()" style="color:#fa5151;font-weight:700;padding:6px 10px">删除</span>';
+ row.onclick=null}
+function apiDelete(){let list=apiProfiles();if(list.length<=1){toast('至少留一个');return}
+ list=list.filter(y=>y.id!==editId);saveProfiles(list);
+ const pm=purposeMap();PURPOSES.forEach(([k])=>{if(pm[k]===editId)setPurpose(k,list[0].id)});
+ editId=list[0].id;apiView='manage';renderApiPage();toast('已删除')}
+function apiErrShow(msg){const e=document.getElementById('apiErr');if(e){e.style.display='block';e.textContent=msg}}
+async function fetchModels2(){const x=apiProfiles().find(y=>y.id===editId);
+ if(!x.base||!x.key){apiErrShow('连接失败：请先填写接口地址和 API Key');return}
+ toast('获取模型中…');
+ try{const r=await fetch(x.base.replace(/\/+$/,'')+'/models',{headers:{'Authorization':'Bearer '+x.key}});
+  if(!r.ok)throw new Error('返回 '+r.status);const j=await r.json();
+  const ids=(j.data||[]).map(m=>m.id).filter(Boolean);
+  document.getElementById('modelList').innerHTML=ids.map(id=>'<option value="'+id+'">').join('');
+  toast(ids.length?'拿到 '+ids.length+' 个模型，点模型框选':'没拿到模型，手动填');
+ }catch(e){apiErrShow('获取失败：'+e.message+'，手动填模型名就行')}}
+async function testApi2(){const x=apiProfiles().find(y=>y.id===editId);
+ if(!x.base||!x.key){apiErrShow('连接失败：请先填写接口地址和 API Key');return}
+ if(!x.model){apiErrShow('连接失败：请先填写模型');return}
+ toast('测试中…');
+ try{const r=await fetch(x.base.replace(/\/+$/,'')+'/chat/completions',{method:'POST',
+  headers:{'Content-Type':'application/json','Authorization':'Bearer '+x.key},
+  body:JSON.stringify({model:x.model,messages:[{role:'user',content:'只回复两个字：收到'}]})});
+  if(!r.ok)throw new Error('接口返回 '+r.status+'：'+(await r.text()).slice(0,100));
+  const j=await r.json();const txt=(j.choices&&j.choices[0]&&j.choices[0].message.content||'').slice(0,30);
+  toast('连接成功：'+txt);refreshSettingsStatus();
+ }catch(e){apiErrShow('连接失败：'+e.message)}}
+function imgSet(field,val){const ic=imgCfg();ic[field]=val.trim?val.trim():val;
+ localStorage.setItem('mp_imgcfg',JSON.stringify(ic));if(field==='provider')renderApiPage();refreshSettingsStatus()}
+
+
+async function genImageCfg(ic,promptText){
+ const r=await fetch(ic.base.replace(/\/+$/,'')+'/images/generations',{method:'POST',
+ headers:{'Content-Type':'application/json','Authorization':'Bearer '+ic.key},
+ body:JSON.stringify({model:ic.model||'gpt-image-1',prompt:promptText,n:1,size:'1024x1024'})});
+ if(!r.ok)throw new Error('生图接口返回 '+r.status+'：'+(await r.text()).slice(0,100));
+ const j=await r.json();const d=j.data&&j.data[0];
+ if(d&&d.url)return d.url;if(d&&d.b64_json)return 'data:image/png;base64,'+d.b64_json;
+ throw new Error('生图接口没返回图片')}
 
 /* 时钟与日期 */
 function tick(){const d=new Date();
