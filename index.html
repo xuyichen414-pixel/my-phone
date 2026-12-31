@@ -325,18 +325,18 @@ textarea.field{line-height:1.6;resize:vertical}
     </div>
     <div class="lgroup">显示</div>
     <div class="lcard">
-      <div class="lrow" onclick="toast('换壁纸下一阶段做')"><span class="lic" style="background:#eef4fb"><svg viewBox="0 0 48 48"><rect x="6" y="9" width="36" height="30" rx="5" fill="#a8c4e0"/><circle cx="17" cy="19" r="4" fill="#fff"/><path d="M6 34l11-9 8 6 7-5 10 8v5H6z" fill="#7fc8bc"/></svg></span><span>壁纸<span class="sub">主题色 · 深色/浅色 · 玻璃效果</span></span><span class="arr" style="margin-left:auto">›</span></div>
+      <div class="lrow" onclick="openSub('wallpaper')"><span class="lic" style="background:#eef4fb"><svg viewBox="0 0 48 48"><rect x="6" y="9" width="36" height="30" rx="5" fill="#a8c4e0"/><circle cx="17" cy="19" r="4" fill="#fff"/><path d="M6 34l11-9 8 6 7-5 10 8v5H6z" fill="#7fc8bc"/></svg></span><span>壁纸<span class="sub">主题色 · 深色/浅色 · 玻璃效果</span></span><span class="arr" style="margin-left:auto">›</span></div>
     </div>
     <div class="lgroup">语音、图片与音乐</div>
     <div class="lcard">
       <div class="lrow" onclick="openSub('voice')"><span class="lic" style="background:#e6f5ef"><svg viewBox="0 0 48 48" fill="#2f9e7e"><path d="M8 19v10h7l12 10V9L15 19z"/><path d="M32 16a11 11 0 0 1 0 16M37 11a18 18 0 0 1 0 26" fill="none" stroke="#2f9e7e" stroke-width="3.4" stroke-linecap="round"/></svg></span>语音<span class="val">Fish Audio</span><span class="arr">›</span></div>
-      <div class="lrow" onclick="toast('生图下一阶段接')"><span class="lic" style="background:#eef4fb"><svg viewBox="0 0 48 48"><rect x="6" y="9" width="36" height="30" rx="5" fill="none" stroke="#5b8dd9" stroke-width="3.4"/><circle cx="17" cy="19" r="3.6" fill="#5b8dd9"/><path d="M8 36l11-10 8 7 6-5 7 6" fill="none" stroke="#5b8dd9" stroke-width="3.4" stroke-linecap="round"/></svg></span>生图<span class="val">关闭</span><span class="arr">›</span></div>
-      <div class="lrow" onclick="toast('音乐下一阶段做')"><span class="lic" style="background:#fdeef4"><svg viewBox="0 0 48 48" fill="#e56b8c"><path d="M19 38V12l20-4v24" fill="none" stroke="#e56b8c" stroke-width="3.6" stroke-linecap="round"/><circle cx="13" cy="38" r="6"/><circle cx="33" cy="32" r="6"/></svg></span>音乐<span class="val">试听片段</span><span class="arr">›</span></div>
+      <div class="lrow" onclick="openSub('image')"><span class="lic" style="background:#eef4fb"><svg viewBox="0 0 48 48"><rect x="6" y="9" width="36" height="30" rx="5" fill="none" stroke="#5b8dd9" stroke-width="3.4"/><circle cx="17" cy="19" r="3.6" fill="#5b8dd9"/><path d="M8 36l11-10 8 7 6-5 7 6" fill="none" stroke="#5b8dd9" stroke-width="3.4" stroke-linecap="round"/></svg></span>生图<span class="val">关闭</span><span class="arr">›</span></div>
+      <div class="lrow" onclick="openSpotify()"><span class="lic" style="background:#fdeef4"><svg viewBox="0 0 48 48" fill="#e56b8c"><path d="M19 38V12l20-4v24" fill="none" stroke="#e56b8c" stroke-width="3.6" stroke-linecap="round"/><circle cx="13" cy="38" r="6"/><circle cx="33" cy="32" r="6"/></svg></span>音乐<span class="val">试听片段</span><span class="arr">›</span></div>
     </div>
     <div class="lgroup">通知与数据</div>
     <div class="lcard">
-      <div class="lrow" onclick="toast('通知下一阶段做')"><span class="lic" style="background:#fdf3e3"><svg viewBox="0 0 48 48" fill="none" stroke="#f0a13c" stroke-width="3.4" stroke-linecap="round"><path d="M24 7a13 13 0 0 1 13 13c0 9 3 12 3 12H8s3-3 3-12A13 13 0 0 1 24 7z"/><path d="M20 39a4.5 4.5 0 0 0 8 0"/></svg></span>通知与提醒<span class="arr" style="margin-left:auto">›</span></div>
-      <div class="lrow" onclick="toast('备份导出下一阶段做')"><span class="lic" style="background:#f0f0f2"><svg viewBox="0 0 48 48" fill="none" stroke="#8e8e93" stroke-width="3.4"><ellipse cx="24" cy="12" rx="15" ry="6"/><path d="M9 12v24c0 3.3 6.7 6 15 6s15-2.7 15-6V12"/><path d="M9 24c0 3.3 6.7 6 15 6s15-2.7 15-6"/></svg></span>数据管理<span class="val">备份 / 导出</span><span class="arr">›</span></div>
+      <div class="lrow" onclick="openSub('notify')"><span class="lic" style="background:#fdf3e3"><svg viewBox="0 0 48 48" fill="none" stroke="#f0a13c" stroke-width="3.4" stroke-linecap="round"><path d="M24 7a13 13 0 0 1 13 13c0 9 3 12 3 12H8s3-3 3-12A13 13 0 0 1 24 7z"/><path d="M20 39a4.5 4.5 0 0 0 8 0"/></svg></span>通知与提醒<span class="arr" style="margin-left:auto">›</span></div>
+      <div class="lrow" onclick="openSub('data')"><span class="lic" style="background:#f0f0f2"><svg viewBox="0 0 48 48" fill="none" stroke="#8e8e93" stroke-width="3.4"><ellipse cx="24" cy="12" rx="15" ry="6"/><path d="M9 12v24c0 3.3 6.7 6 15 6s15-2.7 15-6V12"/><path d="M9 24c0 3.3 6.7 6 15 6s15-2.7 15-6"/></svg></span>数据管理<span class="val">备份 / 导出</span><span class="arr">›</span></div>
     </div>
   </div>
 </section>
@@ -747,7 +747,7 @@ async function saveApi(test){
   st.textContent='连接成功，模型回复：'+reply.slice(0,30);st.style.color='#07c160';
  }catch(e){st.textContent='连接失败：'+e.message;st.style.color='#fa5151'}
 }
-loadApiForm();renderPurpose();
+loadApiForm();renderPurpose();applyWallpaper();
 /* 聊天持久化 */
 try{const saved=JSON.parse(localStorage.getItem('mp_chats')||'null');
  if(saved)Object.assign(CHATS,saved);}catch(e){}
@@ -825,6 +825,30 @@ function openSub(name){curSub=name;const B=document.getElementById('subBody'),T=
    '<button onclick="saveFish()" style="width:100%;height:52px;border:0;border-radius:16px;background:#b04a52;color:#fff;font-size:17px;cursor:pointer;margin-top:20px">保存</button>'+
    '<button onclick="saveFish();speakText(\'zhangyue\',\'宝贝，我到家啦，你吃饭没有\')" style="width:100%;height:52px;border:1px solid #e5d9dc;border-radius:16px;background:#fff;font-size:17px;cursor:pointer;margin-top:12px">试听张月的声音</button>'+
    '<div style="font-size:13px;color:#8e8e93;line-height:1.7;margin-top:14px">带 free 的模型免费试用；正式模型按 Fish 官网计费。音色 ID 在 fish.audio 音色库里复制。</div>';
+ }else if(name==='wallpaper'){T.textContent='壁纸';
+  B.innerHTML='<div class="lgroup">预置壁纸</div><div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px">'+
+   WALLS.map(w=>`<div onclick="setWallpaper('${w[1]}')" style="cursor:pointer;text-align:center">
+     <div style="height:150px;border-radius:18px;background:${w[1]};border:1px solid rgba(0,0,0,.06)"></div>
+     <div style="font-size:13px;margin-top:7px">${w[0]}</div></div>`).join('')+'</div>'+
+   '<label style="display:block;margin-top:20px;background:#fff;border-radius:16px;padding:17px;text-align:center;font-size:16px;cursor:pointer">从相册选一张<input type="file" accept="image/*" style="display:none" onchange="uploadWallpaper(this)"></label>'+
+   '<button onclick="setWallpaper()" style="width:100%;height:50px;border:1px solid #e5d9dc;border-radius:16px;background:#fff;font-size:16px;cursor:pointer;margin-top:12px">恢复默认月面</button>'+
+   '<div style="font-size:13px;color:#8e8e93;line-height:1.7;margin-top:14px">壁纸只存在这台手机浏览器里，换手机用数据备份带过去。</div>';
+ }else if(name==='notify'){T.textContent='通知与提醒';
+  B.innerHTML='<div class="lcard">'+
+   `<div class="lrow"><span>她们主动找你时提醒<span class="sub">打开小手机时补上，不会半夜吵你</span></span>${sw('notifyMsg',true)}</div>`+
+   `<div class="lrow"><span>微博同步到新帖提醒</span>${sw('notifyWb',true)}</div>`+
+   `<div class="lrow"><span>主线新回合提醒</span>${sw('notifyMain',false)}</div></div>`+
+   '<button onclick="testNotify()" style="width:100%;height:52px;border:0;border-radius:16px;background:#b04a52;color:#fff;font-size:17px;cursor:pointer;margin-top:20px">看一下通知长什么样</button>'+
+   '<div style="font-size:13px;color:#8e8e93;line-height:1.7;margin-top:14px">网页没法在你关掉它以后推送到锁屏，通知只在小手机打开时出现。</div>';
+ }else if(name==='data'){T.textContent='数据管理';
+  B.innerHTML='<div style="font-size:14px;color:#6e6e73;line-height:1.7;margin:6px 4px 16px">聊天、剧本、存档、设置都在这台手机浏览器里。清缓存会丢，定期导出备份。</div>'+
+   '<button onclick="exportData()" style="width:100%;height:52px;border:0;border-radius:16px;background:#b04a52;color:#fff;font-size:17px;cursor:pointer">导出全部备份</button>'+
+   '<label style="display:block;margin-top:12px;background:#fff;border-radius:16px;padding:17px;text-align:center;font-size:16px;cursor:pointer">导入备份<input type="file" accept=".json" style="display:none" onchange="importData(this)"></label>'+
+   '<div class="lcard" style="margin-top:20px"><div class="lrow" onclick="clearChats()"><span style="color:#fa5151">清空微信聊天记录</span></div></div>'+
+   '<div style="font-size:13px;color:#8e8e93;line-height:1.7;margin-top:14px">备份不含 Fish Key；AI 接口 Key 在备份里，文件别发给别人。</div>';
+ }else if(name==='image'){T.textContent='生图';
+  B.innerHTML='<div style="font-size:14px;color:#6e6e73;line-height:1.8;margin:6px 4px 16px">生图走你在「AI 接口」里给「生图」指派的接口。没指派或接口不支持生图时，她们发照片只显示文字描述。指派好以后，小红书封面和朋友圈配图会优先用生成的图。</div>'+
+   '<button onclick="go(\'settings-api\')" style="width:100%;height:52px;border:0;border-radius:16px;background:#b04a52;color:#fff;font-size:17px;cursor:pointer">去指派生图接口</button>';
  }else{T.textContent='社交 App';
   const apps=[['微信','人物主动来找你','wx'],['小红书','人物发笔记','xhs'],['微博','出新帖子、新话题','wb'],['微信群聊','群里自己聊几句','grp']];
   B.innerHTML='<div class="lgroup">主动更新</div><div class="lcard">'+
@@ -1191,6 +1215,46 @@ function pasteSpot(){const link=prompt('粘贴 Spotify 歌曲/歌单链接');if(
  document.getElementById('spotEmbed').innerHTML=
  `<iframe src="https://open.spotify.com/embed/${m[1]}/${m[2]}" style="width:100%;height:152px;border:0;border-radius:12px" allow="encrypted-media"></iframe>`;
  toast('已载入，点播放');}
+
+
+/* ===== 壁纸 / 通知 / 数据 ===== */
+const WALLS=[
+ ['月面粉','linear-gradient(165deg,#e8d5d0,#c4b8bc 45%,#9a939c)'],
+ ['奶油杏','linear-gradient(165deg,#fdf0dd,#f6d9b8 55%,#eebd8f)'],
+ ['薄荷绿','linear-gradient(165deg,#e2f5ec,#bfe8d8 55%,#93d3ba)'],
+ ['昇月蓝','linear-gradient(165deg,#dbe9fb,#aecdf2 55%,#7fa8dd)'],
+ ['夜空紫','linear-gradient(165deg,#3a3358,#241f3d 60%,#171326)'],
+ ['樱花粉','linear-gradient(165deg,#fdeef4,#f9cfdd 55%,#f2a7bb)']];
+function applyWallpaper(){const w=localStorage.getItem('mp_wall');const d=document.getElementById('desktop');
+ if(!d)return;
+ if(w&&w.startsWith('data:')){d.style.background=`url(${w}) center/cover`}
+ else if(w){d.style.background=w}}
+function setWallpaper(v){if(v)localStorage.setItem('mp_wall',v);else localStorage.removeItem('mp_wall');
+ applyWallpaper();toast('壁纸已换')}
+function uploadWallpaper(input){const f=input.files[0];if(!f)return;
+ const img=new Image();img.onload=()=>{const c=document.createElement('canvas');
+  const scale=Math.min(1,800/img.width);c.width=img.width*scale;c.height=img.height*scale;
+  c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+  setWallpaper(c.toDataURL('image/jpeg',0.82))};
+ img.src=URL.createObjectURL(f)}
+function exportData(){const o={};
+ for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);
+  if(k.startsWith('mp_')&&k!=='mp_fish')o[k]=localStorage.getItem(k)}
+ const blob=new Blob([JSON.stringify(o,null,2)],{type:'application/json'});
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+ a.download='my-phone备份.json';a.click();URL.revokeObjectURL(a.href);
+ toast('备份已导出（不含 Fish Key）')}
+function importData(input){const f=input.files[0];if(!f)return;
+ f.text().then(tx=>{try{const o=JSON.parse(tx);
+   Object.keys(o).forEach(k=>{if(k.startsWith('mp_'))localStorage.setItem(k,o[k])});
+   toast('导入成功，刷新生效');setTimeout(()=>location.reload(),900);
+  }catch(e){toast('备份文件读不了')}});}
+function testNotify(){const b=document.createElement('div');
+ b.style.cssText='position:absolute;top:54px;left:14px;right:14px;z-index:99;background:rgba(255,255,255,.82);backdrop-filter:blur(18px);border-radius:22px;padding:14px 16px;box-shadow:0 12px 30px rgba(0,0,0,.18);cursor:pointer';
+ b.innerHTML='<div style="display:flex;gap:10px;align-items:center"><span class="av" style="background:#f2a7bb;width:38px;height:38px;border-radius:50%">月</span><div><b>张月</b><div style="font-size:14px;color:#555;margin-top:2px">宝贝，通知就是这样弹的</div></div><span style="margin-left:auto;font-size:12px;color:#999">现在</span></div>';
+ b.onclick=()=>{b.remove();go('wechat')};
+ document.querySelector('.screen').appendChild(b);
+ setTimeout(()=>b.remove(),6000);go('desktop')}
 
 /* 时钟与日期 */
 function tick(){const d=new Date();
