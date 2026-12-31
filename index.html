@@ -59,7 +59,7 @@ body{font-family:-apple-system,"SF Pro Text","PingFang SC","Microsoft YaHei",san
 .msg.me{flex-direction:row-reverse}
 .msg .av{width:40px;height:40px;font-size:16px}
 .bub{max-width:66%;padding:10px 13px;border-radius:7px;font-size:16px;line-height:1.45;background:#fff;position:relative;word-break:break-word}
-.msg.me .bub{background:#95ec69}
+.msg.me .bub{background:#95ec69;max-width:100%}
 .voice-bub{display:flex;align-items:center;gap:8px;min-width:110px}
 .voice-bub .waves{font-size:15px;letter-spacing:1px}
 .voice-bub .sec{font-size:14px;color:#333}
@@ -745,7 +745,7 @@ const CHATS={
 let curChat='zhangyue';
 function msgHtml(m,idx){
  if(m[0]==='t')return `<div class="tstamp">${m[1]}</div>`;
- if(m[0]==='me')return `<div class="msg me" data-i="${idx}">${avHtml(PEOPLE.me)}<div>${m[2]?`<div style="background:#e8e8e8;border-radius:6px;padding:5px 9px;font-size:12px;color:#888;margin-bottom:4px">引用：${m[2]}</div>`:''}<div class="bub">${m[1]}</div></div></div>`;
+ if(m[0]==='me')return `<div class="msg me" data-i="${idx}">${avHtml(PEOPLE.me)}<div style="max-width:72%;display:flex;flex-direction:column;align-items:flex-end">${m[2]?`<div style="background:#e8e8e8;border-radius:6px;padding:5px 9px;font-size:12px;color:#888;margin-bottom:4px">引用：${m[2]}</div>`:''}<div class="bub">${m[1]}</div></div></div>`;
  if(m[0]==='sticker-me')return `<div class="msg me" data-i="${idx}">${avHtml(PEOPLE.me)}<div style="font-size:64px;line-height:1.1">${m[1]}</div></div>`;
  if(m[0]==='photo-me')return `<div class="msg me" data-i="${idx}">${avHtml(PEOPLE.me)}<img src="${m[1]}" style="max-width:190px;border-radius:10px"></div>`;
  if(m[0]==='recall')return `<div class="tstamp">${m[1]}</div>`;
