@@ -596,6 +596,20 @@ textarea.field{line-height:1.6;resize:vertical}
   <div id="photoBig" style="flex:1;display:flex;align-items:center;justify-content:center;color:#fff;font-size:30px;font-weight:700"></div>
   <div id="photoMeta" style="color:#ccc;text-align:center;padding:16px 24px 48px;font-size:14px;line-height:1.7"></div>
 </div>
+
+<!-- Threads -->
+<section class="page" id="threads" style="background:#fff">
+ <div class="status"><span class="clock">11:51</span><span class="icons"><svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="7" width="3" height="5" rx="1"/><rect x="4.5" y="5" width="3" height="7" rx="1"/><rect x="9" y="2.5" width="3" height="9.5" rx="1"/><rect x="13.5" y="0" width="3" height="12" rx="1"/></svg><svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M1.5 4.2a10 10 0 0 1 13 0"/><path d="M4 7a6.2 6.2 0 0 1 8 0"/><circle cx="8" cy="10" r="1.3" fill="currentColor" stroke="none"/></svg><svg width="27" height="13" viewBox="0 0 27 13"><rect x="0.7" y="0.7" width="21" height="11.6" rx="3.5" fill="none" stroke="currentColor" opacity=".45"/><rect x="2.2" y="2.2" width="15" height="8.6" rx="2" fill="currentColor"/><path d="M24.5 4.5v4a2.2 2.2 0 0 0 0-4z" fill="currentColor" opacity=".45"/></svg></span></div>
+ <div style="display:flex;align-items:center;padding:6px 18px">
+  <span onclick="go('desktop')" style="cursor:pointer">‹ 返回</span>
+  <span style="flex:1;text-align:center;font-size:26px;font-weight:800">@</span>
+  <span onclick="threadsRefresh()" style="cursor:pointer;font-size:14px;color:#555">刷新</span></div>
+ <div style="flex:1;overflow-y:auto;padding-bottom:96px" id="threadsFeed"></div>
+ <div style="position:absolute;left:0;right:0;bottom:0;background:rgba(255,255,255,.94);border-top:1px solid #eee;display:flex;justify-content:space-around;padding:14px 0 34px;font-size:22px">
+  <span>⌂</span><span style="color:#bbb">🔍</span>
+  <span onclick="threadsPost()" style="cursor:pointer">✎</span>
+  <span style="color:#bbb">♥</span><span style="color:#bbb">👤</span></div>
+</section>
 <div class="toast" id="toast"></div>
 </div></div>
 
@@ -650,7 +664,7 @@ document.getElementById('lunaGrid2').innerHTML=
  lunaBtn('剧本','<svg viewBox="0 0 48 48" fill="none" stroke="#222" stroke-width="3.4"><rect x="10" y="7" width="28" height="34" rx="3"/><path d="M17 17h14M17 24h10" stroke-linecap="round"/></svg>',"openScripts()")+
  lunaBtn('B站',imgIc('bilibili'),"openBili()")+
  lunaBtn('抖音',imgIc('douyin'),"openDouyin()")+
- lunaBtn('Threads',imgIc('threads'),"toast('Threads 还没做，先去微博小红书逛逛')");
+ lunaBtn('Threads',imgIc('threads'),"openThreads()");
 document.getElementById('lunaGrid3').innerHTML=
  lunaBtn('工具','<svg viewBox="0 0 48 48"><rect x="8" y="8" width="14" height="14" rx="4" fill="#f2a7bb"/><rect x="26" y="8" width="14" height="14" rx="4" fill="#7fc8bc"/><rect x="8" y="26" width="14" height="14" rx="4" fill="#f6c453"/><rect x="26" y="26" width="14" height="14" rx="4" fill="#8e7cc3"/></svg>',"openFolder()");
 document.getElementById('lunaDock').style.gridTemplateColumns='repeat(4,1fr)';
@@ -1584,6 +1598,48 @@ function albumUpload(input){[...input.files].forEach(f=>{
   c.width=img.width*s;c.height=img.height*s;c.getContext('2d').drawImage(img,0,0,c.width,c.height);
   const ps=photos();ps.unshift({t:f.name.replace(/\.[^.]+$/,''),img:c.toDataURL('image/jpeg',.82),who:'C',src:'手动添加',fav:false});
   savePhotos(ps);renderAlbum();toast('已加入图库')};img.src=r.result};r.readAsDataURL(f)});}
+
+
+/* ===== Threads ===== */
+function threadsPosts(){try{return JSON.parse(localStorage.getItem('mp_threads')||'null')||
+ [{who:'zhangyue',name:'zhangyue',text:'排练结束，月亮出来了。宝贝，今天也要早点睡。',time:'1小时',like:328,reply:46},
+  {who:'kuang',name:'lingling.kwong',text:'妹妹的新家收拾好了，冰箱我塞满了。',time:'3小时',like:512,reply:89},
+  {who:'me',name:'c.phone',text:'新家第一晚，台灯、电影、还有她。',time:'昨天',like:97,reply:12}]}catch(e){return[]}}
+function saveThreads(p){localStorage.setItem('mp_threads',JSON.stringify(p))}
+function openThreads(){renderThreads();go('threads')}
+function renderThreads(){const ps=threadsPosts();
+ document.getElementById('threadsFeed').innerHTML=ps.map((x,i)=>{const person=PEOPLE[x.who]||PEOPLE.me;
+ return `<div style="display:flex;gap:12px;padding:16px 18px;border-bottom:1px solid #f0f0f0">
+  <div style="display:flex;flex-direction:column;align-items:center">${avHtml(person)}
+   <div style="width:2px;flex:1;background:#e8e8e8;margin-top:8px;border-radius:2px"></div></div>
+  <div style="flex:1;min-width:0">
+   <div><b>${x.name}</b> <span style="color:#999;font-size:13px">${x.time}</span>
+    <span style="float:right;color:#999">···</span></div>
+   <div style="margin:6px 0 12px;line-height:1.65">${x.text}</div>
+   <div style="display:flex;gap:26px;color:#555;font-size:15px">
+    <span onclick="likeThread(${i})" style="cursor:pointer">♥ ${x.like}</span>
+    <span onclick="replyThread(${i})" style="cursor:pointer">💬 ${x.reply}</span>
+    <span onclick="toast('已转发')" style="cursor:pointer">🔁</span>
+    <span onclick="toast('已分享')" style="cursor:pointer">↗</span></div>
+   ${(x.replies||[]).map(r=>`<div style="margin-top:10px;font-size:14px"><b>${r[0]}</b> ${r[1]}</div>`).join('')}
+  </div></div>`}).join('');}
+function likeThread(i){const ps=threadsPosts();ps[i].like++;saveThreads(ps);renderThreads()}
+function replyThread(i){const v=prompt('回复');if(!v)return;const ps=threadsPosts();
+ ps[i].replies=ps[i].replies||[];ps[i].replies.push(['c.phone',v]);ps[i].reply++;
+ saveThreads(ps);renderThreads()}
+function threadsPost(){const v=prompt('发 Threads');if(!v)return;const ps=threadsPosts();
+ ps.unshift({who:'me',name:'c.phone',text:v,time:'刚刚',like:0,reply:0});
+ saveThreads(ps);renderThreads();toast('已发布')}
+async function threadsRefresh(){if(pref('npcOff',false)){toast('社交 App 已设为不主动更新');return}
+ toast('刷新中…');
+ try{const text=await callApi([{role:'system',content:'生成2条Threads帖子，作者只能是张月(zhangyue，C的女朋友)或邝玲玲(lingling.kwong，C的姐姐)，女生日常口吻，短。只输出JSON数组，字段name,text。'},
+  {role:'user',content:'刷新'}],'system');
+  const arr=JSON.parse(text.replace(/```json|```/g,'').trim());
+  const ps=threadsPosts();
+  arr.reverse().forEach(a=>ps.unshift({who:a.name.includes('ling')?'kuang':'zhangyue',
+   name:a.name,text:a.text,time:'刚刚',like:Math.floor(Math.random()*80)+3,reply:0}));
+  saveThreads(ps);renderThreads();toast('有新帖子');
+ }catch(e){toast(e.message)}}
 
 /* 时钟与日期 */
 function tick(){const d=new Date();
