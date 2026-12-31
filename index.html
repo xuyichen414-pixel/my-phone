@@ -1078,9 +1078,12 @@ ${pref('think',true)?'先在心里想清人物动机再写，不要把思路写�
  try{const text=await callApi(msgs,'main');
   const lines=text.split(/\n+/);const opts=[];const body=[];
   for(const ln of lines){const m=ln.trim().match(/^(?:选项[：:]|[A-D][.、）)]|\d+[.、）)])\s*(.+)$/);if(m&&ln.trim().length<60)opts.push(m[1]);else body.push(ln)}
-  const st2=story();st2.rounds.push({who:'ai',text:body.join('\n').trim()});st2.opts=opts.length?opts.slice(0,4):['顺着她的话接下去','主动一点，拉近距离','先保持距离，观察她'];
-  saveStory(st2);renderStory();maybeSummarize();maybeLedger();socialAfterPlot();
- }catch(e){const l=document.getElementById('storyLoading');if(l)l.remove();toast(e.message)}
+  const bodyText=body.join('\n').trim();if(bodyText.length<20)throw new Error('模型这次没写出来（多半是尺度被拦），原回合已保留');
+  const st2=story();st2.rounds.push({who:'ai',text:bodyText});st2.opts=opts.length?opts.slice(0,4):['顺着她的话接下去','主动一点，拉近距离','先保持距离，观察她'];
+  window._regenBackup=null;saveStory(st2);renderStory();maybeSummarize();maybeLedger();socialAfterPlot();
+ }catch(e){const l=document.getElementById('storyLoading');if(l)l.remove();
+  if(window._regenBackup){saveStory(window._regenBackup);window._regenBackup=null;renderStory()}
+  toast(e.message)}
  storyBusy=false;}
 
 
@@ -1711,7 +1714,7 @@ async function maybeSummarize(){const st=story();if(!st)return;
 function regenRound(){const st=story();if(!st||storyBusy)return;
  const last=st.rounds[st.rounds.length-1];
  if(!last||last.who!=='ai'){toast('没有可重生成的回合');return}
- st.rounds.pop();st.opts=[];saveStory(st);renderStory();
+ window._regenBackup=JSON.parse(JSON.stringify(st));st.rounds.pop();st.opts=[];saveStory(st);renderStory();
  aiStory('请重新写这一回合，换一种写法。')}
 async function socialAfterPlot(){
  if(pref('npcOff',false))return;
