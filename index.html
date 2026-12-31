@@ -263,7 +263,7 @@ textarea.field{line-height:1.6;resize:vertical}
   <div class="inputbar">
     <button class="ib" onclick="toast('语音输入下一阶段接')"><svg width="29" height="29" viewBox="0 0 48 48" fill="none" stroke="#333" stroke-width="3.2" stroke-linecap="round"><path d="M14 17a13 13 0 0 0 0 14M21 12.5a19 19 0 0 0 0 23M28 8a25 25 0 0 0 0 32" transform="rotate(180 24 24)"/></svg></button>
     <input id="chatInput" placeholder="" onkeydown="if(event.key==='Enter')sendMsg()">
-    <button class="ib" onclick="toast('表情包下一阶段加')"><svg width="29" height="29" viewBox="0 0 48 48" fill="none" stroke="#333" stroke-width="3"><circle cx="24" cy="24" r="17"/><circle cx="17.5" cy="20" r="1.9" fill="#333" stroke="none"/><circle cx="30.5" cy="20" r="1.9" fill="#333" stroke="none"/><path d="M15.5 28.5a11 11 0 0 0 17 0" stroke-linecap="round"/></svg></button>
+    <button class="ib" onclick="toggleStickers()"><svg width="29" height="29" viewBox="0 0 48 48" fill="none" stroke="#333" stroke-width="3"><circle cx="24" cy="24" r="17"/><circle cx="17.5" cy="20" r="1.9" fill="#333" stroke="none"/><circle cx="30.5" cy="20" r="1.9" fill="#333" stroke="none"/><path d="M15.5 28.5a11 11 0 0 0 17 0" stroke-linecap="round"/></svg></button>
     <button class="ib" id="plusBtn" onclick="togglePlus()"><svg width="29" height="29" viewBox="0 0 48 48" fill="none" stroke="#333" stroke-width="3"><circle cx="24" cy="24" r="17"/><path d="M24 15v18M15 24h18" stroke-linecap="round"/></svg></button>
     <button class="sendbtn" id="sendBtn" style="display:none" onclick="sendMsg()">发送</button>
   </div>
@@ -528,8 +528,20 @@ textarea.field{line-height:1.6;resize:vertical}
   <div style="flex:1;overflow-y:auto;padding:14px 18px" id="browserHome"></div>
 </section>
 
+<div id="quoteBar" style="display:none;position:absolute;left:0;right:0;bottom:64px;z-index:56;background:#f0f0f0;padding:9px 14px;font-size:13px;color:#666;align-items:center;gap:8px"><span id="quoteText" style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"></span><span onclick="clearQuote()" style="cursor:pointer;font-size:16px">✕</span></div>
+<div id="stickerPanel" style="display:none;position:absolute;left:0;right:0;bottom:0;z-index:57;background:#f7f7f7;border-top:1px solid #e5e5e5;padding:16px 14px 36px">
+ <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:10px;text-align:center" id="stickerGrid"></div>
+</div>
+<div id="msgMenu" style="display:none;position:absolute;inset:0;z-index:80;background:rgba(0,0,0,.35)" onclick="this.style.display='none'">
+ <div style="position:absolute;left:16px;right:16px;bottom:30px;background:#fff;border-radius:16px;overflow:hidden" onclick="event.stopPropagation()">
+  <div id="menuQuote" style="padding:16px;text-align:center;font-size:16px;border-bottom:1px solid #eee;cursor:pointer">引用</div>
+  <div id="menuRecall" style="padding:16px;text-align:center;font-size:16px;color:#e14b32;border-bottom:1px solid #eee;cursor:pointer">撤回</div>
+  <div style="padding:16px;text-align:center;font-size:16px;color:#888;cursor:pointer" onclick="document.getElementById('msgMenu').style.display='none'">取消</div>
+ </div>
+</div>
 <div id="plusPanel" style="display:none;position:absolute;left:0;right:0;bottom:0;z-index:55;background:#f7f7f7;border-top:1px solid #e5e5e5;padding:22px 18px 40px">
   <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:18px;text-align:center;font-size:13px;color:#555">
+    <label style="cursor:pointer"><div style="background:#fff;border-radius:16px;height:62px;display:flex;align-items:center;justify-content:center;font-size:28px;margin-bottom:7px">🖼️</div>照片<input type="file" accept="image/*" style="display:none" onchange="sendPhoto(this)"></label>
     <div onclick="sendRedPacket()" style="cursor:pointer"><div style="background:#fff;border-radius:16px;height:62px;display:flex;align-items:center;justify-content:center;font-size:28px;margin-bottom:7px">🧧</div>红包</div>
     <div onclick="sendTransfer()" style="cursor:pointer"><div style="background:#fff;border-radius:16px;height:62px;display:flex;align-items:center;justify-content:center;font-size:28px;margin-bottom:7px">💸</div>转账</div>
     <div onclick="patPat()" style="cursor:pointer"><div style="background:#fff;border-radius:16px;height:62px;display:flex;align-items:center;justify-content:center;font-size:28px;margin-bottom:7px">👋</div>拍一拍</div>
@@ -733,7 +745,10 @@ const CHATS={
 let curChat='zhangyue';
 function msgHtml(m,idx){
  if(m[0]==='t')return `<div class="tstamp">${m[1]}</div>`;
- if(m[0]==='me')return `<div class="msg me">${avHtml(PEOPLE.me)}<div class="bub">${m[1]}</div></div>`;
+ if(m[0]==='me')return `<div class="msg me" data-i="${idx}">${avHtml(PEOPLE.me)}<div>${m[2]?`<div style="background:#e8e8e8;border-radius:6px;padding:5px 9px;font-size:12px;color:#888;margin-bottom:4px">引用：${m[2]}</div>`:''}<div class="bub">${m[1]}</div></div></div>`;
+ if(m[0]==='sticker-me')return `<div class="msg me" data-i="${idx}">${avHtml(PEOPLE.me)}<div style="font-size:64px;line-height:1.1">${m[1]}</div></div>`;
+ if(m[0]==='photo-me')return `<div class="msg me" data-i="${idx}">${avHtml(PEOPLE.me)}<img src="${m[1]}" style="max-width:190px;border-radius:10px"></div>`;
+ if(m[0]==='recall')return `<div class="tstamp">${m[1]}</div>`;
  if(m[0]==='voice'){const who=m[3]||(curChat==='group'?'zhangyue':curChat);const p=PEOPLE[who];
   const txt=(m[2]||'宝贝，我到家啦，你吃饭没有').replace(/'/g,'');
   const wpx=Math.min(200,70+ +m[1]*9);
@@ -743,7 +758,7 @@ function msgHtml(m,idx){
   return `<div class="msg">${avHtml(p)}<div class="rp" onclick="showRedPacket(this.dataset.t||'恭喜发财')" data-t="请宝贝吃饭"><div class="top"><div class="coin">¥</div><div><div class="t1">${m[1]}</div><div class="t2">领取红包</div></div></div><div class="bot">微信红包</div></div></div>`}
  const p=PEOPLE[m[0]==='her'?curChat:m[0]];
  const who=m[0]==='her'?curChat:m[0];
- return `<div class="msg">${avHtml(p)}<div class="bub" title="点一下听语音" onclick="speakText('${who}',this.textContent)">${m[1]}</div></div>`;
+ return `<div class="msg" data-i="${idx}">${avHtml(p)}<div class="bub" title="点一下听语音" onclick="speakText('${who}',this.textContent)">${m[1]}</div></div>`;
 }
 function openChat(id){curChat=id;setUnread(id,0);
  document.getElementById('chatName').textContent=id==='group'?'我们仨(3)':PEOPLE[id].name;
@@ -755,7 +770,7 @@ inp.addEventListener('input',()=>{const has=inp.value.trim().length>0;
  document.getElementById('sendBtn').style.display=has?'':'none';
  document.getElementById('plusBtn').style.display=has?'none':''});
 function sendMsg(){const v=inp.value.trim();if(!v)return;
- CHATS[curChat].push(['me',v]);inp.value='';inp.dispatchEvent(new Event('input'));
+ CHATS[curChat].push(quoteText?['me',v,quoteText]:['me',v]);clearQuote();inp.value='';inp.dispatchEvent(new Event('input'));
  document.getElementById('chatBody').innerHTML=CHATS[curChat].map((m,i)=>msgHtml(m,i)).join('');
  const b=document.getElementById('chatBody');b.scrollTop=b.scrollHeight;
  persistChats();
@@ -1991,6 +2006,51 @@ function refreshAvatars(){
  if(typeof renderWeibo==='function'&&document.getElementById('wbFeed'))renderWeibo();}
 
 refreshAvatars();
+
+let quoteText='';
+function clearQuote(){quoteText='';const q=document.getElementById('quoteBar');if(q)q.style.display='none'}
+function toggleStickers(){const el=document.getElementById('stickerPanel');
+ const show=el.style.display==='none';el.style.display=show?'':'none';
+ if(show&&!el.dataset.done){el.dataset.done=1;
+  const list=['😂','🥹','😍','🥰','😘','🫶','❤️','💕','🌙','🐶','🐱','🌸','🍓','🧋','😴','🥺','😤','🤗','👍','🎉','🙈','💤','☀️','🍰'];
+  document.getElementById('stickerGrid').innerHTML=list.map(s=>
+   `<div style="font-size:36px;cursor:pointer;padding:6px 0" onclick="sendSticker('${s}')">${s}</div>`).join('')}}
+function pushMine(m){CHATS[curChat].push(m);persistChats();
+ document.getElementById('chatBody').innerHTML=CHATS[curChat].map((x,i)=>msgHtml(x,i)).join('');
+ const b=document.getElementById('chatBody');b.scrollTop=b.scrollHeight;
+ clearTimeout(replyTimer);const id=curChat;replyTimer=setTimeout(()=>aiReply(id),1400)}
+function sendSticker(s){document.getElementById('stickerPanel').style.display='none';pushMine(['sticker-me',s])}
+function sendPhoto(input){const f=input.files[0];if(!f)return;
+ document.getElementById('plusPanel').style.display='none';
+ const img=new Image();img.onload=()=>{const c=document.createElement('canvas');
+  const s=Math.min(1,700/img.width);c.width=img.width*s;c.height=img.height*s;
+  c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+  pushMine(['photo-me',c.toDataURL('image/jpeg',.82)])};
+ img.src=URL.createObjectURL(f)}
+/* 长按菜单 */
+let pressTimer=null,pressIdx=null;
+document.addEventListener('touchstart',e=>{
+ const msg=e.target.closest&&e.target.closest('.msg[data-i]');
+ if(!msg)return;pressIdx=+msg.dataset.i;
+ pressTimer=setTimeout(()=>{const m=CHATS[curChat][pressIdx];if(!m)return;
+  document.getElementById('menuRecall').style.display=
+   (m[0]==='me'||m[0]==='sticker-me'||m[0]==='photo-me')?'':'none';
+  document.getElementById('msgMenu').style.display=''},550)},{passive:true});
+document.addEventListener('touchend',()=>clearTimeout(pressTimer));
+document.addEventListener('touchmove',()=>clearTimeout(pressTimer),{passive:true});
+document.getElementById('menuQuote').onclick=()=>{
+ const m=CHATS[curChat][pressIdx];
+ quoteText=(m[0]==='voice'?(m[2]||'语音'):String(m[1])).slice(0,40);
+ document.getElementById('quoteText').textContent='引用：'+quoteText;
+ document.getElementById('quoteBar').style.display='flex';
+ document.getElementById('msgMenu').style.display='none';
+ document.getElementById('chatInput').focus()};
+document.getElementById('menuRecall').onclick=()=>{
+ CHATS[curChat][pressIdx]=['recall','你撤回了一条消息'];
+ persistChats();
+ document.getElementById('chatBody').innerHTML=CHATS[curChat].map((x,i)=>msgHtml(x,i)).join('');
+ document.getElementById('msgMenu').style.display='none';toast('已撤回')};
+
 /* 时钟与日期 */
 function tick(){const d=new Date();
  const hh=String(d.getHours()).padStart(2,'0'),mm=String(d.getMinutes()).padStart(2,'0');
