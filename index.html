@@ -186,6 +186,14 @@ textarea.field{line-height:1.6;resize:vertical}
  display:grid;grid-template-columns:repeat(5,1fr);padding:9px 0 26px;text-align:center;font-size:12px;color:#8e8e93;z-index:5}
 .xhs-nav .on{color:#1c1c20;font-weight:700}
 .xhs-pub{width:44px;height:32px;margin:-4px auto 0;background:#ff2442;color:#fff;border-radius:11px;font-size:21px;line-height:32px}
+
+/* 微博 */
+.wb-feed{flex:1;overflow-y:auto;padding:10px 12px 90px;background:#f2f2f7}
+.wb-card{background:#fff;border-radius:16px;padding:16px;margin-bottom:12px}
+.wb-card .wh{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.wb-card .wt{font-size:15px;line-height:1.75;color:#26242a;white-space:pre-wrap}
+.wb-card .wf{display:flex;justify-content:space-around;margin-top:13px;padding-top:11px;border-top:1px solid #f0f0f2;color:#8e8e93;font-size:13px}
+.src{font-size:12px;color:#ff8200;background:#fff4e8;border-radius:7px;padding:2px 8px}
 @media (max-width:500px){
  body{background:#000}
  .phone{width:100vw;height:100dvh;max-height:none;border-radius:0;padding:0;box-shadow:none}
@@ -413,6 +421,22 @@ textarea.field{line-height:1.6;resize:vertical}
     <span style="cursor:pointer;font-size:15px" onclick="toast('已收藏')">☆</span>
   </div>
 </section>
+
+<!-- 微博 -->
+<section class="page" id="weibo" style="background:#f2f2f7">
+  <div class="status"><span class="clock">11:14</span><span class="icons"><svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="7" width="3" height="5" rx="1"/><rect x="4.5" y="5" width="3" height="7" rx="1"/><rect x="9" y="2.5" width="3" height="9.5" rx="1"/><rect x="13.5" y="0" width="3" height="12" rx="1"/></svg><svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M1.5 4.2a10 10 0 0 1 13 0"/><path d="M4 7a6.2 6.2 0 0 1 8 0"/><circle cx="8" cy="10" r="1.3" fill="currentColor" stroke="none"/></svg><svg width="27" height="13" viewBox="0 0 27 13"><rect x="0.7" y="0.7" width="21" height="11.6" rx="3.5" fill="none" stroke="currentColor" opacity=".45"/><rect x="2.2" y="2.2" width="15" height="8.6" rx="2" fill="currentColor"/><path d="M24.5 4.5v4a2.2 2.2 0 0 0 0-4z" fill="currentColor" opacity=".45"/></svg></span></div>
+  <div style="position:relative;background:#fff">
+    <span class="lback" style="top:10px" onclick="go('desktop')">‹ 返回</span>
+    <div class="xhs-tabs"><span>关注</span><b style="border-color:#ff8200">推荐</b></div>
+    <div class="search" style="margin:6px 14px 10px">搜索微博</div>
+  </div>
+  <div style="text-align:right;padding:8px 16px 0;background:#f2f2f7">
+    <span style="font-size:13px;color:#ff8200;cursor:pointer" onclick="syncWeibo()">同步张月微博</span></div>
+  <div class="wb-feed" id="wbFeed"></div>
+  <div class="xhs-nav"><span class="on" style="color:#ff8200">首页</span><span onclick="toast('视频页下一阶段')">视频</span>
+   <span><div class="xhs-pub" style="background:#ff8200" onclick="publishWeibo()">＋</div></span>
+   <span onclick="toast('消息下一阶段')">消息</span><span onclick="toast('我的主页下一阶段')">我</span></div>
+</section>
 <div class="toast" id="toast"></div>
 </div></div>
 
@@ -457,7 +481,7 @@ document.getElementById('lunaGrid').innerHTML=
  lunaBtn('主线',crescent,"openMainline()",0,true)+
  lunaBtn('微信',imgIc('wechat'),"go('wechat')",3)+
  lunaBtn('小红书',imgIc('xiaohongshu'),"openXhs()")+
- lunaBtn('微博',imgIc('weibo'),"toast('微博下一阶段做')")+
+ lunaBtn('微博',imgIc('weibo'),"openWeibo()")+
  lunaBtn('设置',ICONS.fav.replace('#fff','#33323a'),"go('settings')");
 /* 设置图标换齿轮 */
 document.querySelectorAll('#lunaGrid .luna-app')[4].querySelector('.luna-ic').innerHTML=
@@ -963,6 +987,49 @@ async function refreshXhs(){
    cover:a.cover,h:170+i*40,bg:bgs[i%2],title:a.title,body:a.body,likes:Math.floor(Math.random()*60)+3,comments:[]}));
   saveXhs(notes);renderXhs();toast('有新笔记了');
  }catch(e){toast(e.message)}}
+
+
+/* ===== 微博 ===== */
+const WB_SEED=[
+ {id:'w1',author:'张月YueZhang',av:'月',color:'#f2a7bb',time:'12月25日 22:06',src:'微博同步',
+  text:'戏里角色敢熬夜，戏外最在意的还是那句：早点休息。大家也别熬太晚，乖。',
+  fwd:3200,cmt:5600,like:48000,url:'https://weibo.com/n/张月YueZhang'},
+ {id:'w2',author:'张月',av:'月',color:'#f2a7bb',time:'今天 09:12',src:'',
+  text:'排练休息十分钟，宝贝给我点了奶茶，三分糖去冰，她记性比我好。',
+  fwd:12,cmt:38,like:204},
+ {id:'w3',author:'邝玲玲',av:'玲',color:'#7fc8bc',time:'今天 08:40',src:'',
+  text:'妹妹搬新家第一周，冰箱已经空了。周末都回来吃饭，姐炖汤。',
+  fwd:3,cmt:19,like:96}];
+function wbPosts(){try{return JSON.parse(localStorage.getItem('mp_weibo')||'null')||JSON.parse(JSON.stringify(WB_SEED))}catch(e){return WB_SEED}}
+function saveWb(n){localStorage.setItem('mp_weibo',JSON.stringify(n))}
+function openWeibo(){renderWeibo();go('weibo');syncWeibo(true)}
+function fmtN(n){return n>=10000?(n/10000).toFixed(1)+'万':n}
+function renderWeibo(){
+ document.getElementById('wbFeed').innerHTML=wbPosts().map(n=>
+ `<div class="wb-card">
+   <div class="wh"><span class="av" style="background:${n.color};width:42px;height:42px;font-size:18px;border-radius:50%">${n.av}</span>
+    <div><div style="font-weight:700;font-size:15px">${n.author} ${n.src?`<span class="src">${n.src}</span>`:''}</div>
+    <div style="font-size:12px;color:#b5b5ba">${n.time}</div></div>
+    <span style="margin-left:auto;color:#ff8200;border:1px solid #ffd9b3;border-radius:16px;padding:4px 14px;font-size:13px">＋关注</span></div>
+   <div class="wt">${n.text}</div>
+   ${n.url?`<div style="margin-top:9px"><a href="${n.url}" target="_blank" style="font-size:13px;color:#5b8dd9;text-decoration:none">查看原微博 ›</a></div>`:''}
+   <div class="wf"><span>转发 ${fmtN(n.fwd||0)}</span><span>评论 ${fmtN(n.cmt||0)}</span>
+   <span style="cursor:pointer" onclick="likeWeibo('${n.id}')">♡ ${fmtN(n.like||0)}</span></div></div>`).join('');
+}
+function likeWeibo(id){const posts=wbPosts(),n=posts.find(x=>x.id===id);if(!n)return;
+ n.like=(n.like||0)+1;saveWb(posts);renderWeibo()}
+function publishWeibo(){const text=prompt('发微博');if(!text)return;
+ const posts=wbPosts();posts.unshift({id:'w'+Date.now(),author:'C',av:'C',color:'#8e7cc3',
+  time:'刚刚',src:'',text,fwd:0,cmt:0,like:0});saveWb(posts);renderWeibo();toast('已发布')}
+async function syncWeibo(silent){
+ try{const r=await fetch('feed.json?v='+Date.now());if(!r.ok)throw new Error('no feed');
+  const feed=await r.json();const posts=wbPosts();let added=0;
+  for(const item of (feed.weibo||[])){
+   if(!posts.some(x=>x.id===item.id)){posts.unshift(item);added++}}
+  posts.sort((a,b)=>(b.ts||0)-(a.ts||0));
+  saveWb(posts);renderWeibo();
+  if(!silent)toast(added?('同步到 '+added+' 条新微博'):'已经是最新了');
+ }catch(e){if(!silent)toast('同步源还没更新，稍后再试')}}
 
 /* 时钟与日期 */
 function tick(){const d=new Date();
