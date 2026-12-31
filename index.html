@@ -1038,7 +1038,7 @@ function story(){try{return JSON.parse(localStorage.getItem('mp_story')||'null')
 function saveStory(st){localStorage.setItem('mp_story',JSON.stringify(st))}
 function openMainline(){renderStory();go('mainline')}
 function startStory(scriptId){const sc=scripts().find(x=>x.id===scriptId);if(!sc)return;
- saveStory({scriptId,title:sc.title,rounds:[{who:'ai',text:sc.opening||'故事开始。'}],opts:[]});
+ saveStory({scriptId,title:sc.title,rounds:[{who:'ai',text:sc.opening||'故事开始。'}],opts:['接过咖啡，答应她送你','笑着反问她为什么不谈恋爱','道谢，但说自己打车就行']});
  openMainline();aiStory('（开局）请根据开场场景写第一回合，并给出选项。')}
 function restartStory(){if(confirm('重开主线？当前进度会清空')){localStorage.removeItem('mp_story');renderStory()}}
 function renderStory(){const st=story(),B=document.getElementById('storyBody'),O=document.getElementById('storyOpts');
@@ -1077,8 +1077,8 @@ ${pref('think',true)?'先在心里想清人物动机再写，不要把思路写�
  B.scrollTop=B.scrollHeight;
  try{const text=await callApi(msgs,'main');
   const lines=text.split(/\n+/);const opts=[];const body=[];
-  for(const ln of lines){const m=ln.trim().match(/^选项[：:]\s*(.+)$/);if(m)opts.push(m[1]);else body.push(ln)}
-  const st2=story();st2.rounds.push({who:'ai',text:body.join('\n').trim()});st2.opts=opts.slice(0,4);
+  for(const ln of lines){const m=ln.trim().match(/^(?:选项[：:]|[A-D][.、）)]|\d+[.、）)])\s*(.+)$/);if(m&&ln.trim().length<60)opts.push(m[1]);else body.push(ln)}
+  const st2=story();st2.rounds.push({who:'ai',text:body.join('\n').trim()});st2.opts=opts.length?opts.slice(0,4):['顺着她的话接下去','主动一点，拉近距离','先保持距离，观察她'];
   saveStory(st2);renderStory();maybeSummarize();maybeLedger();socialAfterPlot();
  }catch(e){const l=document.getElementById('storyLoading');if(l)l.remove();toast(e.message)}
  storyBusy=false;}
