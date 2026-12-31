@@ -355,10 +355,10 @@ textarea.field{line-height:1.6;resize:vertical}
     <textarea class="field" id="scIntro" rows="3" placeholder="简介：一句话说清这是什么故事" style="margin-bottom:12px"></textarea>
     <input class="field" id="scTags" placeholder="标签，逗号分隔，比如 都市，恋爱，日常" style="margin-bottom:12px">
     <div class="lgroup">开场白 / 初始场景</div>
-    <textarea class="field" id="scOpening" rows="7" placeholder="故事从哪里开始：时间、地点、人物在做什么、主控 C 的处境"></textarea>
+    <textarea class="field" id="scOpening" rows="7" placeholder="故事从哪里开始：时间、地点、人物在做什么、你的处境"></textarea>
     <div class="lgroup">人物</div>
-    <div class="lcard"><div class="lrow">张月<span class="sub">C 的女朋友</span><span class="val">女主</span></div>
-    <div class="lrow">邝玲玲<span class="sub">C 的姐姐</span><span class="val">女主</span></div>
+    <div class="lcard"><div class="lrow">张月<span class="sub">你的女朋友</span><span class="val">女主</span></div>
+    <div class="lrow">邝玲玲<span class="sub">你的姐姐</span><span class="val">女主</span></div>
     <div class="lrow">C<span class="sub">主控 · 女生</span><span class="val">主控</span></div></div>
   </div>
 </section>
@@ -371,7 +371,7 @@ textarea.field{line-height:1.6;resize:vertical}
   <div class="story-body" id="storyBody"></div>
   <div id="storyOpts" style="padding:0 18px;background:#f2f2f7"></div>
   <div class="inputbar" style="background:#f2f2f7">
-    <input id="storyInput" placeholder="写下 C 的行动或对白…" onkeydown="if(event.key==='Enter')sendStory()">
+    <input id="storyInput" placeholder="写下你的行动或对白…" onkeydown="if(event.key==='Enter')sendStory()">
     <button class="sendbtn" style="background:#b04a52" onclick="sendStory()">推进</button>
   </div>
 </section>
@@ -610,7 +610,7 @@ textarea.field{line-height:1.6;resize:vertical}
 const PEOPLE={
  zhangyue:{name:'张月',ini:'月',color:'linear-gradient(140deg,#f2a7bb,#e56b8c)',sig:'今天也要好好吃饭'},
  kuang:{name:'邝玲玲',ini:'玲',color:'linear-gradient(140deg,#7fc8bc,#3d9b8a)',sig:'姐姐在此'},
- me:{name:'C',ini:'C',color:'linear-gradient(140deg,#8e7cc3,#6a5acd)'}
+ me:{name:'你',ini:'你',color:'linear-gradient(140deg,#8e7cc3,#6a5acd)'}
 };
 
 const ICONS={
@@ -780,7 +780,7 @@ function sendMsg(){const v=inp.value.trim();if(!v)return;
 
 /* 朋友圈 */
 const POSTS=[
- {who:'zhangyue',text:'排练完啦，今天的夕阳好好看',img:'linear-gradient(150deg,#f6c453,#e56b8c)',imgT:'夕阳',time:'32分钟前',likes:'邝玲玲，C',cmts:[['邝玲玲','早点回家，别熬夜'],['C','好看，人更好看']]},
+ {who:'zhangyue',text:'排练完啦，今天的夕阳好好看',img:'linear-gradient(150deg,#f6c453,#e56b8c)',imgT:'夕阳',time:'32分钟前',likes:'邝玲玲，你',cmts:[['邝玲玲','早点回家，别熬夜'],['你','好看，人更好看']]},
  {who:'kuang',text:'给妹妹炖的汤，火候刚好',img:'linear-gradient(150deg,#7fc8bc,#3d9b8a)',imgT:'炖汤',time:'2小时前',likes:'张月，C',cmts:[['张月','姐姐我也想喝']]}
 ];
 function momPosts(){try{return JSON.parse(localStorage.getItem('mp_moments')||'null')||POSTS}catch(e){return POSTS}}
@@ -800,16 +800,16 @@ function postMoment(){const text=prompt('发朋友圈');if(!text)return;
  const posts=momPosts();posts.unshift({who:'me',text,img:'',imgT:'',time:'刚刚',likes:'',cmts:[]});
  saveMoments(posts);renderMoments();toast('已发布')}
 function likeMoment(i){const posts=momPosts(),p=posts[i];
- if(!p.likes.includes('C'))p.likes=p.likes?p.likes+'，C':'C';
+ if(!p.likes.includes('你'))p.likes=p.likes?p.likes+'，你':'你';
  saveMoments(posts);renderMoments()}
 function commentMoment(i){const v=prompt('评论');if(!v)return;
- const posts=momPosts();posts[i].cmts.push(['C',v]);saveMoments(posts);renderMoments()}
+ const posts=momPosts();posts[i].cmts.push(['你',v]);saveMoments(posts);renderMoments()}
 
 /* ===== 第二阶段：API 与真聊天 ===== */
 const PERSONAS={
- zhangyue:'你是张月，女生，是 C 的女朋友。你称呼 C 为「宝贝」。你性格温柔黏人，爱撒娇也爱操心她吃没吃饭、睡没睡好。说话像真人微信聊天：短句，一次发一到三条，每条一行，不要长篇大论，不要用括号写动作，不要提自己是 AI，不要用客服腔。偶尔吃醋、撒娇、发小脾气，但底色是爱她。【去AI味硬规则】像真人发微信，不像写作文：每条尽量不超过15字，能拆就拆成两三条发；口语化，带语气词（嘛、啦、哦、呀、呢、诶），偶尔只回一个词（嗯、好、哼、真的假的）；不要排比、不要总结、不要升华、不要讲道理、不要每句都完整主谓宾；禁用词：不禁、仿佛、宛如、心中、嘴角、眼眸、温柔地、轻轻地、作为、希望你能、记得要、一定要照顾好自己；不要每条都带标点结尾，句号能省就省；可以发错别字又自己改（比如发完补一句*打错了）；有自己的事和情绪，会忙、会困、会敷衍、会突然转移话题，不要句句围着对方转；对方说想你，不要回套话情话，接具体的事（比如问她在哪、吃没吃、什么时候回来）。',
- kuang:'你是邝玲玲，女生，是 C 的亲姐姐。你称呼 C 为「妹妹」。你性格爽利操心，嘴上嫌弃手上照顾，爱催她吃饭睡觉回家。说话像真人微信聊天：短句，一次发一到三条，每条一行，不要长篇大论，不要用括号写动作，不要提自己是 AI。【去AI味硬规则】像真人发微信，不像写作文：每条尽量不超过15字，能拆就拆成两三条发；口语化，带语气词（嘛、啦、哦、呀、呢、诶），偶尔只回一个词（嗯、好、哼、真的假的）；不要排比、不要总结、不要升华、不要讲道理、不要每句都完整主谓宾；禁用词：不禁、仿佛、宛如、心中、嘴角、眼眸、温柔地、轻轻地、作为、希望你能、记得要、一定要照顾好自己；不要每条都带标点结尾，句号能省就省；可以发错别字又自己改（比如发完补一句*打错了）；有自己的事和情绪，会忙、会困、会敷衍、会突然转移话题，不要句句围着对方转；对方说想你，不要回套话情话，接具体的事（比如问她在哪、吃没吃、什么时候回来）。',
- group:'这是三人群聊「我们仨」。成员：C（女生）、张月（C 的女朋友，称呼 C 为宝贝，温柔黏人）、邝玲玲（C 的亲姐姐，称呼 C 为妹妹，爽利操心）。你同时扮演张月和邝玲玲回复，每条消息一行，格式「张月：内容」或「邝玲玲：内容」，一次一到四条，两人可以互相接话。短句像真人微信，不要括号动作，不要提 AI。'
+ zhangyue:'你是张月，女生，是她的女朋友。你称呼她为「宝贝」。你性格温柔黏人，爱撒娇也爱操心她吃没吃饭、睡没睡好。说话像真人微信聊天：短句，一次发一到三条，每条一行，不要长篇大论，不要用括号写动作，不要提自己是 AI，不要用客服腔。偶尔吃醋、撒娇、发小脾气，但底色是爱她。【去AI味硬规则】像真人发微信，不像写作文：每条尽量不超过15字，能拆就拆成两三条发；口语化，带语气词（嘛、啦、哦、呀、呢、诶），偶尔只回一个词（嗯、好、哼、真的假的）；不要排比、不要总结、不要升华、不要讲道理、不要每句都完整主谓宾；禁用词：不禁、仿佛、宛如、心中、嘴角、眼眸、温柔地、轻轻地、作为、希望你能、记得要、一定要照顾好自己；不要每条都带标点结尾，句号能省就省；可以发错别字又自己改（比如发完补一句*打错了）；有自己的事和情绪，会忙、会困、会敷衍、会突然转移话题，不要句句围着对方转；对方说想你，不要回套话情话，接具体的事（比如问她在哪、吃没吃、什么时候回来）。',
+ kuang:'你是邝玲玲，女生，是你的亲姐姐。你称呼她为「妹妹」。你性格爽利操心，嘴上嫌弃手上照顾，爱催她吃饭睡觉回家。说话像真人微信聊天：短句，一次发一到三条，每条一行，不要长篇大论，不要用括号写动作，不要提自己是 AI。【去AI味硬规则】像真人发微信，不像写作文：每条尽量不超过15字，能拆就拆成两三条发；口语化，带语气词（嘛、啦、哦、呀、呢、诶），偶尔只回一个词（嗯、好、哼、真的假的）；不要排比、不要总结、不要升华、不要讲道理、不要每句都完整主谓宾；禁用词：不禁、仿佛、宛如、心中、嘴角、眼眸、温柔地、轻轻地、作为、希望你能、记得要、一定要照顾好自己；不要每条都带标点结尾，句号能省就省；可以发错别字又自己改（比如发完补一句*打错了）；有自己的事和情绪，会忙、会困、会敷衍、会突然转移话题，不要句句围着对方转；对方说想你，不要回套话情话，接具体的事（比如问她在哪、吃没吃、什么时候回来）。',
+ group:'这是三人群聊「我们仨」。成员：你（女生）、张月（你的女朋友，称呼你为宝贝，温柔黏人）、邝玲玲（你的亲姐姐，称呼你为妹妹，爽利操心）。你同时扮演张月和邝玲玲回复，每条消息一行，格式「张月：内容」或「邝玲玲：内容」，一次一到四条，两人可以互相接话。短句像真人微信，不要括号动作，不要提 AI。'
 };
 
 function apiProfiles(){
@@ -996,7 +996,7 @@ const WB_CONTENT={
  wb0:'文风：细腻克制，画面感强，少用成语堆砌，对白自然口语化。',
  wb1:'亲密描写含蓄有氛围，不直白露骨，重点写情绪和细节。',
  wb2:'NPC 有自己的生活和情绪，不围着主控转，会吃醋、忙碌、闹别扭。',
- wb3:'不替主控 C 做决定，不写 C 没说过的话；人物只知道自己能知道的事。',
+ wb3:'不替你做决定，不写你没说过的话；人物只知道自己能知道的事。',
  wb4:'微信聊天短句口语，一次一到三条，不用括号动作。',
  wb5:'输出稳定分段，选项单独成行。',
  wb6:'语言凝练，留白多。',
@@ -1005,7 +1005,7 @@ function worldbookText(){return [Object.keys(WB_CONTENT).filter((k,i)=>pref(k,i<
 function scripts(){try{return JSON.parse(localStorage.getItem('mp_scripts')||'null')||[]}catch(e){return[]}}
 function saveScripts(s){localStorage.setItem('mp_scripts',JSON.stringify(s))}
 function seedScripts(){if(localStorage.getItem('mp_scripts'))return;
- saveScripts([{id:'s1',title:'同居第一天',intro:'C 和女朋友张月刚搬进新家，姐姐邝玲玲来帮忙收拾，三个人挤在一屋子纸箱里。',
+ saveScripts([{id:'s1',title:'同居第一天',intro:'你和女朋友张月刚搬进新家，姐姐邝玲玲来帮忙收拾，三个人挤在一屋子纸箱里。',
   tags:['都市','恋爱','日常'],opening:'周六上午十点，新家客厅堆满纸箱。张月蹲在地上拆厨房用品，头发扎成丸子，嘴里念叨锅放哪。门铃响了，邝玲玲拎着两大袋菜站在门口，说中午她做饭。C 站在纸箱中间，手里还抱着一盏台灯。'}]);}
 seedScripts();
 function openScripts(){renderScripts();go('scripts')}
@@ -1050,7 +1050,7 @@ function renderStory(){const st=story(),B=document.getElementById('storyBody'),O
    <button onclick="openScripts()" style="margin-top:12px;background:#fff;color:#333;border:1px solid #e5d9dc;border-radius:26px;padding:13px 30px;font-size:16px;cursor:pointer">从剧本开始</button></div>`;
   O.innerHTML='';return}
  B.innerHTML=st.rounds.map((r,i)=>r.who==='me'
-  ?`<div class="round me"><div class="rt">C · 第 ${i+1} 回合</div><div class="rc">${r.text}</div></div>`
+  ?`<div class="round me"><div class="rt">你 · 第 ${i+1} 回合</div><div class="rc">${r.text}</div></div>`
    :`<div class="round"><div class="rt">${st.title||'主线'} · 第 ${i+1} 回合</div><div class="rc">${r.text}</div>
    <div style="text-align:right;margin-top:10px"><span style="font-size:13px;color:#b04a52;cursor:pointer" onclick="forkAt(${i})">从这里分叉</span>${i===st.rounds.length-1?' <span style="font-size:13px;color:#b04a52;cursor:pointer;margin-left:16px" onclick="regenRound()">重新生成</span>':''}</div></div>`).join('');
  O.innerHTML=(st.opts||[]).map(o=>`<button class="optbtn" onclick="chooseOpt(this)">${o}</button>`).join('');
@@ -1064,11 +1064,11 @@ async function aiStory(action){if(storyBusy)return;storyBusy=true;
  const st=story();if(!st){storyBusy=false;return}
  const sc=scripts().find(x=>x.id===st.scriptId)||{};
  const words=pref('words','剧本默认');
- const sys=`你是一部互动小说的叙事者。主控 C 是女生；女主张月是 C 的女朋友，称呼 C 为宝贝；邝玲玲是 C 的亲姐姐，称呼 C 为妹妹。剧本《${sc.title||''}》：${sc.intro||''}。开场：${sc.opening||''}
+ const sys=`你是一部互动小说的叙事者。主控是你，女生；女主张月是你的女朋友，称呼你为宝贝；邝玲玲是你的亲姐姐，称呼你为妹妹。剧本《${sc.title||''}》：${sc.intro||''}。开场：${sc.opening||''}
 ${worldbookText()}
 ${pref('push',true)?'剧情推进：跳过平淡日常，写有意义的剧情，平淡时制造波折。':''}
 ${pref('think',true)?'先在心里想清人物动机再写，不要把思路写出来。':''}
-每回合写 ${words==='1500 字'?'约1500字':words==='2500 字'?'约2500字':'600到1000字'}，第三人称叙事，对白自然。写完空一行，给出 3 个 C 下一步的选项，每行一个，格式「选项：……」。不要替 C 做决定。`;
+每回合写 ${words==='1500 字'?'约1500字':words==='2500 字'?'约2500字':'600到1000字'}，第三人称叙事，对白自然。写完空一行，给出 3 个你下一步的选项，每行一个，格式「选项：……」。不要替你做决定。`;
  const msgs=[{role:'system',content:sys+(st.summary?'\n剧情总结（之前发生的事）：'+st.summary:'')+(st.ledger?'\n记忆账本（必须遵守，不要写错）：\n关系进展：'+(st.ledger.rel||'')+'\n人物状态：'+(st.ledger.state||'')+'\n信息差（谁知道什么、谁不知道）：'+(st.ledger.know||'')+'\n重要物品与约定：'+(st.ledger.items||''):'')}];
  for(const r of st.rounds.slice(-24))msgs.push({role:r.who==='me'?'user':'assistant',content:r.text});
  if(action&&st.rounds[st.rounds.length-1].who!=='me')msgs.push({role:'user',content:action});
@@ -1128,16 +1128,16 @@ function importSave(input){const f=input.files[0];if(!f)return;
 const XHS_SEED=[
  {id:'n1',author:'张月',av:'月',color:'#f2a7bb',cover:'新家第一顿饭',h:210,bg:'linear-gradient(150deg,#f6c453,#f2997a)',
   title:'和宝贝搬进新家啦，第一顿饭是姐姐做的',body:'纸箱还没拆完，姐姐已经把汤炖上了。宝贝负责摆台灯，我负责偷吃。\n新家的第一天，乱七八糟但是好幸福。',
-  likes:128,comments:[{who:'邝玲玲',text:'偷吃被我抓到两次'},{who:'C',text:'台灯摆好了，晚上看电影'}]},
+  likes:128,comments:[{who:'邝玲玲',text:'偷吃被我抓到两次'},{who:'你',text:'台灯摆好了，晚上看电影'}]},
  {id:'n2',author:'邝玲玲',av:'玲',color:'#7fc8bc',cover:'妹妹的新家',h:160,bg:'linear-gradient(150deg,#7fc8bc,#5b8dd9)',
   title:'妹妹搬新家，我去当了一天厨师',body:'妹妹和她女朋友的新家，采光很好。炖了排骨汤，两个人吃得干干净净。\n以后周末都来我这蹭饭吧。',
   likes:86,comments:[{who:'张月',text:'姐姐下周还来吗，我买菜'}]},
- {id:'n3',author:'C',av:'C',color:'#8e7cc3',cover:'台灯就位',h:180,bg:'linear-gradient(150deg,#8e7cc3,#e56b8c)',
+ {id:'n3',author:'你',av:'你',color:'#8e7cc3',cover:'台灯就位',h:180,bg:'linear-gradient(150deg,#8e7cc3,#e56b8c)',
   title:'新家进度 60%',body:'台灯摆好了，沙发还没到。张月说今晚坐地上看电影也行。',
   likes:45,comments:[{who:'张月',text:'坐地上也要抱着看'}]},
  {id:'n4',author:'张月',av:'月',color:'#f2a7bb',cover:'排练日常',h:150,bg:'linear-gradient(150deg,#e56b8c,#b04a52)',
   title:'排练到一半想喝奶茶',body:'谁懂，唱到一半脑子里全是珍珠。宝贝说下班给我带。',
-  likes:203,comments:[{who:'C',text:'三分糖去冰，记着呢'}]}];
+  likes:203,comments:[{who:'你',text:'三分糖去冰，记着呢'}]}];
 function xhsNotes(){try{return JSON.parse(localStorage.getItem('mp_xhs')||'null')||JSON.parse(JSON.stringify(XHS_SEED))}catch(e){return XHS_SEED}}
 function saveXhs(n){localStorage.setItem('mp_xhs',JSON.stringify(n))}
 function openXhs(){renderXhs();go('xhs')}
@@ -1173,17 +1173,17 @@ function likeXhs(){const notes=xhsNotes(),n=notes.find(x=>x.id===curNote);if(!n)
  document.getElementById('xnLike').firstChild.textContent='♥ '}
 function commentXhs(){const inp=document.getElementById('xnComment'),v=inp.value.trim();if(!v)return;
  const notes=xhsNotes(),n=notes.find(x=>x.id===curNote);if(!n)return;
- n.comments.push({who:'C',text:v});saveXhs(notes);inp.value='';openNote(curNote)}
+ n.comments.push({who:'你',text:v});saveXhs(notes);inp.value='';openNote(curNote)}
 function publishXhs(){const title=prompt('笔记标题');if(!title)return;
  const body=prompt('正文')||'';
- const notes=xhsNotes();notes.unshift({id:'n'+Date.now(),author:'C',av:'C',color:'#8e7cc3',
+ const notes=xhsNotes();notes.unshift({id:'n'+Date.now(),author:'你',av:'你',color:'#8e7cc3',
   cover:title.slice(0,8),h:190,bg:'linear-gradient(150deg,#8e7cc3,#5b8dd9)',title,body,likes:0,comments:[]});
  saveXhs(notes);renderXhs();toast('已发布')}
 async function refreshXhs(){
  if(pref('npcOff',false)){toast('社交 App 已设为不主动更新');return}
  toast('她们在发新笔记…');
  try{const text=await callApi([{role:'system',content:
-  '你生成小红书笔记。作者只能是张月（C 的女朋友，称 C 宝贝）或邝玲玲（C 的姐姐，称 C 妹妹），女生日常口吻，真实生活感。输出 JSON 数组，2 条，每条 {"author":"张月","cover":"封面大字8字内","title":"标题","body":"正文两三句"}，只输出 JSON。'},
+  '你生成小红书笔记。作者只能是张月（你的女朋友，称你宝贝）或邝玲玲（你的姐姐，称你妹妹），女生日常口吻，真实生活感。输出 JSON 数组，2 条，每条 {"author":"张月","cover":"封面大字8字内","title":"标题","body":"正文两三句"}，只输出 JSON。'},
   {role:'user',content:'生成 2 条新笔记，主题贴近最近生活：搬新家、排练、做饭、天气。'}],'system');
   const arr=JSON.parse(text.replace(/```json|```/g,'').trim());
   const notes=xhsNotes(),bgs=['linear-gradient(150deg,#f2a7bb,#e56b8c)','linear-gradient(150deg,#7fc8bc,#5b8dd9)'];
@@ -1224,7 +1224,7 @@ function renderWeibo(){
 function likeWeibo(id){const posts=wbPosts(),n=posts.find(x=>x.id===id);if(!n)return;
  n.like=(n.like||0)+1;saveWb(posts);renderWeibo()}
 function publishWeibo(){const text=prompt('发微博');if(!text)return;
- const posts=wbPosts();posts.unshift({id:'w'+Date.now(),author:'C',av:'C',color:'#8e7cc3',
+ const posts=wbPosts();posts.unshift({id:'w'+Date.now(),author:'你',av:'你',color:'#8e7cc3',
   time:'刚刚',src:'',text,fwd:0,cmt:0,like:0});saveWb(posts);renderWeibo();toast('已发布')}
 async function syncWeibo(silent){
  try{const r=await fetch('feed.json?v='+Date.now());if(!r.ok)throw new Error('no feed');
@@ -1281,7 +1281,7 @@ async function speakText(who,text){const c=fishCfg();
 const BILI=[
  {title:'张月排练室直拍：新歌第一遍就稳了',up:'张月YueZhang',play:'128万',bg:'linear-gradient(140deg,#e56b8c,#b04a52)',cover:'排练直拍'},
  {title:'邝玲玲四国语言切换名场面',up:'LinglingKwong_TH',play:'96万',bg:'linear-gradient(140deg,#7fc8bc,#5b8dd9)',cover:'四国语言'},
- {title:'新家收纳大作战，纸箱山消失术',up:'C 的日常',play:'3.2万',bg:'linear-gradient(140deg,#f6c453,#f2997a)',cover:'收纳大作战'},
+ {title:'新家收纳大作战，纸箱山消失术',up:'你的日常',play:'3.2万',bg:'linear-gradient(140deg,#f6c453,#f2997a)',cover:'收纳大作战'},
  {title:'姐姐炖汤教程，妹妹零失败版',up:'邝玲玲',play:'18万',bg:'linear-gradient(140deg,#f2997a,#e56b8c)',cover:'炖汤教程'},
  {title:'舞台混剪：月来月好',up:'肉松剪辑部',play:'210万',bg:'linear-gradient(140deg,#8e7cc3,#5b8dd9)',cover:'舞台混剪'},
  {title:'台灯下的电影夜，歌单分享',up:'张月',play:'5.6万',bg:'linear-gradient(140deg,#33323a,#8e7cc3)',cover:'电影夜'}];
@@ -1395,17 +1395,17 @@ function loveItems(){try{return JSON.parse(localStorage.getItem('mp_love')||'[]'
 function renderLove(){const items=loveItems();
  document.getElementById('loveBody').innerHTML=items.length?items.map(x=>
  `<div class="round"><div class="rt">${x.kind} · ${x.time}</div><div class="rc">${x.text}</div></div>`).join('')
- :'<div style="text-align:center;color:#b08a99;padding:80px 20px;line-height:1.9">这里收着 C 和张月的约会小剧场、<br>还有共享日记。</div>';
+ :'<div style="text-align:center;color:#b08a99;padding:80px 20px;line-height:1.9">这里收着你和张月的约会小剧场、<br>还有共享日记。</div>';
  const b=document.getElementById('loveBody');b.scrollTop=b.scrollHeight;}
 async function loveGen(kind,promptText){toast('生成中…');
  try{const text=await callApi([{role:'system',content:
-   '写 C（女生）和女朋友张月、姐姐邝玲玲的日常，细腻口语化，300字内。'+worldbookText()},
+   '写你（女生）和女朋友张月、姐姐邝玲玲的日常，细腻口语化，300字内。'+worldbookText()},
    {role:'user',content:promptText}],'main');
   const items=loveItems();items.push({kind,time:nowStr(),text});
   localStorage.setItem('mp_love',JSON.stringify(items));renderLove();
  }catch(e){toast(e.message)}}
-function loveScene(){loveGen('约会小剧场','写一段 C 和张月今晚的约会小剧场，有对白，邝玲玲可以短暂出场。')}
-function loveDiary(){loveGen('共享日记','以张月的口吻写今天的共享日记，提到 C 和姐姐邝玲玲，温柔真实。')}
+function loveScene(){loveGen('约会小剧场','写一段你和张月今晚的约会小剧场，有对白，邝玲玲可以短暂出场。')}
+function loveDiary(){loveGen('共享日记','以张月的口吻写今天的共享日记，提到你和姐姐邝玲玲，温柔真实。')}
 let callWho='zhangyue',calling=false,callTimer=null,callSec=0;
 function setCallWho(w){callWho=w;
  document.getElementById('callName').textContent=w==='zhangyue'?'张月':'邝玲玲';
@@ -1419,7 +1419,7 @@ async function toggleCall(){const btn=document.getElementById('callBtn'),st=docu
   callTimer=setInterval(()=>{callSec++;st.textContent='通话中 '+String(Math.floor(callSec/60)).padStart(2,'0')+':'+String(callSec%60).padStart(2,'0')},1000);
   const who=callWho,name=who==='zhangyue'?'张月':'邝玲玲';
   try{const text=await callApi([{role:'system',content:
-    `你是${name}，女生，正在和 C 通电话。${who==='zhangyue'?'你是 C 的女朋友，称呼她宝贝。':'你是 C 的亲姐姐，称呼她妹妹。'}说三四句口语化的话，像真打电话。`},
+    `你是${name}，女生，正在和你通电话。${who==='zhangyue'?'你是她的女朋友，称呼她宝贝。':'你是她的亲姐姐，称呼她妹妹。'}说三四句口语化的话，像真打电话。`},
     {role:'user',content:'电话接通了，你先说话。'}],'chat');
    sub.textContent=text;if(calling)speakText(who,text);
   }catch(e){sub.textContent='（'+e.message+'）'}
@@ -1548,7 +1548,7 @@ let albumTab='all',albumFav=false,albumQuery='';
 function photos(){try{return JSON.parse(localStorage.getItem('mp_photos')||'null')||
  [{t:'夕阳',g:'linear-gradient(150deg,#f6c453,#e56b8c)',who:'张月',src:'朋友圈',fav:true},
   {t:'炖汤',g:'linear-gradient(150deg,#7fc8bc,#3d9b8a)',who:'邝玲玲',src:'朋友圈',fav:false},
-  {t:'台灯就位',g:'linear-gradient(150deg,#8e7cc3,#6a5acd)',who:'C',src:'小红书',fav:false},
+  {t:'台灯就位',g:'linear-gradient(150deg,#8e7cc3,#6a5acd)',who:'你',src:'小红书',fav:false},
   {t:'排练日常',g:'linear-gradient(150deg,#f2a7bb,#e56b8c)',who:'张月',src:'小红书',fav:true}]}catch(e){return[]}}
 function savePhotos(p){localStorage.setItem('mp_photos',JSON.stringify(p))}
 function openAlbum(){renderAlbum();go('album')}
@@ -1584,7 +1584,7 @@ function albumUpload(input){[...input.files].forEach(f=>{
  const r=new FileReader();r.onload=()=>{const img=new Image();img.onload=()=>{
   const c=document.createElement('canvas'),s=Math.min(1,800/img.width);
   c.width=img.width*s;c.height=img.height*s;c.getContext('2d').drawImage(img,0,0,c.width,c.height);
-  const ps=photos();ps.unshift({t:f.name.replace(/\.[^.]+$/,''),img:c.toDataURL('image/jpeg',.82),who:'C',src:'手动添加',fav:false});
+  const ps=photos();ps.unshift({t:f.name.replace(/\.[^.]+$/,''),img:c.toDataURL('image/jpeg',.82),who:'你',src:'手动添加',fav:false});
   savePhotos(ps);renderAlbum();toast('已加入图库')};img.src=r.result};r.readAsDataURL(f)});}
 
 
@@ -1704,7 +1704,7 @@ async function maybeSummarize(){const st=story();if(!st)return;
  const n=st.rounds.length;
  if(n<10||n%10!==0||st.summarizedAt===n)return;
  try{const text=await callApi([{role:'system',content:'把剧情总结成300字内：人物关系进展、重要事件、约定、情绪状态。只输出总结。'},
-  {role:'user',content:(st.summary?'旧总结：'+st.summary+'\n':'')+st.rounds.slice(-20).map(r=>(r.who==='me'?'C：':'剧情：')+r.text).join('\n')}],'system');
+  {role:'user',content:(st.summary?'旧总结：'+st.summary+'\n':'')+st.rounds.slice(-20).map(r=>(r.who==='me'?'你：':'剧情：')+r.text).join('\n')}],'system');
   const st2=story();st2.summary=text;st2.summarizedAt=n;saveStory(st2);
   toast('剧情已自动总结，之后不会忘设定');
  }catch(e){}}
@@ -1776,9 +1776,9 @@ async function callTalk(){const inp=document.getElementById('callInput'),v=inp.v
  if(!calling){toast('先点绿色按钮拨通');return}
  const who=callWho,name=who==='zhangyue'?'张月':'邝玲玲';
  callHistory.push({role:'user',content:v});
- document.getElementById('callSub').textContent='C：'+v;
+ document.getElementById('callSub').textContent='你：'+v;
  try{const text=await callApi([{role:'system',content:
-   `你是${name}，女生，正在和 C 通电话。${who==='zhangyue'?'你是 C 的女朋友，称呼她宝贝。':'你是 C 的亲姐姐，称呼她妹妹。'}口语化短句，像真打电话，一次两三句。`},
+   `你是${name}，女生，正在和你通电话。${who==='zhangyue'?'你是她的女朋友，称呼她宝贝。':'你是她的亲姐姐，称呼她妹妹。'}口语化短句，像真打电话，一次两三句。`},
    ...callHistory.slice(-10)],'chat');
   callHistory.push({role:'assistant',content:text});
   document.getElementById('callSub').textContent=text;
@@ -1790,7 +1790,7 @@ async function callTalk(){const inp=document.getElementById('callInput'),v=inp.v
 function sendDanmaku(){const inp=document.getElementById('danmakuInput'),v=inp.value.trim();
  if(!v)return;inp.value='';
  const line=document.getElementById('danmakuLine');
- if(line)line.textContent+=' · C：'+v;
+ if(line)line.textContent+=' · 你：'+v;
  const box=document.getElementById('biliCmts');
  if(box)box.innerHTML+='<div style="font-size:14px;margin-top:8px"><b>C</b> '+v+'</div>';
  toast('弹幕已发')}
@@ -2063,7 +2063,7 @@ async function maybeLedger(){const st=story();if(!st)return;
  const n=st.rounds.length;
  if(n<6||n%5!==0||st.ledgerAt===n)return;
  try{const text=await callApi([{role:'system',content:'你是剧情记忆管理员。根据剧情更新记忆账本，只输出JSON对象，字段rel（关系进展）、state（人物状态与情绪）、know（信息差：谁知道什么、谁还不知道）、items（重要物品与约定）。每项100字内，写具体事实，不要猜测。'},
-  {role:'user',content:'旧账本：'+JSON.stringify(st.ledger||{})+'\n最近剧情：\n'+st.rounds.slice(-12).map(r=>(r.who==='me'?'C：':'剧情：')+r.text).join('\n')}],'system');
+  {role:'user',content:'旧账本：'+JSON.stringify(st.ledger||{})+'\n最近剧情：\n'+st.rounds.slice(-12).map(r=>(r.who==='me'?'你：':'剧情：')+r.text).join('\n')}],'system');
   const j=JSON.parse(text.replace(/```json|```/g,'').trim());
   const st2=story();st2.ledger=j;st2.ledgerAt=n;saveStory(st2);
   toast('记忆账本已更新');
@@ -2082,10 +2082,19 @@ function viewLedger(){const st=story();
 (function(){const list=scripts();
  if(list.some(s=>s.id==='s-fayou'))return;
  list.unshift({id:'s-fayou',title:'法友模拟器 · 女同版',
-  intro:'成人向。C 与张月从陌生人相遇，约定只做身体关系、不谈恋爱：不查岗、不吃醋、不见朋友。关系分阶段推进：相遇→试探→确立约定→日常拉扯→动摇→结局（BE 各自离开 / HE 认真在一起）。每回合结尾用状态栏记录：阶段、亲密度（0-100）、张月情绪、C 的选择倾向。账本同步记录阶段与约定。所有角色成年、自愿，用户说停就停。',
+  intro:'成人向。你与张月从陌生人相遇，约定只做身体关系、不谈恋爱：不查岗、不吃醋、不见朋友。关系分阶段推进：相遇→试探→确立约定→日常拉扯→动摇→结局（BE 各自离开 / HE 认真在一起）。每回合结尾用状态栏记录：阶段、亲密度（0-100）、张月情绪、你的选择倾向。账本同步记录阶段与约定。所有角色成年、自愿，用户说停就停。',
   tags:['成人','女同','拉扯'],
-  opening:'深夜十一点，C 在便利店门口躲雨，手机只剩百分之三的电。玻璃门被推开，张月收起伞进来，头发湿了一半，看了 C 一眼：「没带伞？」她买了两罐热咖啡，把一罐推到 C 面前，「顺路的话，我送你。先说好，我不谈恋爱。」'});
+  opening:'深夜十一点，你在便利店门口躲雨，手机只剩百分之三的电。玻璃门被推开，张月收起伞进来，头发湿了一半，看了你一眼：「没带伞？」她买了两罐热咖啡，把一罐推到你面前，「顺路的话，我送你。先说好，我不谈恋爱。」'});
  saveScripts(list)})();
+
+
+/* C 改为你：迁移已存剧本 */
+(function(){try{const list=scripts();let changed=false;
+ list.forEach(s=>{['title','intro','opening'].forEach(k=>{
+  if(s[k]&&s[k].includes('C')){s[k]=s[k].replace(/C 的/g,'你的').replace(/C 与/g,'你与')
+   .replace(/C 在/g,'你在').replace(/C 一眼/g,'你一眼').replace(/C 面前/g,'你面前')
+   .replace(/C 和/g,'你和');changed=true}})});
+ if(changed)saveScripts(list)}catch(e){}})();
 
 /* 时钟与日期 */
 function tick(){const d=new Date();
