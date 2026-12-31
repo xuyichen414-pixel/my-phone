@@ -352,12 +352,24 @@ textarea.field{line-height:1.6;resize:vertical}
 <section class="page" id="mainline" style="background:#f2f2f7">
   <div class="status"><span class="clock">11:08</span><span class="icons"><svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="7" width="3" height="5" rx="1"/><rect x="4.5" y="5" width="3" height="7" rx="1"/><rect x="9" y="2.5" width="3" height="9.5" rx="1"/><rect x="13.5" y="0" width="3" height="12" rx="1"/></svg><svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M1.5 4.2a10 10 0 0 1 13 0"/><path d="M4 7a6.2 6.2 0 0 1 8 0"/><circle cx="8" cy="10" r="1.3" fill="currentColor" stroke="none"/></svg><svg width="27" height="13" viewBox="0 0 27 13"><rect x="0.7" y="0.7" width="21" height="11.6" rx="3.5" fill="none" stroke="currentColor" opacity=".45"/><rect x="2.2" y="2.2" width="15" height="8.6" rx="2" fill="currentColor"/><path d="M24.5 4.5v4a2.2 2.2 0 0 0 0-4z" fill="currentColor" opacity=".45"/></svg></span></div>
   <div class="wx-head" style="background:transparent;border:0"><button class="lback" onclick="go('desktop')">‹ 返回</button><span>主线</span>
-  <span style="position:absolute;right:18px;font-size:14px;color:#8e8e93;cursor:pointer" onclick="restartStory()">重开</span></div>
+  <span style="position:absolute;right:18px;font-size:14px;color:#8e8e93"><span style="cursor:pointer;margin-right:16px" onclick="openSaves()">存档</span><span style="cursor:pointer" onclick="restartStory()">重开</span></span></div>
   <div class="story-body" id="storyBody"></div>
   <div id="storyOpts" style="padding:0 18px;background:#f2f2f7"></div>
   <div class="inputbar" style="background:#f2f2f7">
     <input id="storyInput" placeholder="写下 C 的行动或对白…" onkeydown="if(event.key==='Enter')sendStory()">
     <button class="sendbtn" style="background:#b04a52" onclick="sendStory()">推进</button>
+  </div>
+</section>
+
+<!-- 存档 -->
+<section class="page lset" id="saves">
+  <div class="status"><span class="clock">11:09</span><span class="icons"><svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="7" width="3" height="5" rx="1"/><rect x="4.5" y="5" width="3" height="7" rx="1"/><rect x="9" y="2.5" width="3" height="9.5" rx="1"/><rect x="13.5" y="0" width="3" height="12" rx="1"/></svg><svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M1.5 4.2a10 10 0 0 1 13 0"/><path d="M4 7a6.2 6.2 0 0 1 8 0"/><circle cx="8" cy="10" r="1.3" fill="currentColor" stroke="none"/></svg><svg width="27" height="13" viewBox="0 0 27 13"><rect x="0.7" y="0.7" width="21" height="11.6" rx="3.5" fill="none" stroke="currentColor" opacity=".45"/><rect x="2.2" y="2.2" width="15" height="8.6" rx="2" fill="currentColor"/><path d="M24.5 4.5v4a2.2 2.2 0 0 0 0-4z" fill="currentColor" opacity=".45"/></svg></span></div>
+  <div class="wx-head" style="background:#f2f2f7;border:0"><button class="lback" onclick="go('mainline')">‹ 主线</button><span>存档</span>
+  <label style="position:absolute;right:18px;color:#b04a52;font-weight:600;cursor:pointer">导入<input type="file" accept=".json" style="display:none" onchange="importSave(this)"></label></div>
+  <div class="lset-scroll">
+    <button onclick="saveSlot()" style="width:100%;height:52px;border:0;border-radius:16px;background:#b04a52;color:#fff;font-size:17px;cursor:pointer;margin-bottom:18px">保存当前进度到新存档</button>
+    <div id="saveList"></div>
+    <div style="font-size:13px;color:#8e8e93;line-height:1.7;margin-top:8px">分支：在主线任意一回合点「从这里分叉」，会以那一回合为起点另开一条线，原进度不动。导出存档是 JSON 文件，换手机导入就能接着玩。</div>
   </div>
 </section>
 <div class="toast" id="toast"></div>
@@ -769,7 +781,8 @@ function renderStory(){const st=story(),B=document.getElementById('storyBody'),O
   O.innerHTML='';return}
  B.innerHTML=st.rounds.map((r,i)=>r.who==='me'
   ?`<div class="round me"><div class="rt">C · 第 ${i+1} 回合</div><div class="rc">${r.text}</div></div>`
-  :`<div class="round"><div class="rt">${st.title||'主线'} · 第 ${i+1} 回合</div><div class="rc">${r.text}</div></div>`).join('');
+   :`<div class="round"><div class="rt">${st.title||'主线'} · 第 ${i+1} 回合</div><div class="rc">${r.text}</div>
+   <div style="text-align:right;margin-top:10px"><span style="font-size:13px;color:#b04a52;cursor:pointer" onclick="forkAt(${i})">从这里分叉</span></div></div>`).join('');
  O.innerHTML=(st.opts||[]).map(o=>`<button class="optbtn" onclick="chooseOpt(this)">${o}</button>`).join('');
  B.scrollTop=B.scrollHeight;}
 function chooseOpt(btn){document.getElementById('storyInput').value=btn.textContent;sendStory()}
@@ -799,6 +812,46 @@ ${pref('think',true)?'先在心里想清人物动机再写，不要把思路写�
   saveStory(st2);renderStory();
  }catch(e){const l=document.getElementById('storyLoading');if(l)l.remove();toast(e.message)}
  storyBusy=false;}
+
+
+/* ===== 存档分支 ===== */
+function saves(){try{return JSON.parse(localStorage.getItem('mp_saves')||'[]')}catch(e){return[]}}
+function saveSaves(s){localStorage.setItem('mp_saves',JSON.stringify(s))}
+function openSaves(){renderSaves();go('saves')}
+function renderSaves(){const list=saves();
+ document.getElementById('saveList').innerHTML=list.map(s=>
+ `<div class="script-card" style="cursor:default">
+   <div style="font-size:17px;font-weight:700">${s.name}</div>
+   <div style="font-size:13px;color:#8e8e93;margin:6px 0 12px">${s.story.title||'主线'} · ${s.story.rounds.length} 回合 · ${s.time}</div>
+   <div style="display:flex;gap:10px">
+    <button onclick="loadSlot('${s.id}')" style="flex:1;height:42px;border:0;border-radius:12px;background:#b04a52;color:#fff;font-size:15px;cursor:pointer">读档</button>
+    <button onclick="exportSave('${s.id}')" style="flex:1;height:42px;border:1px solid #e5d9dc;border-radius:12px;background:#fff;font-size:15px;cursor:pointer">导出</button>
+    <button onclick="deleteSlot('${s.id}')" style="flex:1;height:42px;border:1px solid #e5d9dc;border-radius:12px;background:#fff;color:#fa5151;font-size:15px;cursor:pointer">删除</button>
+   </div></div>`).join('')
+  ||'<div style="text-align:center;color:#8e8e93;padding:44px 0">还没有存档</div>';}
+function nowStr(){const d=new Date();return (d.getMonth()+1)+'月'+d.getDate()+'日 '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')}
+function saveSlot(){const st=story();if(!st){toast('还没有进度可存');return}
+ const list=saves();list.unshift({id:'v'+Date.now(),name:(st.title||'主线')+' · 第'+st.rounds.length+'回合',time:nowStr(),story:st});
+ saveSaves(list);renderSaves();toast('已存档')}
+function loadSlot(id){const s=saves().find(x=>x.id===id);if(!s)return;
+ saveStory(JSON.parse(JSON.stringify(s.story)));openMainline();toast('已读档')}
+function deleteSlot(id){if(!confirm('删除这个存档？'))return;
+ saveSaves(saves().filter(x=>x.id!==id));renderSaves()}
+function forkAt(i){const st=story();if(!st)return;
+ const branch={scriptId:st.scriptId,title:st.title,rounds:st.rounds.slice(0,i+1),opts:[]};
+ const list=saves();
+ list.unshift({id:'v'+Date.now(),name:(st.title||'主线')+' · 分支（第'+(i+1)+'回合）',time:nowStr(),story:branch});
+ saveSaves(list);saveStory(JSON.parse(JSON.stringify(branch)));renderStory();
+ toast('已分叉，接下来走新分支')}
+function exportSave(id){const s=saves().find(x=>x.id===id);if(!s)return;
+ const blob=new Blob([JSON.stringify(s,null,2)],{type:'application/json'});
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+ a.download=s.name+'.json';a.click();URL.revokeObjectURL(a.href)}
+function importSave(input){const f=input.files[0];if(!f)return;
+ f.text().then(tx=>{try{const j=JSON.parse(tx);
+   const s=j.story?j:{name:f.name.replace(/\.json$/,''),time:nowStr(),story:j};
+   s.id='v'+Date.now();const list=saves();list.unshift(s);saveSaves(list);renderSaves();toast('存档已导入');
+  }catch(e){toast('这个文件读不了')}});}
 
 /* 时钟与日期 */
 function tick(){const d=new Date();
