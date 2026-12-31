@@ -1633,7 +1633,7 @@ async function threadsRefresh(){if(pref('npcOff',false)){toast('社交 App 已�
 /* ===== 角色编辑 ===== */
 function charOverrides(){try{return JSON.parse(localStorage.getItem('mp_chars')||'{}')}catch(e){return{}}}
 function applyChars(){const o=charOverrides();
- ['zhangyue','kuang'].forEach(k=>{if(window.DEFAULT_AV&&!(o[k]&&o[k].img))PEOPLE[k].img=DEFAULT_AV[k];if(!o[k])return;
+ ['me','zhangyue','kuang'].forEach(k=>{if(window.DEFAULT_AV&&DEFAULT_AV[k]&&!(o[k]&&o[k].img))PEOPLE[k].img=DEFAULT_AV[k];if(!o[k])return;
   if(o[k].name){PEOPLE[k].name=o[k].name;PEOPLE[k].ini=o[k].name.slice(-1)}
   if(o[k].img)PEOPLE[k].img=o[k].img;
   if(o[k].sig)PEOPLE[k].sig=o[k].sig;
@@ -1641,7 +1641,7 @@ function applyChars(){const o=charOverrides();
 applyChars();
 function renderChars(B){const o=charOverrides();
  B.innerHTML='<div style="font-size:13px;color:#8e8e93;margin:6px 4px 14px;line-height:1.7">改名字、头像、人设、签名，保存后立刻生效，之后的聊天和剧情都按新设定。已有聊天记录不会改写。</div>'+
- ['zhangyue','kuang'].map(k=>{const c=o[k]||{};
+ ['me','zhangyue','kuang'].map(k=>{const c=o[k]||{};
  return `<div class="script-card"><div style="display:flex;align-items:center;gap:12px">${avHtml(PEOPLE[k])}
   <b style="font-size:17px">${PEOPLE[k].name}</b>
   <label style="margin-left:auto;color:#2f7fe0;cursor:pointer;font-size:14px">换头像
@@ -1649,7 +1649,7 @@ function renderChars(B){const o=charOverrides();
   <div style="margin-top:14px;display:grid;gap:10px">
    <input id="charName-${k}" value="${c.name||PEOPLE[k].name}" placeholder="名字" style="border:1px solid #e5e5ea;border-radius:10px;padding:11px 13px;font-size:15px">
    <input id="charSig-${k}" value="${c.sig||PEOPLE[k].sig||''}" placeholder="签名" style="border:1px solid #e5e5ea;border-radius:10px;padding:11px 13px;font-size:15px">
-   <textarea id="charPersona-${k}" rows="5" placeholder="人设（她是谁、和C什么关系、怎么称呼C、说话风格）" style="border:1px solid #e5e5ea;border-radius:10px;padding:11px 13px;font-size:14px;line-height:1.6">${c.persona||PERSONAS[k]}</textarea>
+   <textarea id="charPersona-${k}" rows="5" placeholder="人设（她是谁、和你什么关系、怎么称呼你、说话风格）" style="border:1px solid #e5e5ea;border-radius:10px;padding:11px 13px;font-size:14px;line-height:1.6">${c.persona||PERSONAS[k]||''}</textarea>
   </div></div>`}).join('')+
  '<button onclick="saveChars()" style="width:100%;height:52px;border:0;border-radius:16px;background:#b04a52;color:#fff;font-size:17px;cursor:pointer;margin-top:6px">保存角色</button>'+
  '<div style="font-size:13px;color:#8e8e93;margin:16px 4px;line-height:1.7">导入角色卡：选 JSON/TXT 文件，读到名字和人设会填进上面，确认后再保存。</div>'+
@@ -1662,7 +1662,7 @@ function charAvatar(k,input){const f=input.files[0];if(!f)return;
   localStorage.setItem('mp_chars',JSON.stringify(o));applyChars();
   openSub('chars');refreshAvatars();toast('头像换好了')};img.src=URL.createObjectURL(f)}
 function saveChars(){const o=charOverrides();
- ['zhangyue','kuang'].forEach(k=>{o[k]=o[k]||{};
+ ['me','zhangyue','kuang'].forEach(k=>{o[k]=o[k]||{};
   o[k].name=document.getElementById('charName-'+k).value.trim();
   o[k].sig=document.getElementById('charSig-'+k).value.trim();
   o[k].persona=document.getElementById('charPersona-'+k).value.trim();});
