@@ -674,7 +674,7 @@ const TABICONS=[
 const TABS=[['微信',TABICONS[0]],['通讯录',TABICONS[1]],['发现',TABICONS[2]],['我',TABICONS[3]]];
 let curTab=0;
 function renderTabs(){document.getElementById('tabbar').innerHTML=TABS.map((t,i)=>
- `<button class="tab ${i===curTab?'on':''}" onclick="setTab(${i})"><span class="ti">${t[1]}</span>${t[0]}${i===0?'<span class="badge">3</span>':''}</button>`).join('')}
+ `<button class="tab ${i===curTab?'on':''}" onclick="setTab(${i})"><span class="ti">${t[1]}</span>${t[0]}${i===0&&unreadTotal()?'<span class="badge">'+unreadTotal()+'</span>':''}</button>`).join('')}
 function setTab(i){curTab=i;renderTabs();renderWx()}
 const SESSIONS=[
  {id:'zhangyue',prev:'宝贝，我到家啦，你吃饭没有',time:'10:21',unread:2},
@@ -684,12 +684,12 @@ const SESSIONS=[
 function avHtml(p,size){return p.img?`<img class="av" src="${p.img}" style="object-fit:cover">`:`<div class="av" style="background:${p.color}">${p.ini}</div>`}
 function renderWx(){
  const m=document.getElementById('wxMain'),title=document.getElementById('wxTitle');
- if(curTab===0){title.textContent='微信(3)';
+ if(curTab===0){title.textContent=unreadTotal()?'微信('+unreadTotal()+')':'微信';
   m.innerHTML='<div class="search"><svg width="16" height="16" viewBox="0 0 48 48" style="vertical-align:-2px"><circle cx="21" cy="21" r="13" fill="none" stroke="#9b9b9b" stroke-width="4.4"/><line x1="31" y1="31" x2="42" y2="42" stroke="#9b9b9b" stroke-width="4.8" stroke-linecap="round"/></svg> 搜索</div><div class="list">'+SESSIONS.map(s=>{
    if(s.id==='group')return `<div class="sess" onclick="openChat('group')"><div class="av" style="background:linear-gradient(140deg,#f2a7bb,#7fc8bc)">仨</div>
     <div class="mid"><div class="name">我们仨</div><div class="prev">${s.prev}</div></div><div class="time">${s.time}</div></div>`;
    const p=PEOPLE[s.id];
-   return `<div class="sess" onclick="openChat('${s.id}')"><div class="av" style="background:${p.color}">${p.ini}${s.unread?`<span class="badge">${s.unread}</span>`:''}</div>
+   return `<div class="sess" onclick="openChat('${s.id}')"><div class="av" style="background:${p.color}">${p.ini}${unreadMap()[s.id]?`<span class="badge">${unreadMap()[s.id]}</span>`:''}</div>
     <div class="mid"><div class="name">${p.name}</div><div class="prev">${s.prev}</div></div><div class="time">${s.time}</div></div>`}).join('')+'</div>';
  }else if(curTab===1){title.textContent='通讯录';
   m.innerHTML='<div class="search"><svg width="16" height="16" viewBox="0 0 48 48" style="vertical-align:-2px"><circle cx="21" cy="21" r="13" fill="none" stroke="#9b9b9b" stroke-width="4.4"/><line x1="31" y1="31" x2="42" y2="42" stroke="#9b9b9b" stroke-width="4.8" stroke-linecap="round"/></svg> 搜索</div><div class="list" style="background:#ededed"><div class="sec-title">K</div>'+
@@ -737,7 +737,7 @@ function msgHtml(m){
  const who=m[0]==='her'?curChat:m[0];
  return `<div class="msg">${avHtml(p)}<div class="bub" title="点一下听语音" onclick="speakText('${who}',this.textContent)">${m[1]}</div></div>`;
 }
-function openChat(id){curChat=id;
+function openChat(id){curChat=id;setUnread(id,0);
  document.getElementById('chatName').textContent=id==='group'?'我们仨(3)':PEOPLE[id].name;
  document.getElementById('chatBody').innerHTML=CHATS[id].map(msgHtml).join('');
  go('chat');const b=document.getElementById('chatBody');b.scrollTop=b.scrollHeight;
@@ -1458,7 +1458,7 @@ async function proactiveCheck(){
    {role:'user',content:'（主动消息）'}],'chat');
   line=text.split(/\n+/).filter(Boolean)[0]||line;
  }catch(e){/* 没配 API 就用预置句 */}
- CHATS[who].push(['her',line]);persistChats();
+ CHATS[who].push(['her',line]);persistChats();addUnread(who);
  localStorage.setItem('mp_proactive',String(Date.now()));
  if(pref('notifyMsg',true))toast(PEOPLE[who].name+'：'+line);
  renderWx();}
@@ -1937,6 +1937,13 @@ async function genImageCfg(ic,promptText){
  const j=await r.json();const d=j.data&&j.data[0];
  if(d&&d.url)return d.url;if(d&&d.b64_json)return 'data:image/png;base64,'+d.b64_json;
  throw new Error('生图接口没返回图片')}
+
+
+/* 未读状态 */
+function unreadMap(){try{return JSON.parse(localStorage.getItem('mp_unread')||'{"zhangyue":2,"kuang":1,"group":0}')}catch(e){return{zhangyue:2,kuang:1,group:0}}}
+function unreadTotal(){const m=unreadMap();return Object.values(m).reduce((a,b)=>a+b,0)}
+function setUnread(id,n){const m=unreadMap();m[id]=n;localStorage.setItem('mp_unread',JSON.stringify(m))}
+function addUnread(id){const m=unreadMap();m[id]=(m[id]||0)+1;localStorage.setItem('mp_unread',JSON.stringify(m));renderWechat()}
 
 /* 时钟与日期 */
 function tick(){const d=new Date();
