@@ -99,6 +99,45 @@ body{font-family:-apple-system,"SF Pro Text","PingFang SC","Microsoft YaHei",san
 .likebox .ln{color:#576b95;font-weight:600}
 .toast{position:absolute;left:50%;bottom:110px;transform:translateX(-50%);background:rgba(0,0,0,.75);color:#fff;font-size:14px;padding:9px 18px;border-radius:9px;opacity:0;transition:.25s;pointer-events:none;z-index:20;white-space:nowrap}
 .toast.show{opacity:1}
+
+/* Luna 风格桌面 */
+#desktop{background:
+ radial-gradient(90% 55% at 78% 8%,rgba(247,220,214,.95),transparent 60%),
+ radial-gradient(70% 45% at 8% 30%,rgba(70,66,78,.55),transparent 55%),
+ radial-gradient(120% 70% at 50% 115%,rgba(214,196,188,.9),transparent 65%),
+ linear-gradient(165deg,#d9cfc9,#b9b2b4 45%,#8f8b93)}
+#desktop::before{content:'';position:absolute;inset:0;opacity:.5;pointer-events:none;
+ background:
+ radial-gradient(circle at 72% 22%,rgba(255,255,255,.35) 0 26px,transparent 27px),
+ radial-gradient(circle at 84% 34%,rgba(90,84,92,.28) 0 15px,transparent 16px),
+ radial-gradient(circle at 62% 44%,rgba(90,84,92,.22) 0 20px,transparent 21px),
+ radial-gradient(circle at 30% 66%,rgba(255,255,255,.25) 0 34px,transparent 35px),
+ radial-gradient(circle at 78% 72%,rgba(90,84,92,.25) 0 24px,transparent 25px),
+ radial-gradient(circle at 18% 84%,rgba(90,84,92,.2) 0 16px,transparent 17px)}
+#desktop .status{color:#2c2c30;text-shadow:none}
+.luna-grid{position:relative;z-index:2;display:grid;grid-template-columns:repeat(4,1fr);gap:20px 10px;padding:18px 24px 0}
+.luna-app{display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;border:0;background:none;font:inherit}
+.luna-ic{width:64px;height:64px;border-radius:19px;background:rgba(255,255,255,.42);backdrop-filter:blur(14px) saturate(1.4);
+ border:1px solid rgba(255,255,255,.55);box-shadow:0 8px 20px rgba(70,60,80,.16);
+ display:flex;align-items:center;justify-content:center;position:relative}
+.luna-ic img{width:46px;height:46px;border-radius:12px;display:block}
+.luna-ic svg{width:38px;height:38px}
+.luna-app span{font-size:12px;color:#33323a;font-weight:500}
+.luna-main{grid-column:span 2;grid-row:span 2}
+.luna-main .luna-ic{width:150px;height:150px;border-radius:36px;background:linear-gradient(150deg,rgba(255,240,238,.75),rgba(247,214,208,.5))}
+.luna-clock{position:relative;z-index:2;margin:22px 24px 0;background:rgba(255,255,255,.55);backdrop-filter:blur(20px) saturate(1.5);
+ border:1px solid rgba(255,255,255,.6);border-radius:28px;padding:20px 16px 14px;text-align:center;box-shadow:0 10px 26px rgba(70,60,80,.15)}
+.luna-clock .cd{font-size:14px;color:#5c5648}
+.luna-clock .cd b{color:#b07a2a;font-weight:600}
+.luna-clock .ct{font-size:64px;font-weight:700;letter-spacing:1px;color:#1c1c20;line-height:1.15}
+.luna-clock .cm{font-size:14px;color:#7a7264}
+.luna-clock .dots{margin:12px 0 0;padding:0}
+.luna-clock .dots i{background:rgba(60,55,70,.25)}
+.luna-clock .dots i.on{background:#33323a}
+.luna-dock{position:relative;z-index:2;margin:auto 18px 26px;background:rgba(255,255,255,.38);backdrop-filter:blur(24px) saturate(1.6);
+ border:1px solid rgba(255,255,255,.5);border-radius:40px;display:grid;grid-template-columns:repeat(4,1fr);padding:14px 16px;box-shadow:0 12px 30px rgba(70,60,80,.18)}
+.luna-dock .luna-app span{display:none}
+.luna-dock .luna-ic{width:60px;height:60px;border-radius:18px}
 @media (max-width:500px){
  body{background:#000}
  .phone{width:100vw;height:100dvh;max-height:none;border-radius:0;padding:0;box-shadow:none}
@@ -113,17 +152,24 @@ body{font-family:-apple-system,"SF Pro Text","PingFang SC","Microsoft YaHei",san
 
 <!-- 桌面 -->
 <section class="page on" id="desktop">
-  <div class="status"><span class="clock">10:33</span><span class="icons"><svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="7" width="3" height="5" rx="1"/><rect x="4.5" y="5" width="3" height="7" rx="1"/><rect x="9" y="2.5" width="3" height="9.5" rx="1"/><rect x="13.5" y="0" width="3" height="12" rx="1"/></svg><svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M1.5 4.2a10 10 0 0 1 13 0"/><path d="M4 7a6.2 6.2 0 0 1 8 0"/><circle cx="8" cy="10" r="1.3" fill="currentColor" stroke="none"/></svg><svg width="27" height="13" viewBox="0 0 27 13"><rect x="0.7" y="0.7" width="21" height="11.6" rx="3.5" fill="none" stroke="currentColor" opacity=".45"/><rect x="2.2" y="2.2" width="15" height="8.6" rx="2" fill="currentColor"/><path d="M24.5 4.5v4a2.2 2.2 0 0 0 0-4z" fill="currentColor" opacity=".45"/></svg></span></div>
-  <div class="widgets">
-    <div class="widget w-date"><div class="dow" id="dow">星期四</div><div class="day" id="dayNum">31</div><div class="sub" id="dateSub">12月31日</div></div>
-    <div class="widget w-unread"><h4>未读消息</h4>
-      <div class="row"><span>微信</span><b>3</b></div>
-      <div class="row"><span>小红书</span><b>0</b></div>
-      <div class="row"><span>Threads</span><b>0</b></div>
+  <div class="status"><span class="clock">10:59</span><span class="icons"><svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="7" width="3" height="5" rx="1"/><rect x="4.5" y="5" width="3" height="7" rx="1"/><rect x="9" y="2.5" width="3" height="9.5" rx="1"/><rect x="13.5" y="0" width="3" height="12" rx="1"/></svg><svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M1.5 4.2a10 10 0 0 1 13 0"/><path d="M4 7a6.2 6.2 0 0 1 8 0"/><circle cx="8" cy="10" r="1.3" fill="currentColor" stroke="none"/></svg><svg width="27" height="13" viewBox="0 0 27 13"><rect x="0.7" y="0.7" width="21" height="11.6" rx="3.5" fill="none" stroke="currentColor" opacity=".45"/><rect x="2.2" y="2.2" width="15" height="8.6" rx="2" fill="currentColor"/><path d="M24.5 4.5v4a2.2 2.2 0 0 0 0-4z" fill="currentColor" opacity=".45"/></svg></span></div>
+  <div class="luna-grid" id="lunaGrid"></div>
+  <div class="luna-clock" onclick="toggleClockPage()">
+    <div id="clockPage1">
+      <div class="cd">☀ <span id="clockDate">12月31日 星期四</span> · <b>24°C</b></div>
+      <div class="ct" id="bigClock">10:59</div>
+      <div class="cm">✦ 秋高气爽 · 逆光水色</div>
     </div>
+    <div id="clockPage2" style="display:none;padding:8px 0 4px">
+      <div style="font-size:17px;font-weight:600;color:#1c1c20">还没有在播放的歌</div>
+      <div style="font-size:13px;color:#7a7264;margin:8px 0 14px">点 Spotify 里的歌开始播放</div>
+      <div style="font-size:26px;color:#33323a;letter-spacing:26px">⏮ ▶ ⏭</div>
+      <div style="font-size:12px;color:#9a9284;margin-top:12px">0:00 / -0:00</div>
+    </div>
+    <div class="dots"><i class="on" id="cdot1"></i><i id="cdot2"></i></div>
   </div>
-  <div class="grid" id="grid"></div>
-  <div class="dots"><i class="on"></i><i></i></div><div class="dock" id="dock"></div>
+  <div class="luna-grid" id="lunaGrid2" style="padding-top:22px"></div>
+  <div class="luna-dock" id="lunaDock"></div>
 </section>
 
 <!-- 微信 -->
@@ -220,8 +266,43 @@ const APPS=[
 const DOCK=[APPS[9],APPS[0],APPS[1],APPS[5]];
 function appBtn(a){return `<button class="app" onclick="${a[4]?`go('${a[4]}')`:`toast('${a[0]}下一阶段做')`}">
  <div class="ic" style="background:${a[2]}">${a[1]}${a[3]?`<span class="badge">${a[3]}</span>`:''}</div><span>${a[0]}</span></button>`}
-document.getElementById('grid').innerHTML=APPS.map(appBtn).join('');
-document.getElementById('dock').innerHTML=DOCK.map(appBtn).join('');
+const _g=document.getElementById('grid');if(_g)_g.innerHTML=APPS.map(appBtn).join('');
+const _d=document.getElementById('dock');if(_d)_d.innerHTML=DOCK.map(appBtn).join('');
+
+
+/* Luna 风格桌面渲染 */
+const crescent='<svg viewBox="0 0 100 100" style="width:92px;height:92px"><path d="M62 12a40 40 0 1 0 26 62A32 32 0 0 1 62 12z" fill="#b04a52"/><ellipse cx="50" cy="52" rx="44" ry="15" fill="none" stroke="#b04a52" stroke-width="2.4" transform="rotate(-18 50 52)"/><circle cx="90" cy="38" r="3" fill="#b04a52"/></svg>';
+function lunaBtn(name,glyph,action,badge,main){
+ return `<button class="luna-app ${main?'luna-main':''}" onclick="${action}">
+  <div class="luna-ic">${glyph}${badge?`<span class="badge">${badge}</span>`:''}</div><span>${name}</span></button>`}
+const imgIc=n=>`<img src="icons/${n}.png" alt="">`;
+document.getElementById('lunaGrid').innerHTML=
+ lunaBtn('主线',crescent,"toast('主线下一阶段做')",0,true)+
+ lunaBtn('微信',imgIc('wechat'),"go('wechat')",3)+
+ lunaBtn('小红书',imgIc('xiaohongshu'),"toast('小红书下一阶段做')")+
+ lunaBtn('微博',imgIc('weibo'),"toast('微博下一阶段做')")+
+ lunaBtn('设置',ICONS.fav.replace('#fff','#33323a'),"go('settings')");
+/* 设置图标换齿轮 */
+document.querySelectorAll('#lunaGrid .luna-app')[4].querySelector('.luna-ic').innerHTML=
+ '<svg viewBox="0 0 48 48">'+[0,45,90,135,180,225,270,315].map(a=>`<rect x="21.4" y="5" width="5.2" height="10" rx="2.4" fill="#33323a" transform="rotate(${a} 24 24)"/>`).join('')+
+ '<circle cx="24" cy="24" r="10" fill="#33323a"/><circle cx="24" cy="24" r="4.4" fill="#e9e2e0"/></svg>';
+document.getElementById('lunaGrid2').innerHTML=
+ lunaBtn('剧本','<svg viewBox="0 0 48 48" fill="none" stroke="#33323a" stroke-width="3.2" stroke-linecap="round"><path d="M10 38V12a2 2 0 0 1 2-2h24v28H12a2 2 0 0 0-2 2zm0 0a2 2 0 0 0 2 2h24"/><path d="M17 18h13M17 25h9"/></svg>',"toast('剧本下一阶段做')")+
+ lunaBtn('B站',imgIc('bilibili'),"toast('B站下一阶段做')")+
+ lunaBtn('抖音',imgIc('douyin'),"toast('抖音下一阶段做')")+
+ lunaBtn('工具','<svg viewBox="0 0 48 48"><rect x="8" y="8" width="14" height="14" rx="4" fill="#f2a7bb"/><rect x="26" y="8" width="14" height="14" rx="4" fill="#7fc8bc"/><rect x="8" y="26" width="14" height="14" rx="4" fill="#f6c453"/><rect x="26" y="26" width="14" height="14" rx="4" fill="#8e7cc3"/></svg>',"toast('工具里放收藏夹、恋爱日常、电话')");
+document.getElementById('lunaDock').style.gridTemplateColumns='repeat(4,1fr)';
+document.getElementById('lunaDock').innerHTML=
+ lunaBtn('通知','<svg viewBox="0 0 48 48" fill="none" stroke="#33323a" stroke-width="3.2" stroke-linecap="round"><path d="M24 7a13 13 0 0 1 13 13c0 9 3 12 3 12H8s3-3 3-12A13 13 0 0 1 24 7z"/><path d="M20 39a4.5 4.5 0 0 0 8 0"/></svg>',"toast('还没有新通知')")+
+ lunaBtn('联系人','<svg viewBox="0 0 48 48"><circle cx="22" cy="17" r="8" fill="#9a958c"/><path d="M6 42c2.4-9.5 8.5-14 16-14s13.6 4.5 16 14" fill="#9a958c"/><circle cx="41" cy="16" r="2.6" fill="#e56b8c"/><circle cx="41" cy="24" r="2.6" fill="#f6c453"/><circle cx="41" cy="32" r="2.6" fill="#7fc8bc"/></svg>',"go('wechat');setTab(1)")+
+ lunaBtn('浏览器','<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="19" fill="#fff"/><circle cx="24" cy="24" r="19" fill="none" stroke="#2f7fe0" stroke-width="2.6"/><path d="M33 15l-5.5 12.5L15 33l5.5-12.5z" fill="#e56b8c"/><path d="M33 15l-5.5 12.5-3.5-3.5z" fill="#2f7fe0"/></svg>',"toast('浏览器下一阶段做')")+
+ lunaBtn('微信',imgIc('wechat'),"go('wechat')",3);
+let clockPage=1;
+function toggleClockPage(){clockPage=clockPage===1?2:1;
+ document.getElementById('clockPage1').style.display=clockPage===1?'':'none';
+ document.getElementById('clockPage2').style.display=clockPage===2?'':'none';
+ document.getElementById('cdot1').className=clockPage===1?'on':'';
+ document.getElementById('cdot2').className=clockPage===2?'on':'';}
 
 function go(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('on'));document.getElementById(id).classList.add('on');document.getElementById('homebar').className='homebar'+((id==='desktop'||id==='moments')?' light':'')}
 let toastT;function toast(t){const e=document.getElementById('toast');e.textContent=t;e.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove('show'),1600)}
@@ -450,9 +531,9 @@ async function aiReply(id){
 function tick(){const d=new Date();
  const hh=String(d.getHours()).padStart(2,'0'),mm=String(d.getMinutes()).padStart(2,'0');
  document.querySelectorAll('.clock').forEach(e=>e.textContent=hh+':'+mm);
- document.getElementById('dow').textContent='星期'+'日一二三四五六'[d.getDay()];
- document.getElementById('dayNum').textContent=d.getDate();
- document.getElementById('dateSub').textContent=(d.getMonth()+1)+'月'+d.getDate()+'日';
+ const bc=document.getElementById('bigClock');if(bc)bc.textContent=hh+':'+mm;const cd=document.getElementById('clockDate');if(cd)cd.textContent=(d.getMonth()+1)+'月'+d.getDate()+'日 星期'+'日一二三四五六'[d.getDay()];const dow=document.getElementById('dow');if(dow)dow.textContent='星期'+'日一二三四五六'[d.getDay()];
+ const dn=document.getElementById('dayNum');if(dn)dn.textContent=d.getDate();
+ const ds=document.getElementById('dateSub');if(ds)ds.textContent=(d.getMonth()+1)+'月'+d.getDate()+'日';
 }
 tick();setInterval(tick,30000);
 </script></body></html>
