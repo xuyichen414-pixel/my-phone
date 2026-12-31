@@ -327,6 +327,7 @@ textarea.field{line-height:1.6;resize:vertical}
       <div class="lrow" onclick="go('settings-api')"><span class="lic" style="background:#efeafd"><svg viewBox="0 0 48 48" fill="#7a5fd0"><path d="M24 4l4.5 14.5L43 23l-14.5 4.5L24 42l-4.5-14.5L5 23l14.5-4.5z"/></svg></span>AI 接口<span class="val" id="setApiVal">未设置</span><span class="arr">›</span></div>
       <div class="lrow" onclick="openSub('worldbook')"><span class="lic" style="background:#fbeeee"><svg viewBox="0 0 48 48" fill="none" stroke="#b04a52" stroke-width="3.4" stroke-linecap="round"><path d="M24 12c-4-3.4-9-4.6-15-4.6v27c6 0 11 1.2 15 4.6 4-3.4 9-4.6 15-4.6v-27c-6 0-11 1.2-15 4.6zm0 0v27"/></svg></span>世界书<span class="val">6 本在用</span><span class="arr">›</span></div>
       <div class="lrow" onclick="openSub('mainline')"><span class="lic" style="background:#fbeeee"><svg viewBox="0 0 48 48"><path d="M30 6a19 19 0 1 0 12 30A15.5 15.5 0 0 1 30 6z" fill="#b04a52"/><ellipse cx="24" cy="25" rx="21" ry="7.5" fill="none" stroke="#b04a52" stroke-width="2.2" transform="rotate(-18 24 25)"/></svg></span>主线剧情<span class="val">每 30 回合总结</span><span class="arr">›</span></div>
+      <div class="lrow" onclick="openSub('chars')"><span class="lic" style="background:#fdeef4">♥</span>角色<span class="val">张月 · 邝玲玲</span><span class="arr">›</span></div>
       <div class="lrow" onclick="openSub('social')"><span class="lic" style="background:#fdeef4"><svg viewBox="0 0 48 48" fill="none" stroke="#e56b8c" stroke-width="3.4"><path d="M9 8h30a3 3 0 0 1 3 3v20a3 3 0 0 1-3 3H20l-9 8v-8H9a3 3 0 0 1-3-3V11a3 3 0 0 1 3-3z" transform="translate(0 1)"/></svg></span>社交 App<span class="val">4 个 App 会自己动</span><span class="arr">›</span></div>
     </div>
     <div class="lgroup">显示</div>
@@ -700,7 +701,7 @@ const SESSIONS=[
  {id:'kuang',prev:'妹妹，周末回家吃饭，姐给你炖汤',time:'09:47',unread:1},
  {id:'group',prev:'张月：姐姐我也想喝汤',time:'昨天',unread:0}
 ];
-function avHtml(p,size){return `<div class="av" style="background:${p.color}">${p.ini}</div>`}
+function avHtml(p,size){return p.img?`<img class="av" src="${p.img}" style="object-fit:cover">`:`<div class="av" style="background:${p.color}">${p.ini}</div>`}
 function renderWx(){
  const m=document.getElementById('wxMain'),title=document.getElementById('wxTitle');
  if(curTab===0){title.textContent='微信(3)';
@@ -929,14 +930,15 @@ function seg(k,opts,d){const cur=pref(k,d);return '<span class="seg">'+opts.map(
  `<button class="${cur===o?'on':''}" onclick="setPref('${k}','${o}');openSub(curSub)">${o}</button>`).join('')+'</span>'}
 let curSub='worldbook';
 function openSub(name){curSub=name;const B=document.getElementById('subBody'),T=document.getElementById('subTitle');
- if(name==='worldbook'){T.textContent='世界书';
+ if(name==='chars'){T.textContent='角色';renderChars(B);
+ }else if(name==='worldbook'){T.textContent='世界书';
   const books=[['文风选择','主线剧情 · 全部剧本 · 13 条'],['性爱风格','主线剧情 · 全部剧本 · 4 条'],
    ['NPC情感优化','主线剧情 + 社交 App · 9 条'],['约束AI','主线剧情 + 社交 App · 6 条'],
    ['聊天优化','社交 App · 全部剧本 · 4 条'],['Gemini专用','主线剧情 · 全部剧本 · 3 条'],['Claude专用','主线剧情 · 全部剧本 · 2 条']];
   B.innerHTML='<div style="font-size:14px;color:#6e6e73;line-height:1.7;margin:6px 4px 16px">世界书是一组给 AI 的提示词条目，用来管 AI 的写法和行为（去八股、去幼儿式、文风……），也可以放设定资料。开启的条目会拼进提示词。</div>'+
-   '<div style="display:flex;gap:12px"><button onclick="toast(\'新建世界书下一阶段做\')" style="flex:1;height:50px;border:0;border-radius:14px;background:#fff;font-size:16px;cursor:pointer">＋ 新建世界书</button>'+
-   '<button onclick="toast(\'导入下一阶段做\')" style="flex:1;height:50px;border:0;border-radius:14px;background:#fff;font-size:16px;cursor:pointer">⇪ 导入 JSON</button></div>'+
-   books.map((b,i)=>`<div class="lcard" style="margin-top:14px"><div class="lrow"><span>${b[0]}<span class="sub">${b[1]}</span></span>${sw('wb'+i,i<6)}<span class="arr">›</span></div></div>`).join('');
+   '<div style="display:flex;gap:12px"><button onclick="newWorldbook()" style="flex:1;height:50px;border:0;border-radius:14px;background:#fff;font-size:16px;cursor:pointer">＋ 新建世界书</button>'+
+   '<label style="flex:1;height:50px;border-radius:14px;background:#fff;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center">⇪ 导入 JSON<input type="file" accept=".json,.txt" style="display:none" onchange="importWorldbook(this)"></label><button style="display:none" style="flex:1;height:50px;border:0;border-radius:14px;background:#fff;font-size:16px;cursor:pointer">⇪ 导入 JSON</button></div>'+
+   books.map((b,i)=>`<div class="lcard" style="margin-top:14px"><div class="lrow"><span>${b[0]}<span class="sub">${b[1]}</span></span>${sw('wb'+i,i<6)}<span class="arr">›</span></div></div>`).join('')+customBooks().map((b,i)=>`<div class="lcard" style="margin-top:14px"><div class="lrow"><span>${b.title}<span class="sub">我建的 · ${b.content.slice(0,30)}…</span></span><span onclick="toggleCustomBook(${i})" style="cursor:pointer;color:${b.on?'#34c759':'#bbb'};font-size:20px">●</span><span onclick="delCustomBook(${i})" style="cursor:pointer;color:#fa5151;margin-left:14px">删除</span></div></div>`).join('');
  }else if(name==='mainline'){T.textContent='主线剧情';
   B.innerHTML='<div class="lgroup">主线 AI</div><div class="lcard"><div class="lrow" onclick="go(\'settings-api\')">主线用<span class="val" id="mainApiVal">跟随当前</span><span class="arr">›</span></div></div>'+
    '<div style="font-size:13px;color:#8e8e93;margin:8px 4px">只换主线剧情用的；聊天、系统在「AI 接口」里换。</div>'+
@@ -1023,7 +1025,7 @@ const WB_CONTENT={
  wb4:'微信聊天短句口语，一次一到三条，不用括号动作。',
  wb5:'输出稳定分段，选项单独成行。',
  wb6:'语言凝练，留白多。'};
-function worldbookText(){return Object.keys(WB_CONTENT).filter((k,i)=>pref(k,i<6)).map(k=>WB_CONTENT[k]).join('\n')}
+function worldbookText(){return [Object.keys(WB_CONTENT).filter((k,i)=>pref(k,i<6)).map(k=>WB_CONTENT[k]).join('\n'),customBooks().filter(b=>b.on).map(b=>b.content).join('\n')].filter(Boolean).join('\n')}
 function scripts(){try{return JSON.parse(localStorage.getItem('mp_scripts')||'null')||[]}catch(e){return[]}}
 function saveScripts(s){localStorage.setItem('mp_scripts',JSON.stringify(s))}
 function seedScripts(){if(localStorage.getItem('mp_scripts'))return;
@@ -1640,6 +1642,73 @@ async function threadsRefresh(){if(pref('npcOff',false)){toast('社交 App 已�
    name:a.name,text:a.text,time:'刚刚',like:Math.floor(Math.random()*80)+3,reply:0}));
   saveThreads(ps);renderThreads();toast('有新帖子');
  }catch(e){toast(e.message)}}
+
+
+/* ===== 角色编辑 ===== */
+function charOverrides(){try{return JSON.parse(localStorage.getItem('mp_chars')||'{}')}catch(e){return{}}}
+function applyChars(){const o=charOverrides();
+ ['zhangyue','kuang'].forEach(k=>{if(!o[k])return;
+  if(o[k].name){PEOPLE[k].name=o[k].name;PEOPLE[k].ini=o[k].name.slice(-1)}
+  if(o[k].img)PEOPLE[k].img=o[k].img;
+  if(o[k].sig)PEOPLE[k].sig=o[k].sig;
+  if(o[k].persona)PERSONAS[k]=o[k].persona;});}
+applyChars();
+function renderChars(B){const o=charOverrides();
+ B.innerHTML='<div style="font-size:13px;color:#8e8e93;margin:6px 4px 14px;line-height:1.7">改名字、头像、人设、签名，保存后立刻生效，之后的聊天和剧情都按新设定。已有聊天记录不会改写。</div>'+
+ ['zhangyue','kuang'].map(k=>{const c=o[k]||{};
+ return `<div class="script-card"><div style="display:flex;align-items:center;gap:12px">${avHtml(PEOPLE[k])}
+  <b style="font-size:17px">${PEOPLE[k].name}</b>
+  <label style="margin-left:auto;color:#2f7fe0;cursor:pointer;font-size:14px">换头像
+   <input type="file" accept="image/*" style="display:none" onchange="charAvatar('${k}',this)"></label></div>
+  <div style="margin-top:14px;display:grid;gap:10px">
+   <input id="charName-${k}" value="${c.name||PEOPLE[k].name}" placeholder="名字" style="border:1px solid #e5e5ea;border-radius:10px;padding:11px 13px;font-size:15px">
+   <input id="charSig-${k}" value="${c.sig||PEOPLE[k].sig||''}" placeholder="签名" style="border:1px solid #e5e5ea;border-radius:10px;padding:11px 13px;font-size:15px">
+   <textarea id="charPersona-${k}" rows="5" placeholder="人设（她是谁、和C什么关系、怎么称呼C、说话风格）" style="border:1px solid #e5e5ea;border-radius:10px;padding:11px 13px;font-size:14px;line-height:1.6">${c.persona||PERSONAS[k]}</textarea>
+  </div></div>`}).join('')+
+ '<button onclick="saveChars()" style="width:100%;height:52px;border:0;border-radius:16px;background:#b04a52;color:#fff;font-size:17px;cursor:pointer;margin-top:6px">保存角色</button>'+
+ '<div style="font-size:13px;color:#8e8e93;margin:16px 4px;line-height:1.7">导入角色卡：选 JSON/TXT 文件，读到名字和人设会填进上面，确认后再保存。</div>'+
+ '<label style="display:block;text-align:center;background:#fff;border-radius:14px;padding:15px;cursor:pointer">导入角色卡文件<input type="file" accept=".json,.txt,.md" style="display:none" onchange="importCharCard(this)"></label>';}
+function charAvatar(k,input){const f=input.files[0];if(!f)return;
+ const img=new Image();img.onload=()=>{const c=document.createElement('canvas');
+  const s=Math.min(1,300/img.width);c.width=img.width*s;c.height=img.height*s;
+  c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+  const o=charOverrides();o[k]=o[k]||{};o[k].img=c.toDataURL('image/jpeg',.85);
+  localStorage.setItem('mp_chars',JSON.stringify(o));applyChars();
+  openSub('chars');toast('头像换好了')};img.src=URL.createObjectURL(f)}
+function saveChars(){const o=charOverrides();
+ ['zhangyue','kuang'].forEach(k=>{o[k]=o[k]||{};
+  o[k].name=document.getElementById('charName-'+k).value.trim();
+  o[k].sig=document.getElementById('charSig-'+k).value.trim();
+  o[k].persona=document.getElementById('charPersona-'+k).value.trim();});
+ localStorage.setItem('mp_chars',JSON.stringify(o));applyChars();renderWx();
+ toast('角色已保存')}
+function importCharCard(input){const f=input.files[0];if(!f)return;
+ f.text().then(tx=>{let name='',persona=tx.slice(0,2000);
+  try{const j=JSON.parse(tx);name=j.name||j.char_name||'';
+   persona=[j.description,j.personality,j.scenario].filter(Boolean).join('\n')||persona}catch(e){}
+  const k=confirm('导入到张月？点取消导入到邝玲玲')?'zhangyue':'kuang';
+  if(name)document.getElementById('charName-'+k).value=name;
+  document.getElementById('charPersona-'+k).value=persona;
+  toast('已填入，检查后点保存')});}
+
+
+/* ===== 世界书自定义 ===== */
+function customBooks(){try{return JSON.parse(localStorage.getItem('mp_wb_custom')||'[]')}catch(e){return[]}}
+function newWorldbook(){const title=prompt('世界书名字');if(!title)return;
+ const content=prompt('内容（会拼进主线提示词）');if(!content)return;
+ const list=customBooks();list.push({title,content,on:true});
+ localStorage.setItem('mp_wb_custom',JSON.stringify(list));openSub('worldbook');toast('已新建')}
+function importWorldbook(input){const f=input.files[0];if(!f)return;
+ f.text().then(tx=>{const list=customBooks();
+  try{const j=JSON.parse(tx);const arr=Array.isArray(j)?j:(j.entries||[j]);
+   arr.forEach(e=>list.push({title:e.title||e.name||f.name,content:e.content||e.text||JSON.stringify(e),on:true}));
+  }catch(e){list.push({title:f.name,content:tx.slice(0,4000),on:true})}
+  localStorage.setItem('mp_wb_custom',JSON.stringify(list));openSub('worldbook');toast('已导入')});}
+function toggleCustomBook(i){const list=customBooks();list[i].on=!list[i].on;
+ localStorage.setItem('mp_wb_custom',JSON.stringify(list));openSub('worldbook')}
+function delCustomBook(i){if(!confirm('删除这本世界书？'))return;
+ const list=customBooks();list.splice(i,1);
+ localStorage.setItem('mp_wb_custom',JSON.stringify(list));openSub('worldbook')}
 
 /* 时钟与日期 */
 function tick(){const d=new Date();
