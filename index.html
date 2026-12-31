@@ -2,6 +2,10 @@
 <html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>my phone · 第一阶段</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="my phone">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{font-family:-apple-system,"SF Pro Text","PingFang SC","Microsoft YaHei",sans-serif;background:linear-gradient(160deg,#e8e4dc,#cfc9bd);display:flex;justify-content:center;align-items:center;min-height:100vh}
@@ -419,7 +423,7 @@ textarea.field{line-height:1.6;resize:vertical}
     <div class="xhs-tabs"><span>关注</span><b>发现</b><span>附近</span></div>
   </div>
   <div class="search" style="margin:8px 14px 2px">搜索笔记、用户</div>
-  <div style="text-align:right;padding:4px 16px 0"><span style="font-size:13px;color:#ff2442;cursor:pointer" onclick="refreshXhs()">刷新看看新笔记</span></div>
+  <div style="text-align:right;padding:4px 16px 0"><span style="font-size:13px;color:#ff2442;cursor:pointer" onclick="refreshXhs()">刷新看看新笔记</span><span onclick="xhsImport()" style="font-size:13px;color:#555;cursor:pointer;margin-left:16px">导入笔记</span></div>
   <div class="xhs-feed" id="xhsFeed"></div>
   <div class="xhs-nav"><span class="on">首页</span><span onclick="toast('视频页下一阶段')">视频</span>
    <span><div class="xhs-pub" onclick="publishXhs()">＋</div></span>
@@ -530,7 +534,10 @@ textarea.field{line-height:1.6;resize:vertical}
       <button id="callBtn" onclick="toggleCall()" style="width:72px;height:72px;border-radius:50%;border:0;background:#34c759;color:#fff;font-size:30px;cursor:pointer">📞</button>
       <span style="text-align:center;font-size:13px;color:#cfc8dd">免提<br><span style="font-size:26px">🔊</span></span>
     </div>
-    <div style="margin-top:26px;display:flex;gap:14px">
+    <div style="margin-top:18px;display:flex;gap:10px;width:100%">
+      <input id="callInput" placeholder="跟她说话…" style="flex:1;background:rgba(255,255,255,.14);border:0;border-radius:22px;padding:12px 16px;color:#fff;outline:none;font-size:15px" onkeydown="if(event.key==='Enter')callTalk()">
+      <button onclick="callTalk()" style="background:#34c759;color:#fff;border:0;border-radius:22px;padding:0 20px;cursor:pointer">说</button></div>
+    <div style="margin-top:22px;display:flex;gap:14px">
       <button onclick="setCallWho('zhangyue')" style="border:1px solid #8a80a0;background:transparent;color:#fff;border-radius:20px;padding:9px 22px;cursor:pointer">打给张月</button>
       <button onclick="setCallWho('kuang')" style="border:1px solid #8a80a0;background:transparent;color:#fff;border-radius:20px;padding:9px 22px;cursor:pointer">打给邝玲玲</button>
     </div>
@@ -582,7 +589,7 @@ textarea.field{line-height:1.6;resize:vertical}
   <div style="display:flex;align-items:center;padding:6px 18px">
     <span onclick="go('desktop')" style="cursor:pointer;font-size:19px">⌂</span>
     <span style="flex:1;text-align:center;font-weight:600">图库</span>
-    <label style="background:#e4e4e8;border-radius:16px;padding:5px 14px;font-size:13px;cursor:pointer">添加
+    <span onclick="albumGen()" style="background:#fdeef4;color:#b04a52;border-radius:16px;padding:5px 14px;font-size:13px;cursor:pointer;margin-right:8px">生成</span><label style="background:#e4e4e8;border-radius:16px;padding:5px 14px;font-size:13px;cursor:pointer">添加
       <input type="file" accept="image/*" multiple style="display:none" onchange="albumUpload(this)"></label></div>
   <div style="display:flex;gap:10px;padding:12px 18px 4px" id="albumSeg"></div>
   <div style="font-size:13px;color:#8e8e93;padding:8px 20px" id="albumCount"></div>
@@ -917,6 +924,9 @@ async function aiReply(id){
    persistChats();
    await new Promise(r=>setTimeout(r,650));
   }
+ if(pref('autoVoice',false)&&id!=='group'){
+   const hers=CHATS[id].filter(m=>m[0]==='her');
+   if(hers.length)speakText(id,hers[hers.length-1][1]);}
  }catch(e){toast(e.message)}
  nameEl.textContent=orig;typing=false;
 }
@@ -960,7 +970,7 @@ function openSub(name){curSub=name;const B=document.getElementById('subBody'),T=
    `<div class="lrow"><span>张月</span><input id="fishZy" value="${c.zhangyue||''}" placeholder="留空用默认女声" style="flex:1;border:0;outline:none;text-align:right;font-size:15px;margin-left:12px"></div>`+
    `<div class="lrow"><span>邝玲玲</span><input id="fishK" value="${c.kuang||''}" placeholder="留空用默认女声" style="flex:1;border:0;outline:none;text-align:right;font-size:15px;margin-left:12px"></div></div>`+
    '<button onclick="saveFish()" style="width:100%;height:52px;border:0;border-radius:16px;background:#b04a52;color:#fff;font-size:17px;cursor:pointer;margin-top:20px">保存</button>'+
-   '<button onclick="saveFish();speakText(\'zhangyue\',\'宝贝，我到家啦，你吃饭没有\')" style="width:100%;height:52px;border:1px solid #e5d9dc;border-radius:16px;background:#fff;font-size:17px;cursor:pointer;margin-top:12px">试听张月的声音</button>'+
+   '<button onclick="saveFish();speakText(\'zhangyue\',\'宝贝，我到家啦，你吃饭没有\')" style="width:100%;height:52px;border:1px solid #e5d9dc;border-radius:16px;background:#fff;font-size:17px;cursor:pointer;margin-top:12px">试听张月的声音</button>'+'<div class="lcard" style="margin-top:14px"><div class="lrow"><span>她回消息自动播语音<span class="sub">微信里她每回一条就自动念出来</span></span>'+sw('autoVoice',false)+'</div></div>'+
    '<div style="font-size:13px;color:#8e8e93;line-height:1.7;margin-top:14px">带 free 的模型免费试用；正式模型按 Fish 官网计费。音色 ID 在 fish.audio 音色库里复制。</div>';
  }else if(name==='wallpaper'){T.textContent='壁纸';
   B.innerHTML='<div class="lgroup">预置壁纸</div><div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px">'+
@@ -1274,6 +1284,9 @@ async function speakText(who,text){const c=fishCfg();
  if(!fishAudio)fishAudio=new Audio();
  fishAudio.pause();fishAudio.src='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';
  fishAudio.play().catch(()=>{});
+ const cacheKey='mp_voice_'+who+'_'+text.slice(0,60);
+ const cached=localStorage.getItem(cacheKey);
+ if(cached){fishAudio.src=cached;fishAudio.play().catch(()=>{});return}
  toast('生成语音中…');
  const model=c.model||'s2.1-pro-free';
  async function tts(m){const body={text:text.slice(0,500),format:'mp3'};
@@ -1291,6 +1304,9 @@ async function speakText(who,text){const c=fishCfg();
   catch(e){if(model==='s2.1-pro-free')throw e;
    toast(model+' 不行，换 s2.1-pro-free 重试…');blob=await tts('s2.1-pro-free')}
   fishAudio.src=URL.createObjectURL(blob);
+  if(blob.size<900000){const rd=new FileReader();
+   rd.onload=()=>{try{localStorage.setItem(cacheKey,rd.result)}catch(e){}};
+   rd.readAsDataURL(blob)}
   await fishAudio.play();toast('正在播放');
  }catch(e){toast('语音失败：'+e.message)}}
 
@@ -1753,6 +1769,50 @@ async function socialAfterPlot(){
    toast('微博有新动态');}
   else{localStorage.removeItem('mp_proactive');proactiveCheck()}
  }catch(e){}}
+
+
+/* ===== 小红书手动导入 / 生图 ===== */
+function xhsImport(){const raw=prompt('粘贴小红书分享文字或链接');if(!raw)return;
+ const link=(raw.match(/https?:\/\/\S+/)||[''])[0];
+ let title=raw.replace(link,'').replace(/@\S+/,'').trim().slice(0,40)||'导入的笔记';
+ const body=prompt('笔记内容（可留空，之后点开看原文）','')||'';
+ const notes=xhsNotes();notes.unshift({who:'zhangyue',cover:title.slice(0,8),title,
+  body:body+(link?'\n原文：'+link:''),bg:'linear-gradient(150deg,#ff8fa3,#ff2442)',likes:0,cmts:[]});
+ localStorage.setItem('mp_xhs',JSON.stringify(notes));renderXhs();toast('已导入到小红书')}
+async function genImage(promptText){
+ const prof=profileFor('image');
+ if(!prof||!prof.key)throw new Error('先在设置→AI接口给「生图」指派一个接口');
+ const base=prof.base.replace(/\/$/,'');
+ const r=await fetch(base+'/images/generations',{method:'POST',
+  headers:{'Content-Type':'application/json','Authorization':'Bearer '+prof.key},
+  body:JSON.stringify({model:prof.model,prompt:promptText,n:1,size:'1024x1024'})});
+ if(!r.ok)throw new Error('生图返回 '+r.status+' '+(await r.text()).slice(0,100));
+ const j=await r.json();const d=j.data&&j.data[0];
+ if(!d)throw new Error('生图没返回图片');
+ return d.url||('data:image/png;base64,'+d.b64_json)}
+async function albumGen(){const pr=prompt('想生成什么照片？比如：张月在夕阳下回头笑');if(!pr)return;
+ toast('生成图片中…');
+ try{const url=await genImage(pr);
+  const ps=photos();ps.unshift({t:pr.slice(0,12),img:url,who:'张月',src:'主线',fav:false});
+  savePhotos(ps);renderAlbum();toast('生成好了，在图库里');
+ }catch(e){toast(e.message)}}
+
+
+/* ===== 电话来回聊 ===== */
+let callHistory=[];
+async function callTalk(){const inp=document.getElementById('callInput'),v=inp.value.trim();
+ if(!v)return;inp.value='';
+ if(!calling){toast('先点绿色按钮拨通');return}
+ const who=callWho,name=who==='zhangyue'?'张月':'邝玲玲';
+ callHistory.push({role:'user',content:v});
+ document.getElementById('callSub').textContent='C：'+v;
+ try{const text=await callApi([{role:'system',content:
+   `你是${name}，女生，正在和 C 通电话。${who==='zhangyue'?'你是 C 的女朋友，称呼她宝贝。':'你是 C 的亲姐姐，称呼她妹妹。'}口语化短句，像真打电话，一次两三句。`},
+   ...callHistory.slice(-10)],'chat');
+  callHistory.push({role:'assistant',content:text});
+  document.getElementById('callSub').textContent=text;
+  if(calling)speakText(who,text);
+ }catch(e){toast(e.message)}}
 
 /* 时钟与日期 */
 function tick(){const d=new Date();

@@ -1,0 +1,1 @@
+{"name": "my phone", "short_name": "my phone", "start_url": ".", "display": "standalone", "background_color": "#f6e3da", "theme_color": "#b04a52", "icons": [{"src": "icon.png", "sizes": "512x512", "type": "image/png"}]}
