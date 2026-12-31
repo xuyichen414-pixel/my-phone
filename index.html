@@ -367,7 +367,7 @@ textarea.field{line-height:1.6;resize:vertical}
 <section class="page" id="mainline" style="background:#f2f2f7">
   <div class="status"><span class="clock">11:08</span><span class="icons"><svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="7" width="3" height="5" rx="1"/><rect x="4.5" y="5" width="3" height="7" rx="1"/><rect x="9" y="2.5" width="3" height="9.5" rx="1"/><rect x="13.5" y="0" width="3" height="12" rx="1"/></svg><svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M1.5 4.2a10 10 0 0 1 13 0"/><path d="M4 7a6.2 6.2 0 0 1 8 0"/><circle cx="8" cy="10" r="1.3" fill="currentColor" stroke="none"/></svg><svg width="27" height="13" viewBox="0 0 27 13"><rect x="0.7" y="0.7" width="21" height="11.6" rx="3.5" fill="none" stroke="currentColor" opacity=".45"/><rect x="2.2" y="2.2" width="15" height="8.6" rx="2" fill="currentColor"/><path d="M24.5 4.5v4a2.2 2.2 0 0 0 0-4z" fill="currentColor" opacity=".45"/></svg></span></div>
   <div class="wx-head" style="background:transparent;border:0"><button class="lback" onclick="go('desktop')">‹ 返回</button><span>主线</span>
-  <span style="position:absolute;right:18px;font-size:14px;color:#8e8e93"><span style="cursor:pointer;margin-right:16px" onclick="openSaves()">存档</span><span style="cursor:pointer" onclick="restartStory()">重开</span></span></div>
+  <span style="position:absolute;right:18px;font-size:14px;color:#8e8e93"><span style="cursor:pointer;margin-right:16px" onclick="viewLedger()">账本</span><span style="cursor:pointer;margin-right:16px" onclick="openSaves()">存档</span><span style="cursor:pointer" onclick="restartStory()">重开</span></span></div>
   <div class="story-body" id="storyBody"></div>
   <div id="storyOpts" style="padding:0 18px;background:#f2f2f7"></div>
   <div class="inputbar" style="background:#f2f2f7">
@@ -1068,7 +1068,7 @@ ${worldbookText()}
 ${pref('push',true)?'剧情推进：跳过平淡日常，写有意义的剧情，平淡时制造波折。':''}
 ${pref('think',true)?'先在心里想清人物动机再写，不要把思路写出来。':''}
 每回合写 ${words==='1500 字'?'约1500字':words==='2500 字'?'约2500字':'600到1000字'}，第三人称叙事，对白自然。写完空一行，给出 3 个 C 下一步的选项，每行一个，格式「选项：……」。不要替 C 做决定。`;
- const msgs=[{role:'system',content:sys+(st.summary?'\n剧情总结（之前发生的事）：'+st.summary:'')}];
+ const msgs=[{role:'system',content:sys+(st.summary?'\n剧情总结（之前发生的事）：'+st.summary:'')+(st.ledger?'\n记忆账本（必须遵守，不要写错）：\n关系进展：'+(st.ledger.rel||'')+'\n人物状态：'+(st.ledger.state||'')+'\n信息差（谁知道什么、谁不知道）：'+(st.ledger.know||'')+'\n重要物品与约定：'+(st.ledger.items||''):'')}];
  for(const r of st.rounds.slice(-24))msgs.push({role:r.who==='me'?'user':'assistant',content:r.text});
  if(action&&st.rounds[st.rounds.length-1].who!=='me')msgs.push({role:'user',content:action});
  const B=document.getElementById('storyBody');
@@ -1078,7 +1078,7 @@ ${pref('think',true)?'先在心里想清人物动机再写，不要把思路写�
   const lines=text.split(/\n+/);const opts=[];const body=[];
   for(const ln of lines){const m=ln.trim().match(/^选项[：:]\s*(.+)$/);if(m)opts.push(m[1]);else body.push(ln)}
   const st2=story();st2.rounds.push({who:'ai',text:body.join('\n').trim()});st2.opts=opts.slice(0,4);
-  saveStory(st2);renderStory();maybeSummarize();socialAfterPlot();
+  saveStory(st2);renderStory();maybeSummarize();maybeLedger();socialAfterPlot();
  }catch(e){const l=document.getElementById('storyLoading');if(l)l.remove();toast(e.message)}
  storyBusy=false;}
 
@@ -2055,6 +2055,25 @@ document.getElementById('menuRecall').onclick=()=>{
 document.getElementById('chatBody').addEventListener('click',()=>{
  document.getElementById('plusPanel').style.display='none';
  document.getElementById('stickerPanel').style.display='none'});
+
+
+async function maybeLedger(){const st=story();if(!st)return;
+ const n=st.rounds.length;
+ if(n<6||n%5!==0||st.ledgerAt===n)return;
+ try{const text=await callApi([{role:'system',content:'你是剧情记忆管理员。根据剧情更新记忆账本，只输出JSON对象，字段rel（关系进展）、state（人物状态与情绪）、know（信息差：谁知道什么、谁还不知道）、items（重要物品与约定）。每项100字内，写具体事实，不要猜测。'},
+  {role:'user',content:'旧账本：'+JSON.stringify(st.ledger||{})+'\n最近剧情：\n'+st.rounds.slice(-12).map(r=>(r.who==='me'?'C：':'剧情：')+r.text).join('\n')}],'system');
+  const j=JSON.parse(text.replace(/```json|```/g,'').trim());
+  const st2=story();st2.ledger=j;st2.ledgerAt=n;saveStory(st2);
+  toast('记忆账本已更新');
+ }catch(e){}}
+function viewLedger(){const st=story();
+ if(!st){toast('先开局');return}
+ const L=st.ledger||{};
+ const rel=prompt('关系进展',L.rel||'');if(rel===null)return;
+ const state=prompt('人物状态与情绪',L.state||'');if(state===null)return;
+ const know=prompt('信息差（谁知道什么、谁不知道）',L.know||'');if(know===null)return;
+ const items=prompt('重要物品与约定',L.items||'');if(items===null)return;
+ st.ledger={rel,state,know,items};saveStory(st);toast('账本已保存，之后剧情会遵守')}
 
 /* 时钟与日期 */
 function tick(){const d=new Date();
